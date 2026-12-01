@@ -236,10 +236,10 @@ S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);
   el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'Karl Marx, II',{'font-size':92,'font-weight':700,fill:C.cream});
-  T(g,120,452,'The arithmetic, the laws of motion, and what it became',{'font-size':40,fill:C.gold});
+  T(g,120,452,'The arithmetic of surplus value and where it leads',{'font-size':40,fill:C.gold});
   T(g,120,575,'Scott Cunningham  ·  History of Economic Thought  ·  Baylor University',{'font-size':36,fill:C.cream});
   T(g,120,625,'ECO 4343/5343  ·  Hunt & Lautzenheiser ch. 9, pp. 212–244',{'font-size':30,fill:C.cream,opacity:0.62});
-  T(g,120,705,'Today: the four-hour bundle, the ledger, the transformation tables, the falling rate, the map',{'font-size':28,fill:C.cream,opacity:0.85});
+  T(g,120,705,'Today we work through the arithmetic, from the four-hour bundle to the falling rate of profit',{'font-size':28,fill:C.cream,opacity:0.85});
   T(g,120,745,'Tuesday: Exam 3',{'font-size':28,fill:C.cream,opacity:0.85});
   T(g,120,845,'who-gets-paid.pages.dev',{'font-size':32,'font-weight':700,fill:C.gold});
 }});
@@ -261,10 +261,10 @@ scene('Trading cannot create a surplus for everyone','HL p. 213: “Circulation,
   tbl(g,{x:200,y:230,heads:['the coat is worth 10','seller gains','buyer gains','sum'],colW:[400,260,260,260],fs:26,rowH:62,rows:[
    ['sold at its value, 10','0','0','0'],['sold above value, 12','+2','−2','0'],['sold below value, 8','−2','+2','0']].slice(0,Math.min(k+1,3)),bold:(i,j)=>j===3,color:(i,j)=>j===3?C.green:null});
   if(k>=3)bullets(g,['Cheating moves value from one pocket to another and makes none, so the capitalist class as a whole cannot profit by trading.','So Marx leaves the market for “the hidden abode of production... No admittance except on business” (p. 213).'],520,25,Math.min(k-2,2));
-  if(k>=4)note(g,'The sphere of exchange “is in fact a very Eden of the innate rights of man. There alone rule Freedom, Equality, Property and Bentham” (p. 213). He grants the harmony and walks past it.',760);
+  if(k>=4)note(g,'The sphere of exchange “is in fact a very Eden of the innate rights of man. There alone rule Freedom, Equality, Property and Bentham” (p. 213). He grants the harmony of exchange and looks for the surplus in production.',760);
   sweep();});
 
-txt('Labor power is the commodity that makes more than it costs','HL pp. 215–216',[
+txt('Labor power is the one commodity that yields a surplus','HL pp. 215–216',[
  'Labor power is “the aggregate of those mental and physical capabilities existing in a human being” (p. 215), the capacity to work.',
  'It is the one commodity “whose use-value possesses the peculiar property of being a source of value” (p. 215).',
  'The worker is “free in the double sense”: free to sell his capacity for a definite period, and free of any other commodity to sell (pp. 215–216).',
@@ -278,7 +278,7 @@ scene('The worker\'s day','HL pp. 217–219: a bundle worth four hours, a day of
    'Hours one to four replace the wage: necessary labor. Hours five to ten are surplus labor, and surplus value is “nothing but materialized surplus-labour” (p. 218).',
    'The rate of surplus value is surplus over necessary, s/v = 6/4 = 1.5, “an exact expression for the degree of exploitation” (pp. 220–221).'];
   bullets(g,lines,420,24,Math.min(k,4));
-  if(k>=4)note(g,'Everything traded at its value: the bundle, the wool, the loom. “Only exchanges of value equivalents had taken place” (p. 219), and the surplus is still 6.',800);sweep();});
+  if(k>=4)note(g,'The bundle, the wool, and the loom all traded at their value. “Only exchanges of value equivalents had taken place” (p. 219), and the surplus is still 6.',800);sweep();});
 
 scene('Two ways to get more surplus','Lengthen the day, or cheapen the bundle',5,(g,k)=>{
   daybar(g,{x:160,y:215,w:1280,h:64,scale:16,nec:4,day:10,lab:'today: necessary 4, surplus 6, s/v = 1.5',fs:20});
@@ -288,20 +288,20 @@ scene('Two ways to get more surplus','Lengthen the day, or cheapen the bundle',5
    'The first way is longer hours. The 72-page chapter on the working day is the history of this fight, and the Factory Acts are where it ended (pp. 221–222).',
    'The second way is productivity in the wage goods. The worker eats the same bread, it takes less labor to make, so the necessary hours fall and the surplus rises.',
    'Capital has a “were-wolf hunger for surplus-labour” and “oversteps not only the moral, but even the merely physical maximum bounds of the working-day” (p. 221).',
-   'A normal working day is “the result of centuries of struggle between capitalist and labourer” (p. 222). Machinery is the peaceful route to the same end.'];
+   'A normal working day is “the result of centuries of struggle between capitalist and labourer” (p. 222). Machinery gets the same result without the fight.'];
   note(g,cap[Math.min(k,4)],690);sweep();});
 
 scene('You drive: the day on paper','Bundle 5 hours; day 12 hours; 50 working days',3,(g,k)=>{
   bullets(g,['How many hours are necessary labor, and how many are surplus?','What is the rate of surplus value?','How much surplus value does one worker make in 50 days, and what if the bundle falls to 4?'],230,27,3);
   if(k>=1)tbl(g,{x:200,y:520,heads:['','necessary','surplus','s/v','50 days'],colW:[360,200,200,200,240],fs:25,rowH:58,rows:[['bundle 5, day 12','5','7','1.40','350'],['bundle 4, day 12','4','8','2.00','400']].slice(0,k),bold:(i,j)=>j>0});
-  if(k>=2)note(g,'Cheaper bread raised the degree of exploitation with the same hours and the same wage goods. That is relative surplus value, and it is what machines are for.',740);sweep();});
+  if(k>=2)note(g,'Cheaper bread raised the degree of exploitation with the same hours and the same wage goods. That is relative surplus value, and machinery is the main way to get it.',740);sweep();});
 
 // ===== IDEA 2: THE LEDGER =====
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'The ledger',{'font-size':84,'font-weight':700,fill:C.cream});
   T(g,120,452,'c + v + s, and the three ratios (HL pp. 220–231)',{'font-size':44,fill:C.gold});
-  T(g,120,600,'Where Ricardo\'s price equation went, and where it broke again',{'font-size':30,fill:C.cream,opacity:0.85});
+  T(g,120,600,'What happened to Ricardo\'s price equation',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
 scene('One worker-day, element by element','C = c + v, and C′ = c + v + s (HL p. 220)',7,(g,k)=>{
@@ -320,12 +320,12 @@ scene('Three ratios students confuse','HL pp. 220, 225–226, 236',5,(g,k)=>{
    ['c / v','organic composition of capital','25 / 4','6.25'],
    ['r = s / (c + v)','rate of profit, on all capital advanced','6 / 29','0.207'],
    ['r','the same thing, written with the other two','(s/v) ÷ (c/v + 1)','1.5 ÷ 7.25 = 0.207']].slice(0,Math.min(k+1,4)),bold:(i,j)=>j===3});
-  if(k>=4)note(g,'Equation 9.5 (p. 226): r = (s/v) ÷ ((c/v) + 1). Exploitation pushes r up, capital per worker pushes it down. Everything in the laws of motion is this one line.',600);sweep();});
+  if(k>=4)note(g,'Equation 9.5 (p. 226) is r = (s/v) ÷ ((c/v) + 1), so exploitation pushes r up and capital per worker pushes it down. The laws of motion all come from this equation.',600);sweep();});
 
 txt('Who gets the six hours','HL p. 221',[
  'Profits, interest, and rents “were merely the divisions of surplus value among the capitalist class” (p. 221).',
- 'So the bank, the landlord, and the firm are splitting one thing, and the split is a fight among them, not with the worker.',
- 'Ricardo\'s three classes and three shares are still here, with one change: profit and rent are both deductions from the same surplus.',
+ 'So the bank, the landlord, and the firm split one surplus, and that fight is among themselves.',
+ 'Ricardo\'s three classes and three shares are still here, except profit and rent are now both deductions from the same surplus.',
  '> Say said each agency is paid for the utility it adds.',
  '> Marx says each owner is paid a share of the hours the worker did not keep.']);
 
@@ -356,25 +356,25 @@ scene('Table 9.2: prices of production with one profit rate','HL p. 230, Marx\'s
 txt('Three things survive the transformation, and one does not','HL pp. 228, 231',[
  'Profit rates are equal, total price 422 equals total value 422, and total profit 110 equals total surplus value 110 (p. 228).',
  'So surplus value is created in production in proportion to v and redistributed in circulation in proportion to capital; HL: “There is absolutely no inconsistency” (p. 228).',
- 'What is missing: Marx transformed the outputs and “left input prices proportional to values” (p. 231), and he said so himself.',
+ 'Marx transformed the outputs but “left input prices proportional to values” (p. 231), and he said so himself.',
  '> Bortkiewicz (1907) transformed both, and then “only two of Marx\'s three conditions held” (p. 231).',
- '> HL\'s verdict: the tables are incomplete, the argument is not refuted, and the real question is whether abstract labor persuades you (p. 231).']);
+ '> HL conclude that the tables are incomplete but the argument is not refuted, and the real question is whether abstract labor persuades you (p. 231).']);
 
 scene('You drive: two industries','A: c 80, v 20, s 20.   B: c 20, v 80, s 80.   Equalize the profit rate.',3,(g,k)=>{
   bullets(g,['What is the average rate of profit on the 200 of capital?','What is each industry\'s price of production, and how far is it from its value?','Check the three totals.'],230,27,3);
   if(k>=1)tbl(g,{x:200,y:520,heads:['','c + v','profit at 50%','price','value','gap'],colW:[200,200,240,200,200,200],fs:25,rowH:58,rows:[['A','100','50','150','120','+30'],['B','100','50','150','180','−30'],['total','200','100','300','300','0']].slice(0,k>=2?3:1),bold:(i,j)=>i===2});
   if(k>=2)note(g,'Average r = 100/200 = 0.50. A sells 30 above its value and B 30 below, the gaps cancel, and total profit 100 is total s. Same shape as Table 9.2 with two rows.',760);sweep();});
 
-scene('This is Ricardo\'s crack, with Marx\'s answer','The same two-industry problem from the Ricardo deck',4,(g,k)=>{plotmap(g,k,['ric','marx'],[
+scene('Ricardo\'s two-industry problem, with Marx\'s answer','The same two-industry problem from the Ricardo deck',4,(g,k)=>{plotmap(g,k,['ric','marx'],[
  'Ricardo found that equal profit rates make prices deviate from labor values when capital per worker differs.',
  'Marx keeps the labor theory for the total and lets competition redistribute the surplus across industries.',
- 'The marginalists drop the labor theory instead, and that is the exit economics took.']);sweep();});
+ 'The marginalists drop the labor theory instead, and economics followed them.']);sweep();});
 
 // ===== IDEA 3: PROPERTY AND THE LAWS OF MOTION =====
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'The laws of motion',{'font-size':84,'font-weight':700,fill:C.cream});
-  T(g,120,452,'property, accumulation, and what accumulation does (HL pp. 231–244)',{'font-size':44,fill:C.gold});
+  T(g,120,452,'Property and accumulation (HL pp. 231–244)',{'font-size':44,fill:C.gold});
   T(g,120,600,'Concentration, a falling rate of profit, a reserve army, crises, alienation',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
@@ -390,7 +390,7 @@ scene('Where the first capital came from','HL pp. 232–234, against the abstine
    ['the workers','Free laborers appeared and chose to sell their labor.','Enclosure and the seizure of Church, State, common, and clan lands made “a \'free\'... proletariat” (p. 234), “whipped, branded, tortured” into wage discipline.'],
    ['the money','Saved out of income.','Gold and silver from the Americas, the East Indies, the slave trade, “the colonies, the national debt, the modern mode of taxation, and the protectionist system” (p. 234).'],
    ['the verdict','Property is just because it began in labor and saving.','“Force is the midwife of every old society pregnant with a new one.” Capital “comes dripping from head to foot, from every pore, with blood and dirt” (p. 234).']]});
-  if(k>=4)note(g,'Demsetz\'s beaver and Marx\'s enclosure are the same event told twice. Demsetz asks when a right is worth enforcing; Marx asks who held the whip.',828);sweep();});
+  if(k>=4)note(g,'Demsetz\'s beaver and Marx\'s enclosure describe the same event. Demsetz asks when a right is worth enforcing, and Marx asks who had the power to enforce it.',828);sweep();});
 
 txt('“Accumulate, accumulate! That is Moses and the prophets!”','HL pp. 220, 234–236',[
  'Once capitalists own the means of production they become advocates of “law and order” (p. 234).',
@@ -410,7 +410,7 @@ txt('What holds the rate up, and why this was not a forecast','HL pp. 237–238'
  'Marx “joined Smith, Ricardo, and Mill, and was later to be joined by Keynes” in expecting the rate to fall (p. 237).',
  'HL: the tendency “was not an empirical prediction,” and “the most glaring deficiency” is that he never related s/v to c/v (p. 238).',
  '> Capital-saving inventions may have kept c/v from rising at all.',
- '> Okishio (1961) showed cost-cutting innovation cannot lower r at a fixed real wage, which is where the mainstream left it.']);
+ '> Okishio (1961) showed cost-cutting innovation cannot lower r at a fixed real wage, and most economists accept that result.']);
 
 scene('The reserve army replaces Malthus','HL pp. 238–239: “belongs to capital quite as absolutely as if the latter had bred it at its own cost”',5,(g,k)=>{
   flow(g,{nodes:[
@@ -421,7 +421,7 @@ scene('The reserve army replaces Malthus','HL pp. 238–239: “belongs to capit
   const cap=['Malthus got a subsistence wage from births. Marx gets it from capital, and “totally rejected Malthus\'s principle of population” (p. 238). The numbers are ours.',
    'A boom hires the idle and bids the wage up, which cuts s/v.',
    'So capital answers with machinery, the reserve army refills, and the wage falls back. The army is “a necessary product of accumulation” (p. 239).',
-   'Kalecki (1943) and Shapiro and Stiglitz (1984) kept this: unemployment is what keeps the employed in line.',
+   'Kalecki (1943) and Shapiro and Stiglitz (1984) kept this idea, that unemployment keeps the employed in line.',
    'Restricted wages also limit what workers can buy, which is the first half of the crisis argument (p. 239).'];
   note(g,cap[Math.min(k,4)],560);sweep();});
 
@@ -429,8 +429,8 @@ scene('Two departments have to balance','Capital vol. 2, chs. 20–21, Marx\'s o
   tbl(g,{x:160,y:230,heads:['department','c','v','s','output'],colW:[480,200,200,200,200],fs:26,rowH:64,rows:[
    ['I, capital goods','4000','1000','1000','6000'],['II, consumer goods','2000','500','500','3000']].slice(0,Math.min(k+1,2)),bold:(i,j)=>j===4});
   if(k>=2)T(g,160,470,'balance for simple reproduction:   v_I + s_I  =  c_II        1000 + 1000  =  2000',{'font-size':28,'font-weight':700,fill:C.green});
-  if(k>=3)bullets(g,['Department I needs to sell 2000 of machines to Department II, and Department II needs to sell 2000 of bread to Department I\'s workers and owners.','Break the balance and one department holds unsold goods: a crisis from “a structural imbalance between the productive capacities of the two sectors and the distribution of income” (p. 240).'],540,24,Math.min(k-2,2));
-  if(k>=4)note(g,'This is not Malthus\'s general glut and HL say so (p. 240). It is Leontief\'s table before Leontief, and the cycle Marx expected is “decennial” (p. 240).',790);sweep();});
+  if(k>=3)bullets(g,['Department I needs to sell 2000 of machines to Department II, and Department II needs to sell 2000 of bread to Department I\'s workers and owners.','Break the balance and one department holds unsold goods, a crisis from “a structural imbalance between the productive capacities of the two sectors and the distribution of income” (p. 240).'],540,24,Math.min(k-2,2));
+  if(k>=4)note(g,'HL say this is not Malthus\'s general glut (p. 240). Leontief\'s input-output table descends from it, and the cycle Marx expected is “decennial” (p. 240).',790);sweep();});
 
 scene('Where Marx sits on the map of slumps','The map from the Say and Senior deck, with one dot added',4,(g,k)=>{
   const X0=160,X1=1440,Y=540;const px=f=>X0+f*(X1-X0);
@@ -445,7 +445,7 @@ scene('Where Marx sits on the map of slumps','The map from the Say and Senior de
   const cap=['Here is the map from two weeks ago.',
    'Marx goes on the right, beside Malthus: a slump is built into accumulation, through the two departments and the wage share.',
    'He differs from Malthus on the cure. Malthus wants landlords to spend; Marx says there is no cure inside the system, and “the expropriators are expropriated” (p. 243).',
-   'Keynes and the New Keynesians took the demand side without the ending. That is the piece that went home.'];
+   'Keynes and the New Keynesians took the demand side without the ending.'];
   note(g,cap[Math.min(k,3)],780);sweep();});
 
 scene('Misery rises even when wages do','HL pp. 242–243: the law of increasing misery',5,(g,k)=>{
@@ -466,7 +466,7 @@ scene('Three readings of the same books','What each one keeps',4,(g,k)=>{
    ['HL, 2011','The analysis of capitalism “stands quite independently” of the forecast (pp. 243–244); the transformation charge is “erroneous” (p. 228); 1989–91 cannot disprove a theory of capitalism (p. 244).','Concedes the untransformed inputs, the missing link between s/v and c/v, and that misery was channeled into apathy by repression (pp. 231, 238, 243).'],
    ['the mainstream','Value from the last unit (1871); each factor paid what it adds (Clark 1899); values can be erased (Samuelson 1971); the falling rate is not a theorem (Okishio 1961).','Keeps the pieces from Tuesday\'s map: the reserve army, the reproduction schemes, M–C–M′, the cycle, exploitation as a wage below marginal product.'],
    ['Lenin, 1917','Capitalism\'s last stage is imperialism (1916); a vanguard party makes the revolution where the chain is weakest, which was Russia, not England.','Drops Marx\'s expectation that revolution comes first in the most industrial countries, and adds central planning, which Capital never describes.']]});
-  if(k>=3)note(g,'Which Marx you meet depends on which reading you were handed. Our book hands you the first one, so you should know there are two more.',790);sweep();});
+  if(k>=3)note(g,'HL give you the first reading, so this slide gives you the other two.',790);sweep();});
 
 scene('What it became','Outside HL: the century that read him',5,(g,k)=>{
   tline(g,k,{y0:1910,y1:1995,y:470,ticks:[1920,1940,1960,1980],ev:[
@@ -482,7 +482,7 @@ scene('What it became','Outside HL: the century that read him',5,(g,k)=>{
   const cap=['Lenin turned a theory of capitalism into a program for seizing a state, in a country Marx thought was two revolutions early.',
    'Planning, collectivization, and the Terror are Stalin\'s, and nothing in Capital describes a planned economy. The Cold War gave the United States its opponent for forty years.',
    'China, Korea, and later Cuba and Vietnam were peasant countries. Marx expected the first revolution in England.',
-   'Guevara read Marx as a medical student; so did Lenin as a law student. The readers were students, and the books were the ones Engels finished.',
+   'Guevara read Marx as a medical student and Lenin as a law student, and the books they read were the ones Engels finished.',
    'HL: “only events in capitalist economies could possibly prove him wrong” (p. 244). You can accept that and still note that every state built in his name failed or changed.'];
   note(g,cap[Math.min(k,4)],790);sweep();});
 
@@ -497,7 +497,7 @@ scene('The semester on one page','Every writer\'s answer to the course question'
    ['Bastiat, 1850','utility in exchange','a payment for a service','impossible','harmony by Providence'],
    ['Mill, 1848','cost, with both theories','a residual and a price','periodic, Say\'s Law kept','harmony with reform'],
    ['Marx, 1867','abstract labor','surplus labor, s','built into accumulation','conflict, measured by s/v']].slice(0,Math.min(k+1,8)),bold:(i,j)=>i===7,color:(i,j)=>i===7?C.brick:null});
-  if(k>=8)note(g,'Jevons, Menger, and Walras answer none of these questions. They ask what the last unit is worth, and that is where the next course begins.',720);sweep();});
+  if(k>=8)note(g,'Jevons, Menger, and Walras answer none of these questions. They ask instead what the last unit is worth, the question the next course starts with.',720);sweep();});
 
 txt('What to remember','',[
  'Surplus value comes from buying labor power at its four-hour value and using it for ten, so a fair exchange still leaves six hours for the buyer.',
