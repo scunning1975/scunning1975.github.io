@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marx I: Who He Was and What He Left</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#FBFAF7;--green:#154734;--gold:#FFB81C;--golddeep:#C98F00;--ink:#1A1A1A;--warm:#6B7280;--brick:#9B2C2C;--pale:#D8D4CB;--earth:#8C7B6B;--mist:#EDE9DE}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--cream)}
+  body{cursor:pointer;user-select:none;-webkit-user-select:none}
+  #stage{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  svg text{font-family:"Fira Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+  svg text:not([fill]){fill:var(--ink)}
+  svg rect.bar{transition:x .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),y .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+  .fade{transition:opacity .45s ease}
+  #help{position:fixed;left:16px;bottom:12px;font:13px "Fira Sans",sans-serif;color:var(--pale)}
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1600" height="900" fill="#FBFAF7"/>
+  <text id="title" x="80" y="92" font-size="50" font-weight="700" fill="#154734" class="fade"></text>
+  <rect x="80" y="114" width="146" height="3" fill="#FFB81C"/>
+  <text id="sub" x="80" y="150" font-size="24" fill="#6B7280" class="fade"></text>
+  <g id="body"></g>
+  <text id="counter" x="1565" y="882" font-size="18" fill="#D8D4CB" text-anchor="end"></text>
+</svg>
+<div id="help">→ or click: next · ← or shift-click: back · End fills the scene · N next scene · F full screen · R restart</div>
+<script>
+(() => {
+const NS='http://www.w3.org/2000/svg';
+const C={green:'#154734',gold:'#FFB81C',golddeep:'#C98F00',ink:'#1A1A1A',warm:'#6B7280',brick:'#9B2C2C',pale:'#D8D4CB',earth:'#8C7B6B',mist:'#EDE9DE',cream:'#FBFAF7'};
+const $=id=>document.getElementById(id);
+const el=(tag,attrs,parent,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;(parent||$('body')).appendChild(e);return e;};
+const T=(g,x,y,s,a)=>el('text',Object.assign({x,y,'font-size':24,fill:C.ink},a||{}),g,s);
+const fmt=(v,d)=>v.toFixed(d==null?2:d);
+const pct=r=>Math.round(r*100)+'%';
+
+// ---------------- text helpers ----------------
+function note(g,text,y){const words=text.split(' ');let line='',lines=[];
+  for(const wd of words){if((line+' '+wd).length>120){lines.push(line);line=wd;}else line=line?line+' '+wd:wd;}
+  lines.push(line);lines.forEach((l,i)=>el('text',{x:80,y:(y||805)+i*30,'font-size':23,fill:C.ink},g,l));}
+function bullets(g,lines,y0,size,nshow){const fs=size||33,lh=Math.round(fs*1.3),gap=Math.round(fs*1.1),maxc=86;
+  // a line starting with '>' is a sub-bullet: indented, smaller, en dash
+  const items=lines.map(l=>l.startsWith('>')?{sub:true,t:l.slice(1).trim()}:{sub:false,t:l});
+  const wrapped=items.map(it=>{const mc=it.sub?maxc+8:maxc;const words=it.t.split(' ');let line='',rows=[];for(const wd of words){if((line+' '+wd).length>mc){rows.push(line);line=wd;}else line=line?line+' '+wd:wd;}rows.push(line);return rows;});
+  const lhOf=it=>it.sub?Math.round((fs-5)*1.3):lh;
+  const gapAfter=i=>(items[i+1]&&items[i+1].sub)?Math.round(gap*0.45):gap;
+  const H=wrapped.reduce((a,r,i)=>a+r.length*lhOf(items[i])+(i<wrapped.length-1?gapAfter(i):0),0);
+  let y=y0||Math.max(200,200+(640-H)/2)+fs; // vertically center the block in y=200..840
+  wrapped.forEach((rows,i)=>{const it=items[i];const f=it.sub?fs-5:fs;const op=(nshow!=null&&i>=nshow)?0:1;
+    el('text',{x:it.sub?150:90,y:y,'font-size':f,fill:it.sub?C.warm:C.gold,'font-weight':700,opacity:op},g,it.sub?'–':'•');
+    rows.forEach((r,k)=>el('text',{x:it.sub?185:130,y:y+k*lhOf(it),'font-size':f,fill:it.sub?C.warm:C.ink,opacity:op,class:'fade'},g,r));y+=rows.length*lhOf(it)+gapAfter(i);});}
+// animated rect with memory across scenes
+let bars={};const drawn={};
+function abar(g,key,x,y,w,h,fill,o){o=o||{};const rc=el('rect',Object.assign({class:'bar',fill,stroke:'#fff','stroke-width':1.5},o.attrs||{}),g);
+  const prev=bars[key];if(prev){rc.setAttribute('x',prev.x);rc.setAttribute('y',prev.y);rc.setAttribute('width',prev.w);rc.setAttribute('height',prev.h);}
+  else{rc.setAttribute('x',x);rc.setAttribute('y',y+h/2);rc.setAttribute('width',w);rc.setAttribute('height',0);}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{rc.setAttribute('x',x);rc.setAttribute('y',y);rc.setAttribute('width',w);rc.setAttribute('height',h);}));
+  bars[key]={x,y,w,h};drawn[key]=1;
+  if(o.label!=null){const t=el('text',{x:x+w/2,y:y+h/2+(o.fs||22)/3,'font-size':o.fs||22,'font-weight':700,'text-anchor':'middle',fill:o.lc||'#fff',class:'fade',opacity:prev?1:0},g,o.label);if(!prev)setTimeout(()=>t.setAttribute('opacity',1),350);}
+  return rc;}
+function sweep(){for(const k in bars)if(!drawn[k])delete bars[k];for(const k in drawn)delete drawn[k];}
+
+// ---------------- generic staged table ----------------
+function tbl(g,o){ // {x,y,heads,rows,colW,show,fresh,fs,rowH,color(i,j),bold(i,j)}
+  const fs=o.fs||22,rowH=o.rowH||48;let cx=o.x;const xs=[];
+  for(let j=0;j<o.heads.length;j++){xs.push(cx+o.colW[j]/2);cx+=o.colW[j];}
+  o.heads.forEach((h,j)=>{const on=!o.show||o.show[j];const lines=String(h).split('\n');lines.forEach((ln,q)=>el('text',{x:xs[j],y:o.y-(lines.length-1-q)*20,'font-size':17,'text-anchor':'middle',fill:on?C.warm:C.pale},g,ln));});
+  el('line',{x1:o.x,y1:o.y+12,x2:cx,y2:o.y+12,stroke:C.pale,'stroke-width':2},g);
+  o.rows.forEach((row,i)=>{const y=o.y+rowH*(i+1)+10;
+    if(o.hl&&o.hl.includes(i))el('rect',{x:o.x-8,y:y-32,width:cx-o.x+16,height:rowH,fill:'#FFF3CF',rx:6},g);
+    row.forEach((v,j)=>{if(o.show&&!o.show[j])return;const fresh=o.fresh===j;
+      const t=el('text',{x:xs[j],y,'font-size':fs,'text-anchor':'middle',fill:(o.color&&o.color(i,j))||C.ink,'font-weight':(o.bold&&o.bold(i,j))?700:400,class:'fade',opacity:fresh?0:1},g,v);
+      if(fresh)setTimeout(()=>t.setAttribute('opacity',1),30);});});
+  return {right:cx,bottom:o.y+rowH*(o.rows.length+1)+10};}
+
+// ---------------- model 1: hunters ----------------
+function hunt(g,k,bv,dr,factor,o){ // bv beaver days, dr deer days, factor = productivity change in deer hunting at stage 2
+  const unit=300,X=420;const deer=k>=2?dr/factor:dr;
+  const row=(key,y,name,days,fill)=>{T(g,110,y+40,name,{'font-size':28,'font-weight':500});
+    abar(g,key,X,y,days*unit-6,60,fill,{label:(+days.toFixed(2))+(days===1?' day':' days'),lc:'#fff'});};
+  row('bv',230,'One beaver',bv,C.earth);row('dr',330,'One deer',deer,C.gold);
+  if(k>=1){const ratio=bv/deer;T(g,110,500,'1 beaver  =  '+(+ratio.toFixed(2))+' deer',{'font-size':48,'font-weight':700,fill:C.green});
+    T(g,110,548,'The exchange ratio is the ratio of the labor it takes to get each one.',{fill:C.warm});}
+  if(k>=2){T(g,110,630,(o&&o.cause)||'The hunters learn to mask their scent. No new tool, no one else\'s labor: a skill.',{'font-size':26});T(g,110,672,'Deer hunting gets '+factor+'× as productive. A deer now takes '+(+deer.toFixed(2))+(deer===1?' day.':' days.'),{'font-size':26,fill:C.green,'font-weight':500});}
+  if(k>=3)note(g,o&&o.note||'Hunters are richer: '+factor+'× the deer for the same work. And each deer is worth less, because less labor is in it. Riches rose, value fell. “Every diminution must lower it.” (HL p. 99)',735);
+  sweep();}
+
+// ---------------- model 1b: the stockings stack ----------------
+function stack(g,k,layers){const X=200,W=260,B=680,px=44;let y=B,sum=0;
+  layers.forEach((L,i)=>{if(i>k)return;const h=L.h*px;y-=h;sum+=L.h;abar(g,'st'+i,X,y,W,h,L.c,{label:L.h+' h',fs:20,lc:L.dark?C.ink:'#fff'});
+    T(g,X+W+24,y+h/2+8,L.name,{'font-size':24,fill:i===k?C.ink:C.warm,'font-weight':i===k?500:400});});
+  el('line',{x1:X-20,y1:B,x2:X+W+20,y2:B,stroke:C.ink,'stroke-width':2},g);
+  T(g,X+W/2,B+34,'one pair of stockings',{'text-anchor':'middle',fill:C.warm,'font-size':20});
+  T(g,1000,300,'labor embodied so far',{fill:C.warm,'font-size':20});T(g,1000,370,sum+' hours',{'font-size':54,'font-weight':700,fill:C.green});
+  if(k>=layers.length-1){T(g,1000,450,'The stockings exchange for anything else',{'font-size':24});T(g,1000,486,'that took '+sum+' hours, the loom\'s share included.',{'font-size':24});
+    note(g,'“The aggregate sum of these various kinds of labour determines the quantity of other things for which these stockings will exchange.” A loom is “so much partly produced cloth.” (HL p. 102)',770);}
+  sweep();}
+
+// ---------------- model 2: the day's product in hours ----------------
+function split(g,k,L,Lw,o){const X=110,W=1380,Y=300,H=130,px=W/L;const Lp=L-Lw;
+  T(g,X,Y-22,'the day\'s product: '+o.n+' workers × '+(L/o.n)+' hours  =  '+L+' hours of value',{fill:C.warm,'font-size':22});
+  el('rect',{x:X,y:Y,width:W,height:H,fill:'none',stroke:C.ink,'stroke-width':2},g);
+  if(k>=1){abar(g,'w',X,Y,Lw*px,H,C.earth,{label:'wages '+Lw,fs:30});
+    T(g,X,Y+H+40,'the necessaries of '+o.n+' workers took '+Lw+' hours to make: '+o.n+' baskets × '+(Lw/o.n)+' hours each',{'font-size':22});}
+  if(k>=2){abar(g,'p',X+Lw*px,Y,Lp*px,H,C.green,{label:'profit '+Lp,fs:30});
+    T(g,X,Y+H+78,'what is left after the necessaries are replaced goes to the capitalist: '+Lp+' hours',{'font-size':22});}
+  if(k>=3){T(g,X,560,'r  =  '+Lp+' ÷ '+Lw+'  =  '+fmt(Lp/Lw),{'font-size':40,'font-weight':700,fill:C.green});
+    T(g,X,600,'r is the rate of profit: profit divided by the wages the capitalist advanced. He laid out '+Lw+' hours of goods and got back '+L+'. The same r as the corn model.',{'font-size':21,fill:C.ink});}
+  if(o.echo&&(k>=4||o.opener))T(g,X,o.opener?580:640,o.echo,{fill:C.warm,'font-size':22});
+  if(k>=(o.echo?5:4)&&o.note)note(g,o.note,735);
+  sweep();}
+
+// ---------------- model 3: time-dated labor, two goods ----------------
+function timing(g,k,A,Bn,Bl,rs,o){ // steps 0-3 build the picture at rs[0]; later steps change r
+  const INTRO=4;const ri=k<INTRO?0:Math.min(k-INTRO,rs.length-1);const r=rs[ri],w=o.w||1,X=110,unit=22,LINE=X+520;
+  const yr=(x,y,h,fill,key,lab)=>abar(g,key,x,y,h*unit,56,fill,{label:lab,fs:20});
+  T(g,X,235,'last year',{fill:C.warm,'font-size':20});T(g,X+560,235,'this year',{fill:C.warm,'font-size':20});
+  el('line',{x1:LINE,y1:220,x2:LINE,y2:420,stroke:C.pale,'stroke-width':2,'stroke-dasharray':'6 5'},g);
+  T(g,X+820,275,'Good A',{'font-size':26,'font-weight':500});yr(X+560,250,A,C.earth,'A0',A+' hours');
+  if(k>=1){T(g,X+820,355,'Good B',{'font-size':26,'font-weight':500});yr(LINE-12-Bl*unit,330,Bl,C.gold,'B1',Bl+' hours');yr(X+560,330,Bn,C.earth,'B0',Bn+' hours');}
+  if(k>=2)T(g,X,470,'r = '+pct(r),{'font-size':44,'font-weight':700,fill:C.green});
+  const pA=w*(1+r)*A, pB=w*(1+r)*(Bn+Bl*(1+r));
+  const f=(1+r).toFixed(2);
+  const rows=[['A',A,`${w} × ${f} × ${A}`,fmt(pA)],['B',Bn+Bl,`${w} × ${f} × (${Bn} + ${Bl} × ${f})`,fmt(pB)]];
+  if(k>=2)tbl(g,{x:X+300,y:470,heads:['good','labor (hours)','price = w(1+r) × [now + last year × (1+r)]','price'],colW:[90,150,620,140],rows:k>=3?rows:rows.slice(0,1),fs:24,rowH:52,color:(i,j)=>j===3?C.green:C.ink,bold:(i,j)=>j===3});
+  if(k>=INTRO){T(g,X+300,650,'price of B ÷ price of A  =  '+fmt(pB/pA),{'font-size':34,'font-weight':700,fill:ri===0?C.green:C.brick});
+    T(g,X+300,690,'labor in B ÷ labor in A  =  '+fmt((Bn+Bl)/A),{'font-size':24,fill:C.warm});}
+  const intro=['Good A: ten hours of labor, all of it this year.','Good B: the same ten hours, but five of them were done last year, on a tool that is used up now.','Start with no charge for waiting: r = 0. Price A.','Price B the same way. Last year\'s hours get multiplied by (1 + r) once more, which at r = 0 changes nothing.'];
+  if(k<INTRO)note(g,intro[k],745);else if(o.notes&&o.notes[ri])note(g,o.notes[ri],745);
+  sweep();}
+
+// ---------------- compounding stair ----------------
+function stair(g,k){const vals=[100,110,121,133.10,146.41],adds=['','+ 10','+ 11','+ 12.10','+ 13.31'],labs=['wage paid, year 1','end of year 1','end of year 2','end of year 3','end of year 4: sold'];
+  const X=140,B=700,px=3.4,bw=200,gap=70;
+  vals.forEach((v,i)=>{if(i>k)return;const h=v*px,x=X+i*(bw+gap);abar(g,'sr'+i,x,B-h,bw,h,i===0?C.earth:C.green,{label:'$'+fmt(v),fs:26});
+    T(g,x+bw/2,B+32,labs[i],{'text-anchor':'middle','font-size':18,fill:C.warm});if(i>0)T(g,x+bw/2,B-h-14,adds[i],{'text-anchor':'middle','font-size':22,fill:C.golddeep,'font-weight':700});});
+  if(k>=4)note(g,'$100 of wages paid four years before the sale must be worth $146.41 in the price: $100 to repay the wage and $46.41 of profit for having $100 tied up for four years at 10 percent. Two years tied up would add only $21. (HL pp. 107–108)',765);
+  sweep();}
+
+// ---------------- Figure 5.7: x and y as time-dated labor ----------------
+function fig57(g,k){const X=200,unit=0.85,bw=130,gap=60,B0=390,B1=700;
+  const yrs=['4 years ago','3 years ago','2 years ago','last year','this year'];
+  yrs.forEach((s,i)=>T(g,X+i*(bw+gap)+bw/2,738,s,{'text-anchor':'middle','font-size':18,fill:C.warm}));
+  const good=(key,base,labs,name,fill)=>{T(g,X-120,base-40,name,{'font-size':30,'font-weight':700,fill:C.green});
+    labs.forEach((h,i)=>{if(h==null)return;abar(g,key+i,X+i*(bw+gap),base-h*unit,bw,h*unit,fill,{label:h,fs:22});});};
+  good('x',B0,[75,75,75,75,100],'x',C.earth);
+  if(k>=1)good('y',B1,[null,null,50,50,300],'y',C.gold);
+  T(g,1130,300,'x: 400 hours over five years',{'font-size':24});T(g,1130,336,'100 now, 75 in each of four past years',{'font-size':20,fill:C.warm});
+  if(k>=1){T(g,1130,560,'y: 400 hours over three years',{'font-size':24});T(g,1130,596,'300 now, 50 in each of two past years',{'font-size':20,fill:C.warm});
+    note(g,'Same labor in each, 400 hours per 100 units. The difference is only when the labor was done. x has more past labor and a longer wait, which Ricardo would call more fixed capital, more durable capital, or slower turnover. HL p. 106: all three are the same thing. (Figure 5.7, p. 109)',775);}
+  sweep();}
+
+// ---------------- Tables 5.1 and 5.2 ----------------
+function table5(g,k,o){const show=[true,true,k>=1,k>=2,k>=3,k>=4];
+  const heads=['','A\nlabor cost\n(now × w)','B\nmachinery\n(past labor, compounded)','C\nprofit\nr × (A + B)','D\ntotal\nA + B + C','E\nprice per unit\nD ÷ 100'];
+  const t=tbl(g,{x:120,y:300,heads,rows:o.rows,colW:[120,220,300,240,240,240],show,fresh:k,fs:28,rowH:70,color:(i,j)=>j===5?C.green:C.ink,bold:(i,j)=>j===5});
+  T(g,120,230,'wage w = $'+o.w+'   ·   profit rate r = '+o.r+'   ·   400 hours in each good',{'font-size':24,fill:C.warm});
+  if(k>=4){T(g,120,560,'price of x ÷ price of y  =  '+o.ratio,{'font-size':40,'font-weight':700,fill:C.green});if(o.extra)T(g,120,610,o.extra,{'font-size':24,fill:C.brick});}
+  if(k>=4&&o.note)note(g,o.note,735);}
+
+
+// ---------------- scenes ----------------
+const S=[];
+const txt=(title,sub,lines,extra)=>S.push({title,sub,stages:lines.length,draw:(g,k)=>{bullets(g,lines,null,null,k+1);if(extra)extra(g);}});
+const scene=(title,sub,n,draw)=>S.push({title,sub,stages:n,draw});
+
+function cols2(g,k,o){const wrap=(t,mc)=>{const w=t.split(' ');let l='',out=[];for(const x of w){if((l+' '+x).length>mc){out.push(l);l=x;}else l=l?l+' '+x:x;}out.push(l);return out;};
+  const XL=o.xl||110,XM=o.xm||560,XR=o.xr||880,fs=o.fs||22,lh=Math.round(fs*1.3);
+  T(g,XM,232,o.hl,{'font-size':18,fill:C.warm});T(g,XR,232,o.hr,{'font-size':18,fill:C.warm});
+  el('line',{x1:XL-10,y1:246,x2:1520,y2:246,stroke:C.pale,'stroke-width':2},g);
+  let y=290;o.rows.slice(0,Math.min(k+1,o.rows.length)).forEach(([lab,a,b])=>{const la=wrap(a,o.mcl||32),lb=wrap(b,o.mcr||50);const n=Math.max(la.length,lb.length);
+    T(g,XL,y,lab,{'font-size':fs-2,'font-weight':700,fill:C.ink});la.forEach((ln,q)=>T(g,XM,y+q*lh,ln,{'font-size':fs,fill:C.brick}));lb.forEach((ln,q)=>T(g,XR,y+q*lh,ln,{'font-size':fs,fill:C.green}));y+=n*lh+16;});
+  el('line',{x1:XR-30,y1:252,x2:XR-30,y2:Math.max(260,y-24),stroke:C.pale,'stroke-width':2},g);return y;}
+
+function rbul(g,lines,x,y,fs,mc,nshow){const wrap=(t,m)=>{const w=t.split(' ');let l='',out=[];for(const z of w){if((l+' '+z).length>m){out.push(l);l=z;}else l=l?l+' '+z:z;}out.push(l);return out;};
+  lines.forEach((t0,i)=>{if(nshow!=null&&i>=nshow)return;const sub=t0.startsWith('>');const t=sub?t0.slice(1).trim():t0;const f=sub?fs-4:fs,lh=Math.round(f*1.3);const rows=wrap(t,sub?mc+6:mc);const xx=sub?x+34:x;
+    el('text',{x:xx-26,y,'font-size':f,fill:sub?C.warm:C.gold,'font-weight':700},g,sub?'–':'•');rows.forEach((r,q)=>el('text',{x:xx,y:y+q*lh,'font-size':f,fill:sub?C.warm:C.ink,class:'fade'},g,r));
+    const nextSub=lines[i+1]&&lines[i+1].startsWith('>');y+=rows.length*lh+Math.round(f*(nextSub?0.4:0.9));});}
+
+
+// ---------------- flowchart helper ----------------
+function flow(g,o){const N={};o.nodes.forEach((n,i)=>{N[n.id]=n;if(o.showN!=null&&i>=o.showN)return;el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:10,fill:n.fill||C.mist,stroke:n.stroke||'none','stroke-width':2},g);
+    const lines=String(n.t).split('\n');const top=n.sub?n.y+30:n.y+n.h/2+8-(lines.length-1)*13;lines.forEach((ln,q)=>T(g,n.x+n.w/2,top+q*26,ln,{'text-anchor':'middle','font-size':n.fs||21,'font-weight':700,fill:n.fg||C.ink}));
+    if(n.sub){n.sub.split('\n').forEach((ln,q)=>T(g,n.x+n.w/2,n.y+56+q*20,ln,{'text-anchor':'middle','font-size':16,fill:n.fg?n.fg:C.warm}));}});
+  o.edges.forEach((e,i)=>{if(o.showE!=null&&i>=o.showE)return;const a=N[e[0]],b=N[e[1]];if(!a||!b)return;const ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;
+    const clip=(n,cx,cy,dx,dy)=>{const tx=dx!==0?(n.w/2)/Math.abs(dx):1e9,ty=dy!==0?(n.h/2)/Math.abs(dy):1e9;const t=Math.min(tx,ty);return [cx+dx*t,cy+dy*t];};
+    const dx=bx-ax,dy=by-ay;const [x1,y1]=clip(a,ax,ay,dx,dy);const [x2,y2]=clip(b,bx,by,-dx,-dy);
+    const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;const ex=x2-ux*10,ey=y2-uy*10;const col=e[3]||C.warm;
+    el('line',{x1,y1,x2:ex,y2:ey,stroke:col,'stroke-width':3,'stroke-dasharray':e[4]||null},g);
+    el('polygon',{points:`${x2},${y2} ${ex-uy*7},${ey+ux*7} ${ex+uy*7},${ey-ux*7}`,fill:col},g);
+    if(e[2])T(g,(x1+x2)/2+(e[5]||0),(y1+y2)/2+(e[6]||-8),e[2],{'text-anchor':'middle','font-size':16,fill:col});});}
+
+
+
+// plot reminder: the two-lines map with the current writer highlighted
+function plotmap(g,k,focus,lines,sub){
+  const nodes=[
+   {id:'smith',x:620,y:200,w:360,h:64,t:'Smith, 1776',sub:'invisible hand; a state for the rich',fill:C.pale},
+   {id:'ric',x:180,y:320,w:330,h:58,t:'Ricardo, 1817',sub:'value is labor; profit a deduction',fill:'#F3D9D9'},
+   {id:'ben',x:1090,y:320,w:330,h:58,t:'Bentham',sub:'value is utility; the chest',fill:'#DCEBDD'},
+   {id:'hod',x:180,y:420,w:330,h:58,t:'Hodgskin, Thompson',sub:'labor is the only real cost',fill:'#F3D9D9'},
+   {id:'say',x:1090,y:420,w:330,h:58,t:'Say · Senior',sub:'coequal agencies; abstinence',fill:'#DCEBDD'},
+   {id:'marx',x:180,y:520,w:330,h:58,t:'Marx, 1867',sub:'exploitation, crisis',fill:'#F3D9D9'},
+   {id:'bas',x:1090,y:520,w:330,h:58,t:'Bastiat, 1850',sub:'exchange is everything',fill:'#DCEBDD'},
+   {id:'mill',x:620,y:600,w:360,h:64,t:'Mill, 1848',sub:'both lines, and reform',fill:C.pale}];
+  nodes.forEach(n=>{if(focus.includes(n.id)){n.fill=C.gold;n.fg=C.ink;n.stroke=C.golddeep;}});
+  const edges=[['smith','ric'],['smith','ben'],['ric','hod'],['ben','say'],['hod','marx'],['say','bas'],['ric','mill','',C.brick,'6 5'],['say','mill','',C.green,'6 5']];
+  flow(g,{nodes,edges});
+  T(g,345,300,'production: conflict',{'text-anchor':'middle','font-size':18,fill:C.brick,'font-weight':700});T(g,1255,300,'exchange: harmony',{'text-anchor':'middle','font-size':18,fill:C.green,'font-weight':700});
+  bullets(g,lines,700,24,Math.min(k,lines.length));}
+
+// ---------------- scenes: Bastiat and Mill ----------------
+// cover
+
+// ---------------- timeline helper ----------------
+function tline(g,k,o){const X0=o.x0||120,X1=o.x1||1480,Y=o.y||500,y0=o.y0,y1=o.y1;const px=y=>X0+(y-y0)/(y1-y0)*(X1-X0);
+  el('line',{x1:X0,y1:Y,x2:X1,y2:Y,stroke:C.ink,'stroke-width':3},g);
+  (o.ticks||[]).forEach(y=>{el('line',{x1:px(y),y1:Y-8,x2:px(y),y2:Y+8,stroke:C.ink,'stroke-width':2},g);T(g,px(y),Y+34,String(y),{'text-anchor':'middle','font-size':17,fill:C.warm});});
+  o.ev.forEach((e,i)=>{if(e.g>k)return;const x=px(e.y),up=e.side==='up',col=e.col||C.green;const ly=up?Y-(e.h||60):Y+(e.h||60);
+    el('line',{x1:x,y1:Y,x2:x,y2:up?ly+10:ly-26,stroke:col,'stroke-width':2,'stroke-dasharray':'4 4'},g);el('circle',{cx:x,cy:Y,r:7,fill:col},g);
+    const lines=e.t.split('\n');lines.forEach((ln,q)=>T(g,x,ly+q*21,ln,{'text-anchor':e.anchor||'middle','font-size':e.fs||18,'font-weight':q===0?700:400,fill:q===0?col:C.warm}));});}
+
+// ---------------- scenes ----------------
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);
+  el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'Karl Marx, I',{'font-size':92,'font-weight':700,fill:C.cream});
+  T(g,120,452,'Who he was, what he wrote, and what economics kept',{'font-size':40,fill:C.gold});
+  T(g,120,575,'Scott Cunningham  ·  History of Economic Thought  ·  Baylor University',{'font-size':36,fill:C.cream});
+  T(g,120,625,'ECO 4343/5343  ·  Hunt & Lautzenheiser ch. 9, pp. 202–246',{'font-size':30,fill:C.cream,opacity:0.62});
+  T(g,120,705,'Today: the man, the century, the three ideas, and the map of what became of them',{'font-size':28,fill:C.cream,opacity:0.85});
+  T(g,120,745,'Thursday: the arithmetic, from the four-hour bundle to the falling rate of profit',{'font-size':28,fill:C.cream,opacity:0.85});
+  T(g,120,845,'who-gets-paid.pages.dev',{'font-size':32,'font-weight':700,fill:C.gold});
+}});
+
+// ===== HOW I GOT HERE =====
+txt('Marx is part of why I became an economist','University of Tennessee, Knoxville, 1994–1999',[
+ 'I was a literature major, and my program read every text through a framework built on Marxist critical theory.',
+ 'I never read Marx in those classes, and I am not sure my professors had either.',
+ 'The classes treated language as a tool of oppression and treated what the author meant as beside the point.',
+ '> I was a new Christian who cared a great deal about what an author meant.',
+ '> So I moved to the novel, poetry, and creative writing, the only classes that celebrated the text.']);
+
+txt('I read the other side in response','The popular free-market books of the 1990s',[
+ 'Hazlitt, Economics in One Lesson (1946), which is Bastiat retold, and you have now seen the broken window.',
+ 'Hayek, The Road to Serfdom (1944), and Friedman, Capitalism and Freedom (1962).',
+ '> Hayek taught at the LSE and argued with Keynes; his 1974 Nobel was shared with Gunnar Myrdal, a Swedish social democrat, which shocked both sides.',
+ '> Mises, Human Action (1949), whose 1920 argument that socialism cannot calculate prices shaped Hayek.',
+ 'I made the mistake in reverse: I fused economics with a political philosophy, the way my professors had fused Marx with theirs.']);
+
+txt('Becker\'s Nobel lecture got me out','“The Economic Way of Looking at Life,” 1992',[
+ 'It was positive economics: behavior, prices, and incentives, with no politics attached.',
+ 'That is still how I write, and my work on sex work has no policy advocacy in it on purpose.',
+ 'I went to a PhD program at Georgia with one night-school calculus class and one MBA principles course.',
+ '> I wanted to study history of thought, and they did not offer it, so I became an empirical economist.',
+ '> So today I am teaching the writer who, at one remove, sent me here.']);
+
+// ===== WHERE WE ARE =====
+scene('Marx is the end of the classical period','Capital vol. 1 is 1867; Jevons and Menger are 1871',4,(g,k)=>{plotmap(g,k,['marx'],[
+ 'He is the last major writer to build on the Smith–Ricardo labor theory of value.',
+ 'His answer to the course question: exchange looks harmonious, and the conflict is in production.',
+ 'The marginalists who come four years later do not answer him; they change the question.']);sweep();});
+
+// ===== THE LIFE =====
+scene('Sixty-five years, three countries, one reading room','1818–1883',6,(g,k)=>{
+  tline(g,k,{y0:1815,y1:1897,y:470,ticks:[1820,1840,1860,1880],ev:[
+   {g:0,y:1818,side:'up',t:'1818 Trier\nborn, Prussian Rhineland'},
+   {g:0,y:1836,side:'down',t:'1836 Berlin\nHegel, Young Hegelians'},
+   {g:0,y:1841,side:'up',h:110,t:'1841 Jena PhD\nDemocritus and Epicurus'},
+   {g:1,y:1843,side:'down',h:110,t:'1843 Paris\nmarries Jenny; exiled 1845',col:C.brick},
+   {g:1,y:1844,side:'up',h:160,t:'1844\nmeets Engels; the Manuscripts',col:C.brick},
+   {g:2,y:1848,side:'down',h:160,t:'1848 Manifesto\nrevolutions; expelled 1849',col:C.brick},
+   {g:3,y:1849,side:'up',h:60,t:'1849 London\nfor the rest of his life'},
+   {g:3,y:1857,side:'down',h:60,t:'1857–58\nGrundrisse; Tribune columns'},
+   {g:4,y:1867,side:'up',h:110,t:'1867 Capital, vol. 1',col:C.golddeep},
+   {g:4,y:1864,side:'down',h:110,t:'1864 First International'},
+   {g:5,y:1883,side:'up',h:60,t:'1883 dies\nHighgate'},
+   {g:5,y:1889,side:'down',h:60,t:'1885, 1894\nEngels publishes vols. 2 and 3',col:C.golddeep}]});
+  const cap=['Trier is in the Rhineland, French until 1814, and his father, a lawyer, converted from Judaism to Lutheranism to keep practicing. Bonn was a party year; Berlin was serious.',
+   'Paris was where European radicals gathered. The Prussian government had him expelled from France in 1845 and he went to Brussels.',
+   'The Manifesto came out in February 1848, weeks before the revolutions. He went back to Cologne to run a paper and was expelled again in 1849.',
+   'London was the rest of his life. He worked in the reading room of the British Museum and wrote for the New-York Daily Tribune for ten years to eat.',
+   'Capital vol. 1 took eighteen years from the first plan. Its first printing of a thousand copies took years to sell.',
+   'Jenny died in 1881 and he in 1883. Engels assembled volumes 2 and 3 from the manuscripts, so two of the three volumes are posthumous.'];
+  note(g,cap[Math.min(k,5)],790);sweep();});
+
+txt('He was poor, sick, and hard to get along with','What every biographer agrees on',[
+ 'He never held a job in a university and never had steady income; Engels, who ran his family\'s cotton firm in Manchester, paid his bills for decades.',
+ 'Three of his seven children lived to adulthood, and he wrote Capital through years of boils and debt.',
+ 'He broke with almost everyone: Proudhon in 1847, Weitling in 1846, Bakunin in 1872, and he used the word traitor freely.',
+ '> Some biographers read the black-and-white thinking as a condition; we cannot know, and the century he lived in explains a great deal.',
+ '> The same rigidity is what let him hold one enormous system in his head for forty years.']);
+
+scene('The groups he joined, and what each one was','Radical politics was his second career',5,(g,k)=>{
+  cols2(g,k,{hl:'what it was',hr:'what he did there',xl:100,xm:430,xr:1010,mcl:46,mcr:40,fs:21,rows:[
+   ['Young Hegelians, 1837–41','A circle of Hegel\'s students who turned his method on religion and the Prussian state.','Learned the method he kept all his life: look for the contradiction inside the thing and watch it move.'],
+   ['Communist League, 1847','The League of the Just renamed, a small secret society of German émigré workers and intellectuals.','Its 1847 congress commissioned a program; he and Engels wrote the Manifesto in six weeks.'],
+   ['Neue Rheinische Zeitung, 1848–49','A daily paper he edited during the revolution, the organ of the democratic left.','Called for a democratic Germany and a war with Russia; closed by the Prussian authorities in May 1849.'],
+   ['First International, 1864–72','The International Working Men\'s Association, trade unions and socialists from several countries.','Wrote its inaugural address and ran its council until the split with Bakunin\'s anarchists in 1872.']]});
+  if(k>=4)note(g,'None of these was large. The Communist League had a few hundred members. His influence came later, through the books, not through the organizations.',760);sweep();});
+
+scene('The century was not quiet','The unrest around the writing',5,(g,k)=>{
+  tline(g,k,{y0:1826,y1:1876,y:470,ticks:[1830,1840,1850,1860,1870],ev:[
+   {g:0,y:1830,side:'up',t:'1830 July Revolution\nParis; Belgium independent',col:C.brick},
+   {g:0,y:1834,side:'down',t:'1834 Lyon\nsilk workers rise',col:C.brick},
+   {g:1,y:1838,side:'up',h:110,t:'1838–48 Chartists\nEngland; six points; mass petitions'},
+   {g:1,y:1844,side:'down',h:110,t:'1844 Silesian weavers\nMarx writes on it from Paris',col:C.brick},
+   {g:2,y:1846,side:'up',h:160,t:'1846–47\nfamine and a trade depression'},
+   {g:2,y:1848,side:'down',h:160,t:'1848\nParis, Berlin, Vienna, Milan',col:C.brick},
+   {g:3,y:1857,side:'up',h:60,t:'1857 crisis\nthe first worldwide panic'},
+   {g:3,y:1864,side:'down',h:60,t:'1864\nthe International founded'},
+   {g:4,y:1871,side:'up',h:110,t:'1871 Paris Commune\nThe Civil War in France',col:C.brick}]});
+  const cap=['He was twelve when Paris rose again and sixteen when the Lyon silk workers did. The labor riots we mentioned with Ricardo were his childhood news.',
+   'The Chartists wanted the vote for working men. The Silesian weavers smashed the machines of the merchants who paid them, and Marx read it as the first German workers\' revolt.',
+   'The potato famine and a credit collapse came first, then revolutions in most European capitals in the spring of 1848. All of them failed within a year.',
+   'The 1857 crash was the first that ran through every trading country at once. He wrote the Grundrisse that winter expecting the revolution it did not bring.',
+   'The Commune held Paris for two months and was shot down in a week. His pamphlet on it made him famous in Europe as the Red Doctor.'];
+  note(g,cap[Math.min(k,4)],790);sweep();});
+
+scene('Most of what we read by him came out after he died','Published in his lifetime, and published later',4,(g,k)=>{
+  cols2(g,k,{hl:'in his lifetime',hr:'after 1883',xl:100,xm:300,xr:960,mcl:52,mcr:46,fs:21,rows:[
+   ['the 1840s','Poverty of Philosophy (1847), against Proudhon; the Manifesto (1848); Wage Labour and Capital (1849).','The dissertation (1841, printed 1902); the 1844 Manuscripts and The German Ideology (printed 1932).'],
+   ['the 1850s','The Eighteenth Brumaire (1852); A Contribution to the Critique of Political Economy (1859).','The Grundrisse notebooks of 1857–58 (printed 1939–41), which HL use throughout the chapter.'],
+   ['the 1860s–70s','Capital, vol. 1 (1867); The Civil War in France (1871).','Capital vol. 2 (1885) and vol. 3 (1894), edited by Engels; Theories of Surplus Value (1905–10); the Gotha critique (1875, printed 1891).']]});
+  if(k>=3)note(g,'The young Marx of alienation was unknown until 1932, so the Marx of the Russian Revolution was the Marx of Capital and Engels. Which Marx you meet depends on the decade you meet him in.',740);sweep();});
+
+txt('The journalist','About five hundred articles, and most of his income',[
+ 'Rheinische Zeitung, Cologne, 1842–43: editor at twenty-four, shut down by the censor after a year.',
+ 'Deutsch-Französische Jahrbücher, Paris, 1844: one double issue, where he published Engels\'s first economics essay.',
+ 'New-York Daily Tribune, 1852–62: European correspondent for the largest paper in the United States, on India, the Crimean War, British politics, and the American Civil War.',
+ '> Engels wrote some of the Tribune pieces under Marx\'s name when the money was needed.',
+ '> The columns are where he learned the facts in Capital, and the Museum is where he checked them.']);
+
+txt('The dissertation','The Difference Between the Democritean and Epicurean Philosophy of Nature, Jena, 1841',[
+ 'Berlin would have been the natural degree, and Jena, with easier standards, granted it in absentia in April 1841.',
+ 'The thesis defends Epicurus: atoms swerve, so the world is not fully determined and there is room for freedom.',
+ 'It was not published in his lifetime and had no effect on philosophy; it is read now only to see the young Marx.',
+ 'An academic post was the plan, and the Prussian government\'s purge of the Young Hegelians closed that door the same year.']);
+
+txt('Engels','Friedrich Engels, 1820–1895, the co-author you were trying to remember',[
+ 'Son of a textile manufacturer in Barmen, sent to Manchester in 1842 to learn the family firm, Ermen and Engels.',
+ 'The Condition of the Working Class in England (1845) came out of that posting, before he and Marx had written a line together.',
+ 'They met in Paris in August 1844 and co-wrote the Manifesto in 1848; he paid Marx\'s way for the next thirty-five years.',
+ '> He edited volume 2 (1885) and volume 3 (1894) from drafts, and his preface to volume 2 challenged economists to solve the profit-rate puzzle before volume 3 appeared.',
+ '> His Anti-Dühring (1878) is where most of the twentieth century learned what it called Marxism.']);
+
+scene('Three volumes, three audiences, three receptions','Capital, 1867, 1885, 1894',4,(g,k)=>{
+  cols2(g,k,{hl:'what it covers',hr:'who read it, and how it landed',xl:100,xm:350,xr:960,mcl:52,mcr:46,fs:21,rows:[
+   ['Vol. 1, 1867','The production of surplus value: commodities, money, labor power, the working day, machinery, accumulation, primitive accumulation. The one he finished.','Written for the German workers\' movement and the learned. Reviewers were silent at first; the Russian translation of 1872 was the first foreign edition, and the censor let it through.'],
+   ['Vol. 2, 1885','The circulation of capital: the circuit M–C...P...C\'–M\', turnover, and the two-department reproduction schemes.','The driest volume. Economists mined it later: Leontief\'s input-output tables descend from these schemes.'],
+   ['Vol. 3, 1894','The process as a whole: prices of production, the falling rate of profit, merchant capital, interest, rent.','The fought-over one. Böhm-Bawerk answered it in 1896 with Karl Marx and the Close of His System, and the transformation debate began.']]});
+  if(k>=3)note(g,'Each volume runs to several hundred pages, and vol. 1 alone is longer than every HL chapter we have read put together. Two days is a tour, not the trip.',760);sweep();});
+
+txt('What economists have said about it','Four verdicts, one from each generation',[
+ 'Keynes, 1925: “an obsolete economic textbook which I know to be not only scientifically erroneous but without interest or application for the modern world.”',
+ 'Schumpeter, 1942: wrong in the theory of value, right in the vision of capitalism as a system that changes itself.',
+ 'Samuelson, 1962: “From the viewpoint of pure economic theory, Karl Marx can be regarded as a minor post-Ricardian.”',
+ 'HL, 2011: the analysis of capitalism “stands quite independently” of the failed revolutionary forecast (p. 243).',
+ '> Economists grade the price theory; everyone else grades the vision, so the verdict depends on which exam you give.']);
+
+// ===== THE THREE IDEAS =====
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'Three ideas',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'ranked, in his words, in ours, and in one sentence',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Everything else in the 2,000 pages hangs on these three',{'font-size':30,fill:C.cream,opacity:0.85});
+}});
+
+scene('Three ideas, ranked','What a student of economics needs from Marx',4,(g,k)=>{
+  const L=[['1','Profit comes from a fair exchange','The capitalist buys labor power at its value and gets a day of labor; everything trades at value and there is still a surplus (HL pp. 215–219).'],
+   ['2','The ledger and the laws of motion','c + v + s, the rate of surplus value s/v, and what accumulation does to a system: bigger firms, idle workers, a falling rate of profit, crises (pp. 220–221, 235–240).'],
+   ['3','Capitalism is a stage, not nature','Capital is a social relation, it began with force and not thrift, and the market makes relations between people look like relations between things (pp. 203–204, 211, 231–234).']];
+  L.slice(0,Math.min(k+1,3)).forEach(([n,t,d],i)=>{const y=215+i*175;el('rect',{x:120,y,width:1360,height:150,rx:12,fill:i===0?C.gold:C.mist},g);T(g,165,y+62,n,{'font-size':44,'font-weight':700,fill:i===0?C.ink:C.green});T(g,240,y+52,t,{'font-size':30,'font-weight':700,fill:C.ink});
+    const w=d.split(' ');let l='',rows=[];for(const x of w){if((l+' '+x).length>100){rows.push(l);l=x;}else l=l?l+' '+x:x;}rows.push(l);rows.forEach((r,q)=>T(g,240,y+92+q*28,r,{'font-size':22,fill:C.ink}));});
+  if(k>=3)note(g,'The transformation problem is the technical appendix to ideas 1 and 2, and alienation is the philosophy under idea 3. Thursday is the arithmetic of all three.',770);sweep();});
+
+scene('Idea 1 in his words and in ours','Labor, labor power, surplus value (HL pp. 215–221)',4,(g,k)=>{
+  cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
+   ['labor power','“the aggregate of those mental and physical capabilities existing in a human being” (p. 215), sold “only for a definite period” (p. 215)','The wage contract buys hours of capacity, not units of output. What those hours produce belongs to the buyer.'],
+   ['value of labor power','“the labour-time necessary for the production, and consequently also the reproduction of this special article” (p. 217)','The wage is set by what it costs to keep the worker and the family going, a cost that is “a product of historical development.”'],
+   ['surplus value','“The difference between M\' and M” (p. 212); “nothing but materialized surplus-labour” (p. 218)','Value added minus the wage bill. Profit, interest, and rent are the ways that difference gets split.']]});
+  if(k>=3)note(g,'In one sentence: you are paid what it costs to keep you, not what you make, and the gap is profit. Ricardo had the gap; Marx explains how it survives fair trading.',760);sweep();});
+
+scene('Idea 2 in his words and in ours','The ledger and the laws of motion (HL pp. 220–240)',5,(g,k)=>{
+  cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
+   ['constant and variable capital','c is “all nonhuman means of production,” which transfer their own value; v is labor power, whose “value was increased” (p. 220)','Materials and machines versus the wage bill. s/v, surplus over wages, is “the degree of exploitation.”'],
+   ['organic composition','c/v, “the quantity of means of production per laborer” (p. 226), rising as capital accumulates','The capital–labor ratio. r = (s/v) ÷ (c/v + 1), so a rising ratio pulls the profit rate down.'],
+   ['reserve army','“a surplus labouring population... a necessary product of accumulation” (p. 239)','Unemployment as a discipline device: idle workers keep wages from rising in a boom.'],
+   ['two departments','capital goods and consumer goods must “balance” for the system to reproduce (p. 239)','Sectoral imbalance plus a wage share too small to buy the output: a crisis without a general glut.']]});
+  if(k>=4)note(g,'In one sentence: competition forces every capitalist to accumulate, and the system that results has bigger firms, idle workers, lower returns, and a crash about every ten years.',770);sweep();});
+
+scene('Idea 3 in his words and in ours','Capitalism as a historical stage (HL pp. 203–211, 231–234)',4,(g,k)=>{
+  cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
+   ['mode of production','production “can take many forms or modes, depending on the prevailing forms of social organization” (p. 203); the economists forgot “the specific quality which alone makes... \'stored-up labour\' into capital” (p. 204)','Institutions are historical and political. Slavery, feudalism, and capitalism are different rule sets, and the rules decide who gets what.'],
+   ['primitive accumulation','“conquest, enslavement, robbery, murder, briefly force, play the part” (p. 233); enclosure made “a \'free\'... proletariat” (p. 234)','The first fortunes and the first landless workers came from force and law, not from saving. Compare Say\'s frugality and Senior\'s abstinence.'],
+   ['fetishism','“their own social action takes the form of the action of objects, which rule the producers” (p. 211)','Prices look like facts about things. They are facts about people, and the market hides that.']]});
+  if(k>=3)note(g,'In one sentence: capitalism is one arrangement among several, it began with force, and it hides how it works. This is the property-origins debate from the Bastiat and Mill week, with Marx\'s column filled in.',760);sweep();});
+
+// ===== MAP TO THE COURSE =====
+scene('What he took from the writers we have read','HL p. 203 and after',6,(g,k)=>{
+  cols2(g,k,{hl:'kept',hr:'rejected',xl:100,xm:330,xr:960,mcl:52,mcr:50,fs:21,rows:[
+   ['Smith','The labor theory of value, profit as a deduction, the division of labor, and the historical sense HL say Smith alone had (p. 203).','The invisible hand, which HL call naive because utility comes from useful labor and exchange is only its prerequisite (p. 211).'],
+   ['Ricardo','Labor embodied as the first determinant of price with capital intensity as a secondary influence (p. 208); the falling rate; the subsistence wage.','The idea that capital is a thing and that the system is eternal; Marx adds the labor/labor-power distinction Ricardo never made.'],
+   ['Malthus','The possibility of crisis and the two-sector imbalance (pp. 239–240).','The population law, replaced by the reserve army (p. 238), and the abstinence story of capital (p. 233).'],
+   ['Say, Senior, Bastiat','Nothing.','Exchange as the whole of economics (pp. 204–205); utility as the ground of value (p. 207); abstinence as the origin of capital (p. 233); the harmony of the “Eden” of exchange (p. 213).'],
+   ['Mill','The cultural subsistence wage (p. 238); foreign trade as a counteracting influence on the falling rate (p. 237).','Separating the laws of production from the laws of distribution (p. 204); frugality as the source of capital (p. 233).']]});
+  if(k>=5)note(g,'He took Mill “seriously as an intellectual opponent” and was “nearly entirely critical and contemptuous of Malthus, Bentham, Senior, Say, and Bastiat” (p. 203).',790);sweep();});
+
+scene('The move Ricardo did not make','Our 100-hour day, in Ricardo\'s names and in Marx\'s',5,(g,k)=>{
+  tbl(g,{x:120,y:230,heads:['','Ricardo','Marx'],colW:[440,440,440],fs:24,rowH:60,rows:[
+   ['the day\'s product','100 hours','100 hours of value added'],
+   ['ten workers, basket 7 each','wages 70','v = 70, the value of labor power'],
+   ['what is left','profit 30, a deduction','s = 30, surplus labor'],
+   ['the rate','r = 30/70 = 0.43','s/v = 30/70 = 0.43, the degree of exploitation'],
+   ['why there is a surplus','the basket is less than the product','paid for 7 hours, works 10']].slice(0,Math.min(k+1,5)),bold:(i,j)=>i===4});
+  if(k>=4)note(g,'Same numbers, new names, one new claim. Ricardo had the surplus as a fact. Marx says the worker sold 7 hours of upkeep and delivered 10 hours of work, so a fair trade still leaves 3 for the buyer.',620);sweep();});
+
+scene('Say\'s loop with Marx\'s two circuits drawn on it','Households sell to buy; capitalists buy to sell',4,(g,k)=>{
+  const box=(x,y,w,h,lab,sub,fill,fg)=>{el('rect',{x,y,width:w,height:h,rx:12,fill},g);T(g,x+w/2,y+50,lab,{'text-anchor':'middle','font-size':30,'font-weight':700,fill:fg});T(g,x+w/2,y+90,sub,{'text-anchor':'middle','font-size':19,fill:fg,opacity:0.85});};
+  box(160,400,300,120,'FIRMS','M – C ... P ... C\' – M\'',C.green,C.cream);box(1140,400,300,120,'HOUSEHOLDS','C – M – C',C.earth,C.cream);
+  if(k>=1){el('path',{d:'M1200 520 C1200 680, 400 680, 400 520',fill:'none',stroke:C.earth,'stroke-width':4,'stroke-dasharray':'10 7'},g);T(g,800,700,'labor power, sold for a wage (C – M), to buy bread (M – C)',{'text-anchor':'middle','font-size':21,fill:C.earth});}
+  if(k>=2){el('path',{d:'M400 400 C400 230, 1200 230, 1200 400',fill:'none',stroke:C.green,'stroke-width':4},g);T(g,800,250,'money advanced M buys labor power and materials C; production P; goods C\' sell for M\' > M',{'text-anchor':'middle','font-size':21,fill:C.green});}
+  const cap=['Say\'s loop closes because every sale funds a purchase. Marx asks what each party is in the loop for.',
+   'The household sells in order to buy: labor power out, bread in, and the loop ends in use. That is C – M – C, and it is the same every week.',
+   'The firm buys in order to sell dearer: M – C ... P ... C\' – M\'. The dots are production, and M\' must exceed M or the firm stops. That is the loop that grows.',
+   'So Say\'s Law fails for Marx at the dots: the firm only buys if it expects M\' > M, and when it does not expect that, the loop does not close. Thursday: the two departments.'];
+  note(g,cap[Math.min(k,3)],790);sweep();});
+
+// ===== WHAT BECAME OF IT =====
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'What became of it',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'what economics kept, who kept it, and who threw the rest out',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Economists pick up shiny things and carry them home, the way Newton\'s calculus is taught without Newton',{'font-size':30,fill:C.cream,opacity:0.85});
+}});
+
+scene('What economics kept, by whom, and when','Marx on the left, the field that took the piece on the right',9,(g,k)=>{
+  const rows=[
+   ['reproduction schemes, vol. 2','Leontief 1941: input-output; two-sector growth models','macro'],
+   ['M – C – M\'','Keynes\'s 1933 drafts of the General Theory: “a monetary theory of production”','macro'],
+   ['the reserve army','Kalecki 1943; Shapiro–Stiglitz 1984: unemployment as a discipline device','labor'],
+   ['concentration','Schumpeter 1942: creative destruction; industrial organization','micro'],
+   ['crises built into the model','Goodwin 1967 growth cycle; Minsky 1986','macro'],
+   ['mode of production','North 1981; Acemoglu–Robinson 2006: institutions and class conflict','political economy'],
+   ['exploitation','Robinson 1933: a wage below marginal product; Manning 2003 on monopsony','labor'],
+   ['alienation and fetishism','Lukács 1923; Fromm; Blauner 1964; Cassar–Meier 2018 on meaning at work','social theory']];
+  rows.forEach((r,i)=>{if(i>k)return;const y=200+i*76;el('rect',{x:100,y,width:420,height:58,rx:10,fill:'#F3D9D9'},g);T(g,310,y+36,r[0],{'text-anchor':'middle','font-size':20,'font-weight':700,fill:C.ink});
+    el('line',{x1:520,y1:y+29,x2:700,y2:y+29,stroke:C.warm,'stroke-width':3},g);el('polygon',{points:`${714},${y+29} ${700},${y+21} ${700},${y+37}`,fill:C.warm},g);
+    el('rect',{x:720,y,width:640,height:58,rx:10,fill:C.mist},g);T(g,1040,y+36,r[1],{'text-anchor':'middle','font-size':18,fill:C.ink});T(g,1380,y+36,r[2],{'font-size':17,fill:C.green,'font-weight':700});});
+  if(k>=8)note(g,'Every one of these was carried home without the labor theory of value attached. The piece survives; the system it came from does not.',820);sweep();});
+
+scene('What was dropped, and who dropped it','The culling of the canon, 1871–1977',7,(g,k)=>{
+  tbl(g,{x:110,y:225,heads:['the idea','who dropped it','when','replaced by'],colW:[380,440,120,440],fs:20,rowH:56,rows:[
+   ['labor theory of value','Jevons, Menger, Walras; Böhm-Bawerk','1871–96','value from the last unit; marginal utility'],
+   ['surplus value as source of profit','John Bates Clark','1899','each factor is paid what it adds'],
+   ['the transformation, as Marx did it','Bortkiewicz; Sraffa; Steedman','1907–77','prices without values; values dropped'],
+   ['the falling rate of profit as a law','Okishio','1961','r cannot fall from cost-cutting alone'],
+   ['increasing misery','the data on real wages','1900s–','wages rose; Piketty asks about inequality'],
+   ['history as stages with a known end','Popper','1945–57','institutions without a destination']].slice(0,Math.min(k+1,6))});
+  if(k>=6)note(g,'Clark said in 1899 that he wrote to answer the charge of exploitation: if each factor is paid what it creates, there is no surplus to extract. That is the neoclassical answer to idea 1, and HL take it up in ch. 11.',670);sweep();});
+
+scene('Who did the culling','A timeline of the editors',5,(g,k)=>{
+  tline(g,k,{y0:1865,y1:2020,y:470,ticks:[1870,1900,1930,1960,1990,2020],ev:[
+   {g:0,y:1871,side:'up',t:'1871–74\nJevons, Menger, Walras'},
+   {g:0,y:1896,side:'down',t:'1896\nBöhm-Bawerk',col:C.brick},
+   {g:1,y:1899,side:'up',h:110,t:'1899\nClark',col:C.brick},
+   {g:1,y:1907,side:'down',h:110,t:'1907\nBortkiewicz'},
+   {g:2,y:1925,side:'up',h:60,t:'1925\nKeynes dismisses'},
+   {g:2,y:1942,side:'down',h:60,t:'1942\nSchumpeter, Sweezy'},
+   {g:3,y:1961,side:'up',h:110,t:'1961\nOkishio',col:C.brick},
+   {g:3,y:1971,side:'down',h:110,t:'1971\nSamuelson\'s eraser',col:C.brick},
+   {g:4,y:1977,side:'up',h:60,t:'1977\nSteedman, Marx after Sraffa'},
+   {g:4,y:1982,side:'down',h:60,t:'1982\nRoemer: exploitation without value'},
+   {g:4,y:2014,side:'up',h:110,t:'2014\nPiketty, Capital in the 21st Century'}]});
+  const cap=['The first cut was not aimed at Marx. Jevons and Menger wanted a theory of value that worked for water and diamonds, and the labor theory went with it.',
+   'Clark aimed. His 1899 preface says the question is whether workers get what they produce, and his answer is that under competition they do.',
+   'By 1925 Keynes could call Capital obsolete in passing. Schumpeter and Sweezy, from opposite sides, agreed in 1942 that the vision was the part worth keeping.',
+   'Okishio and Samuelson closed the technical questions: the falling rate is not a theorem, and values can be erased and prices computed directly.',
+   'Steedman told Marxists to drop values; Roemer kept exploitation and dropped values; Piketty took the title and the question and left the theory. The shiny things went home.'];
+  note(g,cap[Math.min(k,4)],790);sweep();});
+
+// ===== CLOSE =====
+scene('Where we are after today','The question of the course has not changed',4,(g,k)=>{plotmap(g,k,['marx'],[
+ 'Marx takes Ricardo\'s labor theory and adds the distinction that makes profit survive fair exchange.',
+ 'Exchange harmonizes on its surface, he says, and the conflict is in the hidden abode of production.',
+ 'Thursday: the four-hour bundle, the ledger, the tables, the falling rate.']);sweep();});
+
+txt('What to remember','',[
+ 'Marx is the last classical economist: he builds on Smith and Ricardo and is answered, four years later, by a change of subject.',
+ 'Three ideas carry the two thousand pages: profit from a fair exchange, the ledger and its laws of motion, and capitalism as a stage that began with force.',
+ '> Economics kept the pieces: the reserve army, the reproduction schemes, M – C – M\', the business cycle, exploitation as a wage below marginal product.',
+ '> Economics dropped the frame: the labor theory of value, surplus value as the source of profit, the falling rate as a law, and the forecast.',
+ 'Two of the three volumes are posthumous and most of the early writings were printed after 1930, so the Marx anyone met depended on the decade.']);
+
+// ---------------- engine ----------------
+let i=0,k=0;
+const stagesOf=n=>S[n].stages||1;
+function show(si,sk){
+  i=Math.max(0,Math.min(S.length-1,si));
+  const s=S[i];k=Math.max(0,Math.min(stagesOf(i)-1,sk||0));
+  $('title').textContent=s.title;$('sub').textContent=s.sub||'';
+  const g=$('body');while(g.firstChild)g.removeChild(g.firstChild);
+  if(!s.stages)bars={};
+  s.draw(g,k);
+  $('counter').textContent=(i+1)+' / '+S.length+(stagesOf(i)>1?'   ·   step '+(k+1)+' of '+stagesOf(i)+(k<stagesOf(i)-1?'  →':''):'');
+  try{localStorage.setItem('mx1.i',i);localStorage.setItem('mx1.k',k);}catch(e){}
+}
+const next=()=>{if(k<stagesOf(i)-1)show(i,k+1);else show(i+1,0);};
+const prev=()=>{if(k>0)show(i,k-1);else if(i>0)show(i-1,stagesOf(i-1)-1);};
+document.body.addEventListener('click',e=>{if(e.shiftKey)prev();else next();});
+window.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','ArrowUp','PageUp','Backspace','p','P'].includes(e.key)){e.preventDefault();prev();}else if(e.key==='End'||e.key==='.'){show(i,stagesOf(i)-1);}else if(e.key==='n'||e.key==='N'){show(i+1,0);}else if(e.key==='r'||e.key==='R'){show(0,0);}else if(e.key==='f'||e.key==='F'){const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}else{(d.requestFullscreen||d.webkitRequestFullscreen).call(d);}}});
+let si=0,sk=0;try{si=+localStorage.getItem('mx1.i')||0;sk=+localStorage.getItem('mx1.k')||0;}catch(e){}
+const Q=new URLSearchParams(location.search);if(Q.has('s')){si=(+Q.get('s')||1)-1;sk=Q.has('k')?(+Q.get('k')||1)-1:99;}
+show(si,sk);
+})();
+</script>
+</body>
+</html>
