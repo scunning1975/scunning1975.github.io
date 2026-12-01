@@ -215,6 +215,15 @@ function plotmap(g,k,focus,lines,sub){
 // ---------------- scenes: Bastiat and Mill ----------------
 // cover
 
+
+// ---------------- three wrapping columns ----------------
+function cols3(g,k,o){const wrap=(t,mc)=>{const w=t.split(' ');let l='',out=[];for(const x of w){if((l+' '+x).length>mc){out.push(l);l=x;}else l=l?l+' '+x:x;}out.push(l);return out;};
+  const XL=o.xl||100,X=[o.x1||330,o.x2||740,o.x3||1150],fs=o.fs||20,lh=Math.round(fs*1.3),mc=o.mc||34;
+  o.heads.forEach((h,i)=>T(g,X[i],232,h,{'font-size':18,fill:C.warm}));el('line',{x1:XL-10,y1:246,x2:1540,y2:246,stroke:C.pale,'stroke-width':2},g);
+  let y=290;o.rows.slice(0,Math.min(k+1,o.rows.length)).forEach(r=>{const cells=r.slice(1).map(t=>wrap(t,mc));const lab=wrap(r[0],22);const n=Math.max(lab.length,...cells.map(c=>c.length));
+    lab.forEach((ln,q)=>T(g,XL,y+q*lh,ln,{'font-size':fs-2,'font-weight':700,fill:C.ink}));
+    cells.forEach((c,i)=>c.forEach((ln,q)=>T(g,X[i],y+q*lh,ln,{'font-size':fs,fill:[C.ink,C.brick,C.green][i]})));y+=n*lh+18;});return y;}
+
 // ---------------- timeline helper ----------------
 function tline(g,k,o){const X0=o.x0||120,X1=o.x1||1480,Y=o.y||500,y0=o.y0,y1=o.y1;const px=y=>X0+(y-y0)/(y1-y0)*(X1-X0);
   el('line',{x1:X0,y1:Y,x2:X1,y2:Y,stroke:C.ink,'stroke-width':3},g);
@@ -317,14 +326,28 @@ scene('The dialectic as a triangle','Thesis, antithesis, synthesis is the textbo
   T(g,400,215,'Hegel',{'text-anchor':'middle','font-size':24,'font-weight':700,fill:C.green});T(g,1200,215,'Marx, on property',{'text-anchor':'middle','font-size':24,'font-weight':700,fill:C.brick});
   tri(400,300,600,['thesis','antithesis','synthesis'],['the bud','the blossom','the fruit'],Math.min(k+1,3),C.green);
   if(k>=3)tri(1200,300,600,['own-labor property','capitalist property','social property'],['the peasant and the artisan','the many are expropriated','the many take it back'],Math.min(k-2,3),C.brick);
-  const cap=['Hegel never wrote those three words together; the formula is Fichte\'s and was pinned on Hegel in 1837. It is close enough to teach. Start with a thing as it is: the bud.',
-   'Every arrangement carries a tension that works against it. The blossom negates the bud, and the bud is gone.',
-   'The result keeps what was true in both and lifts it to a new stage. Hegel\'s word is Aufhebung, to cancel and keep at once. The blossom gives way to the fruit.',
+  const cap=['These three words are not Hegel\'s. The formula is Fichte\'s, and a summarizer attached it to Hegel in 1837, but it is the common shorthand and we will use it. Thesis means a thing as it is: the bud.',
+   'Antithesis means the tension inside the thing that works against it. The blossom negates the bud, and the bud is gone.',
+   'Synthesis means the result, which keeps what was true in both and lifts it to a new stage. Hegel\'s own word is Aufhebung, to cancel and keep at once. The fruit.',
    'Marx runs the same triangle on property (HL p. 232). Thesis: property based on “a man\'s own labour,” the peasant with his field and the artisan with his tools.',
    'Antithesis: capitalist property, “the right, on the part of the capitalist, to appropriate the unpaid labour of others” (p. 232), which came in by expropriating the peasant.',
    'Synthesis: “The expropriators are expropriated” (p. 243). In Capital vol. 1, ch. 32, he calls this the negation of the negation.',
    'The laws of motion on Thursday are this triangle with numbers in it, and the third corner is the part that did not happen.'];
   note(g,cap[Math.min(k,6)],720);sweep();});
+
+scene('Hegel\'s triangle on three examples','Two of his own and one from his students',4,(g,k)=>{
+  cols3(g,k,{heads:['thesis','antithesis','synthesis'],mc:34,fs:20,rows:[
+   ['freedom in history','One man is free: the Persian king, and everyone else is his subject.','Some are free: the Greek citizen, who keeps slaves.','All are free, in the modern state under law.'],
+   ['master and slave, 1807','The master wins the fight and puts the slave to work.','The slave, through work, learns what he can do, while the master depends on him for everything.','The relation turns over, and the two must recognize each other as equals.'],
+   ['religion, Feuerbach 1841','People have love, reason, and power.','They project those qualities onto God, who then stands over them as a stranger.','They take the qualities back: theology turns out to be anthropology.']]});
+  if(k>=3)note(g,'The third row is what the Young Hegelians were doing when Marx joined them, and it is what Feuerbach meant by a projection. Marx said the same move applies to the economy.',750);sweep();});
+
+scene('Marx\'s triangle on three pieces of economics','Capital, vol. 1; the HL pages are the ones we use Thursday',4,(g,k)=>{
+  cols3(g,k,{heads:['thesis','antithesis','synthesis'],mc:34,fs:20,rows:[
+   ['the commodity, HL pp. 206–212','A coat is useful: it keeps you warm. Use value.','A coat is also a quantity that trades for twenty yards of linen, with its usefulness set aside. Exchange value.','Money: a commodity whose only use is to be exchange value for everything else.'],
+   ['circulation, p. 212','Sell in order to buy: C–M–C, which ends in use.','Buy in order to sell dearer: M–C–M′, which ends in more money.','Capital: value that expands itself and has no end point.'],
+   ['accumulation, p. 237','Each capitalist must accumulate to survive competition.','Accumulation raises capital per worker and lowers the rate of profit for all of them.','Crisis and concentration: the small fail, the large absorb them, and the cycle restarts bigger.']]});
+  if(k>=3)note(g,'Hegel\'s master and slave is the capitalist and the worker: the owner depends on the worker for every hour of surplus, and the worker learns his strength in the factory (HL pp. 235–236, 243).',750);sweep();});
 
 txt('What Marx took from Hegel','Capital, afterword to the second edition, 1873',[
  'He kept the method: history moves by contradiction.',
