@@ -198,18 +198,18 @@ function flow(g,o){const N={};o.nodes.forEach((n,i)=>{N[n.id]=n;if(o.showN!=null
 // plot reminder: the two-lines map with the current writer highlighted
 function plotmap(g,k,focus,lines,sub){
   const nodes=[
-   {id:'smith',x:620,y:200,w:360,h:64,t:'Smith, 1776',sub:'invisible hand; a state for the rich',fill:C.pale},
-   {id:'ric',x:180,y:320,w:330,h:58,t:'Ricardo, 1817',sub:'value is labor; profit a deduction',fill:'#F3D9D9'},
-   {id:'ben',x:1090,y:320,w:330,h:58,t:'Bentham',sub:'value is utility; the chest',fill:'#DCEBDD'},
-   {id:'hod',x:180,y:420,w:330,h:58,t:'Hodgskin, Thompson',sub:'labor is the only real cost',fill:'#F3D9D9'},
-   {id:'say',x:1090,y:420,w:330,h:58,t:'Say · Senior',sub:'coequal agencies; abstinence',fill:'#DCEBDD'},
-   {id:'marx',x:180,y:520,w:330,h:58,t:'Marx, 1867',sub:'exploitation, crisis',fill:'#F3D9D9'},
-   {id:'bas',x:1090,y:520,w:330,h:58,t:'Bastiat, 1850',sub:'exchange is everything',fill:'#DCEBDD'},
-   {id:'mill',x:620,y:600,w:360,h:64,t:'Mill, 1848',sub:'both lines, and reform',fill:C.pale}];
+   {id:'smith',x:620,y:195,w:360,h:74,t:'Smith, 1776',sub:'invisible hand; a state for the rich',fill:C.pale},
+   {id:'ric',x:180,y:305,w:330,h:74,t:'Ricardo, 1817',sub:'value is labor; profit a deduction',fill:'#F3D9D9'},
+   {id:'ben',x:1090,y:305,w:330,h:74,t:'Bentham',sub:'value is utility; the chest',fill:'#DCEBDD'},
+   {id:'hod',x:180,y:405,w:330,h:74,t:'Hodgskin, Thompson',sub:'labor is the only real cost',fill:'#F3D9D9'},
+   {id:'say',x:1090,y:405,w:330,h:74,t:'Say · Senior',sub:'coequal agencies; abstinence',fill:'#DCEBDD'},
+   {id:'marx',x:180,y:505,w:330,h:74,t:'Marx, 1867',sub:'exploitation, crisis',fill:'#F3D9D9'},
+   {id:'bas',x:1090,y:505,w:330,h:74,t:'Bastiat, 1850',sub:'exchange is everything',fill:'#DCEBDD'},
+   {id:'mill',x:620,y:600,w:360,h:74,t:'Mill, 1848',sub:'both lines, and reform',fill:C.pale}];
   nodes.forEach(n=>{if(focus.includes(n.id)){n.fill=C.gold;n.fg=C.ink;n.stroke=C.golddeep;}});
   const edges=[['smith','ric'],['smith','ben'],['ric','hod'],['ben','say'],['hod','marx'],['say','bas'],['ric','mill','',C.brick,'6 5'],['say','mill','',C.green,'6 5']];
   flow(g,{nodes,edges});
-  T(g,345,300,'production: conflict',{'text-anchor':'middle','font-size':18,fill:C.brick,'font-weight':700});T(g,1255,300,'exchange: harmony',{'text-anchor':'middle','font-size':18,fill:C.green,'font-weight':700});
+  T(g,345,292,'production: conflict',{'text-anchor':'middle','font-size':18,fill:C.brick,'font-weight':700});T(g,1255,292,'exchange: harmony',{'text-anchor':'middle','font-size':18,fill:C.green,'font-weight':700});
   bullets(g,lines,700,24,Math.min(k,lines.length));}
 
 // ---------------- scenes: Bastiat and Mill ----------------
