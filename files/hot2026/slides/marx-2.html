@@ -244,7 +244,7 @@ S.push({title:'',sub:'',draw:g=>{
   T(g,120,845,'who-gets-paid.pages.dev',{'font-size':32,'font-weight':700,fill:C.gold});
 }});
 
-scene('Where we are','Three ideas from Tuesday, and today is the arithmetic of all three',4,(g,k)=>{plotmap(g,k,['marx'],[
+scene('Where we are','Today is the arithmetic behind the three ideas from Tuesday',4,(g,k)=>{plotmap(g,k,['marx'],[
  'Idea 1: profit comes from a fair exchange, because labor power is bought at its value and used for a day.',
  'Idea 2: the ledger c + v + s and what accumulation does to the whole system.',
  'Idea 3: capitalism is a stage that began with force, not thrift.']);sweep();});
@@ -280,7 +280,7 @@ scene('The worker\'s day','HL pp. 217–219: a bundle worth four hours, a day of
   bullets(g,lines,420,24,Math.min(k,4));
   if(k>=4)note(g,'The bundle, the wool, and the loom all traded at their value. “Only exchanges of value equivalents had taken place” (p. 219), and the surplus is still 6.',800);sweep();});
 
-scene('Two ways to get more surplus','Lengthen the day, or cheapen the bundle',5,(g,k)=>{
+scene('Two ways to get more surplus','A longer day or a cheaper bundle',5,(g,k)=>{
   daybar(g,{x:160,y:215,w:1280,h:64,scale:16,nec:4,day:10,lab:'today: necessary 4, surplus 6, s/v = 1.5',fs:20});
   if(k>=1)daybar(g,{x:160,y:370,w:1280,h:64,scale:16,nec:4,day:12,lab:'absolute surplus value: the day goes to 12, surplus 8, s/v = 2.0',fs:20});
   if(k>=2)daybar(g,{x:160,y:525,w:1280,h:64,scale:16,nec:3,day:10,lab:'relative surplus value: cheaper bread, the bundle costs 3, surplus 7, s/v = 2.33',fs:20});
@@ -304,7 +304,7 @@ S.push({title:'',sub:'',draw:g=>{
   T(g,120,600,'What happened to Ricardo\'s price equation',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
-scene('One worker-day, element by element','C = c + v, and C′ = c + v + s (HL p. 220)',7,(g,k)=>{
+scene('One worker-day in the ledger','C = c + v and C′ = c + v + s (HL p. 220)',7,(g,k)=>{
   tbl(g,{x:160,y:230,heads:['element','meaning','hours'],colW:[220,760,300],fs:25,rowH:60,rows:[
    ['c','constant capital: wool 20 and loom 5, which “transferred only their own value”','25'],
    ['v','variable capital: the labor power bought, worth the four-hour bundle','4'],
@@ -329,7 +329,7 @@ txt('Who gets the six hours','HL p. 221',[
  '> Say said each agency is paid for the utility it adds.',
  '> Marx says each owner is paid a share of the hours the worker did not keep.']);
 
-scene('Value is not price, and Marx knew it','HL pp. 222–226: equations 9.1 to 9.5',6,(g,k)=>{
+scene('Value is not price','HL pp. 222–226: equations 9.1 to 9.5',6,(g,k)=>{
   tbl(g,{x:160,y:230,heads:['','equation','in words'],colW:[120,520,640],fs:24,rowH:62,rows:[
    ['9.1','W = L_d + L_l','value = dead labor + living labor'],
    ['9.2','W = L_d + L_n + L_s','living labor splits into necessary and surplus'],
@@ -353,7 +353,7 @@ scene('Table 9.2: prices of production with one profit rate','HL p. 230, Marx\'s
    ['I','70','22','92','90','+2'],['II','81','22','103','111','−8'],['III','91','22','113','131','−18'],['IV','55','22','77','70','+7'],['V','15','22','37','20','+17'],['total','312','110','422','422','0']].slice(0,Math.min(k+1,6)),bold:(i,j)=>i===5||j===5,color:(i,j)=>j===5?C.brick:null});
   if(k>=6)note(g,'Competition takes surplus value from the labor-heavy industries (II, III) and hands it to the capital-heavy ones (I, IV, V). Each capitalist gets a share of “the total social surplus value,” not what his own workers made (p. 228).',640);sweep();});
 
-txt('Three things survive the transformation, and one does not','HL pp. 228, 231',[
+txt('What the transformation preserves and what it leaves out','HL pp. 228, 231',[
  'Profit rates are equal, total price 422 equals total value 422, and total profit 110 equals total surplus value 110 (p. 228).',
  'So surplus value is created in production in proportion to v and redistributed in circulation in proportion to capital; HL: “There is absolutely no inconsistency” (p. 228).',
  'Marx transformed the outputs but “left input prices proportional to values” (p. 231), and he said so himself.',
@@ -405,7 +405,7 @@ scene('The rate of profit falls as capital per worker rises','HL pp. 236–237: 
   if(k>=5)bullets(g,['“The gradual growth of constant capital in relation to variable capital must necessarily lead to a gradual fall of the general rate of profit” (p. 237).'],620,24,1);
   if(k>=6)note(g,'The numbers are ours. A falling rate does not mean falling profit: the mass held at 75 while the rate fell tenfold, which HL say is “frequently and erroneously attributed to Marx” (n. 82).',760);sweep();});
 
-txt('What holds the rate up, and why this was not a forecast','HL pp. 237–238',[
+txt('What holds the rate of profit up','HL pp. 237–238: this was not a forecast',[
  'Counteracting influences: a higher s/v (longer days, “Taylorism”), wages pushed below value, cheaper machines, and foreign trade, which HL say is “very similar to Mill\'s” (p. 237).',
  'Marx “joined Smith, Ricardo, and Mill, and was later to be joined by Keynes” in expecting the rate to fall (p. 237).',
  'HL: the tendency “was not an empirical prediction,” and “the most glaring deficiency” is that he never related s/v to c/v (p. 238).',

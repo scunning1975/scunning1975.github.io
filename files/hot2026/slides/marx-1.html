@@ -294,36 +294,38 @@ txt('He was poor and sick and fell out with nearly everyone','What every biograp
  '> Some biographers read the black-and-white thinking as a condition, but his century explains a lot of it too.',
  '> That same rigidity let him work on one system for forty years.']);
 
-txt('School, and the dissertation','Trier, Bonn, Berlin, Jena',[
- 'The Trier Gymnasium taught him Latin, Greek, and literature, and his father, a lawyer, sent him to Bonn in 1835 to study law.',
- 'Bonn was a year of drinking and a duel, so his father moved him to Berlin in 1836, where he drifted from law to philosophy.',
- 'His thesis, The Difference Between the Democritean and Epicurean Philosophy of Nature, defends Epicurus: atoms swerve, so the world is not fully determined.',
- '> Berlin would have been the natural degree; Jena, with easier standards, granted it by mail in April 1841.',
- '> It was not published in his lifetime and had no reception at all, and the academic post he hoped for closed when his mentor Bruno Bauer was fired in 1842.']);
+txt('His schooling and his dissertation','From the Trier Gymnasium to a Jena doctorate in 1841',[
+ 'His father was a lawyer and sent him to Bonn in 1835 to study law.',
+ 'Bonn went badly, so his father moved him to Berlin in 1836, where he switched to philosophy.',
+ 'His thesis compared two Greek philosophers of the atom and sided with Epicurus, who said atoms swerve, so the world is not fully determined.',
+ '> Jena granted the doctorate by mail in April 1841.',
+ '> Nobody read it. It was not published in his lifetime, and the academic job he wanted disappeared when his mentor Bruno Bauer was fired in 1842.']);
 
 txt('Hegel, 1770–1831','The philosopher Berlin was built around when Marx arrived',[
- 'Hegel held the chair of philosophy in Berlin from 1818 until he died in 1831, and five years later his students still ran the place.',
- 'His claim: history is reason working itself out, and it moves because every stage carries a contradiction that pushes it to the next.',
- 'So nothing is fixed, and the way to understand a thing is to find the tension inside it and watch where the tension takes it.',
- '> He thought the Prussian state of his day was close to the end of that story, and that pleased the government.',
- '> After he died his students split: the Right said the state was the finish, the Young Hegelians said the method was a weapon against religion and the state.']);
+ 'Hegel taught philosophy in Berlin from 1818 until he died in 1831.',
+ 'He said history is reason working itself out over time.',
+ 'It moves because every stage of society contains a contradiction that pushes it to the next one.',
+ 'So to understand anything you look for the tension inside it.',
+ '> He thought Prussia in his day was near the end of the story.',
+ '> After he died the Young Hegelians turned the method against religion and the state.']);
 
-txt('What Marx kept from Hegel, and what he turned over','Capital, afterword to the second edition, 1873',[
- 'He kept the method: history moves, it moves by contradiction, and the job is to find the contradiction inside the present arrangement.',
- 'He dropped the driver: Feuerbach had argued in 1841 that God is a projection of man, and Marx extended that to Hegel\'s reason itself.',
- 'Marx\'s own words: with Hegel the dialectic “is standing on its head. It must be turned right side up again.”',
- '> Right side up means that the way people produce their living explains their ideas, not the other way around.',
- '> From the 1845 Theses on Feuerbach: “The philosophers have only interpreted the world, in various ways; the point is to change it.”']);
+txt('What Marx took from Hegel','Capital, afterword to the second edition, 1873',[
+ 'He kept the method: history moves by contradiction.',
+ 'He dropped the idea that reason drives it.',
+ 'Feuerbach had argued in 1841 that God is a projection of man, and Marx applied the same move to Hegel.',
+ 'In his words, with Hegel the dialectic “is standing on its head. It must be turned right side up again.”',
+ '> Right side up means the way people make their living explains their ideas.',
+ '> Theses on Feuerbach, 1845: “The philosophers have only interpreted the world, in various ways; the point is to change it.”']);
 
-scene('His method, and the topics he applied it to','Three habits he took from Hegel\'s philosophy',5,(g,k)=>{
+scene('His method','Three habits he took from Hegel\'s philosophy and applied to every topic',5,(g,k)=>{
   cols2(g,k,{hl:'the habit',hr:'what it looks like on a topic',xl:100,xm:420,xr:1000,mcl:46,mcr:44,fs:21,rows:[
    ['history, not nature','Every economy is a mode of production with its own rules, and the economists\' error was “forgetting” that (HL p. 203).','Capital is universal only “if I leave out just the specific quality” that makes stored-up labor into capital (p. 204).'],
    ['essence under appearance','Science separates the “empirically manifested appearance” from the “deeper, less visible, but more important substance or essence” (p. 224).','Exchange looks equal and free on the surface, and the surplus is made in production, out of sight (p. 213).'],
    ['the contradiction inside a thing','Find the tension built into an arrangement and follow where it moves the arrangement.','Property based on one\'s own labor becomes “the right... to appropriate the unpaid labour of others” (p. 232).']]});
   if(k>=3)bullets(g,['The topics are value, labor power, surplus value, accumulation, crises, and property, and they change from slide to slide.'],640,24,1);
-  if(k>=4)note(g,'Hegel said ideas move history and Marx said the way people make their living does, but the three habits are Hegel\'s. He learned them in the first group on the next slide.',740);sweep();});
+  if(k>=4)note(g,'He learned these three habits in the first group on the next slide.',740);sweep();});
 
-scene('The groups he joined, and what each one was','Radical politics was his second career',5,(g,k)=>{
+scene('The radical groups he joined','Radical politics was his second career',5,(g,k)=>{
   cols2(g,k,{hl:'what it was',hr:'what he did there',xl:100,xm:430,xr:1010,mcl:46,mcr:40,fs:21,rows:[
    ['Young Hegelians, 1837–41','A circle of Hegel\'s students who turned his method on religion and the Prussian state.','Here he learned the method on the last slide: find the contradiction inside a thing and follow where it moves.'],
    ['Communist League, 1847','The League of the Just renamed, a small secret society of German émigré workers and intellectuals.','Its 1847 congress commissioned a program; he and Engels wrote the Manifesto in six weeks.'],
@@ -349,14 +351,14 @@ scene('The century he wrote in was full of revolts','The unrest around him, 1830
    'The Commune held Paris for two months and was shot down in a week. His pamphlet on it made him famous in Europe as the Red Doctor.'];
   note(g,cap[Math.min(k,4)],790);sweep();});
 
-scene('Most of what we read by him came out after he died','Published in his lifetime, and published later',4,(g,k)=>{
+scene('Most of what we read by him came out after he died','What he published and what Engels and others published',4,(g,k)=>{
   cols2(g,k,{hl:'in his lifetime',hr:'after 1883',xl:100,xm:300,xr:960,mcl:52,mcr:46,fs:21,rows:[
    ['the 1840s','Poverty of Philosophy (1847), against Proudhon; the Manifesto (1848); Wage Labour and Capital (1849).','The dissertation (1841, printed 1902); the 1844 Manuscripts and The German Ideology (printed 1932).'],
    ['the 1850s','The Eighteenth Brumaire (1852); A Contribution to the Critique of Political Economy (1859).','The Grundrisse notebooks of 1857–58 (printed 1939–41), which HL use throughout the chapter.'],
    ['the 1860s–70s','Capital, vol. 1 (1867); The Civil War in France (1871).','Capital vol. 2 (1885) and vol. 3 (1894), edited by Engels; Theories of Surplus Value (1905–10); the Gotha critique (1875, printed 1891).']]});
   if(k>=3)note(g,'The 1844 Manuscripts were unknown until 1932, so the Marx of the Russian Revolution was the Marx of Capital and Engels.',740);sweep();});
 
-txt('The journalist','About five hundred articles, and most of his income',[
+txt('The journalist','About five hundred articles that paid most of his bills',[
  'Rheinische Zeitung, Cologne, 1842–43: editor at twenty-four, shut down by the censor after a year.',
  'Deutsch-Französische Jahrbücher, Paris, 1844: one double issue, where he published Engels\'s first economics essay.',
  'New-York Daily Tribune, 1852–62: European correspondent for the largest paper in the United States, on India, the Crimean War, British politics, and the American Civil War.',
@@ -475,7 +477,7 @@ scene('What economics kept from Marx','Marx\'s idea on the left, who picked it u
     el('rect',{x:720,y,width:640,height:58,rx:10,fill:C.mist},g);T(g,1040,y+36,r[1],{'text-anchor':'middle','font-size':18,fill:C.ink});T(g,1380,y+36,r[2],{'font-size':17,fill:C.green,'font-weight':700});});
   if(k>=8)note(g,'Every one of these was adopted without the labor theory of value attached, so the pieces survived without the system.',820);sweep();});
 
-scene('What was dropped, and who dropped it','What the field removed, 1871–1977',7,(g,k)=>{
+scene('What economics dropped from Marx','What the field removed between 1871 and 1977',7,(g,k)=>{
   tbl(g,{x:110,y:225,heads:['the idea','who dropped it','when','replaced by'],colW:[380,440,120,440],fs:20,rowH:56,rows:[
    ['labor theory of value','Jevons, Menger, Walras; Böhm-Bawerk','1871–96','value from the last unit; marginal utility'],
    ['surplus value as source of profit','John Bates Clark','1899','each factor is paid what it adds'],
@@ -485,7 +487,7 @@ scene('What was dropped, and who dropped it','What the field removed, 1871–197
    ['history as stages with a known end','Popper','1945–57','institutions without a destination']].slice(0,Math.min(k+1,6))});
   if(k>=6)note(g,'Clark said in 1899 that he wrote to answer the charge of exploitation, since if each factor is paid what it creates there is no surplus to extract. That is the neoclassical answer to idea 1, and HL take it up in ch. 11.',670);sweep();});
 
-scene('Who dropped what, and when','A timeline, 1871 to 2014',5,(g,k)=>{
+scene('The editors of Marx','A timeline from 1871 to 2014',5,(g,k)=>{
   tline(g,k,{y0:1865,y1:2020,y:470,ticks:[1870,1900,1930,1960,1990,2020],ev:[
    {g:0,y:1871,side:'up',t:'1871–74\nJevons, Menger, Walras'},
    {g:0,y:1896,side:'down',t:'1896\nBöhm-Bawerk',col:C.brick},
