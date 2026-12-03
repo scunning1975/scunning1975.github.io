@@ -165,7 +165,7 @@ function table5(g,k,o){const show=[true,true,k>=1,k>=2,k>=3,k>=4];
 // ---------------- labor market drawing ----------------
 function lmkt(g,o){const S=t=>610-0.3077*t,D=t=>270+0.3173*t,M=t=>610-0.6154*t,px=t=>260+t;
   el('line',{x1:200,y1:640,x2:1400,y2:640,stroke:C.ink,'stroke-width':2.5},g);el('line',{x1:200,y1:640,x2:200,y2:230,stroke:C.ink,'stroke-width':2.5},g);
-  T(g,1400,672,'workers',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
+  T(g,1400,672,o.xl||'workers',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
   if(o.S){el('line',{x1:px(0),y1:S(0),x2:px(1040),y2:S(1040),stroke:C.green,'stroke-width':4},g);T(g,px(1040)+14,S(1040)+8,'S',{'font-size':22,'font-weight':700,fill:C.green});}
   if(o.D){el('line',{x1:px(0),y1:D(0),x2:px(1040),y2:D(1040),stroke:C.brick,'stroke-width':4},g);T(g,px(1040)+14,D(1040)+8,'VMP',{'font-size':22,'font-weight':700,fill:C.brick});}
   if(o.M){el('line',{x1:px(0),y1:M(0),x2:px(585),y2:M(585),stroke:C.earth,'stroke-width':4},g);T(g,px(585)+10,M(585)-4,'MCL',{'font-size':22,'font-weight':700,fill:C.earth});}
@@ -250,107 +250,98 @@ S.push({title:'',sub:'',draw:g=>{
   T(g,120,452,'His three ideas and the arithmetic behind them',{'font-size':40,fill:C.gold});
   T(g,120,575,'Scott Cunningham  ·  History of Economic Thought  ·  Baylor University',{'font-size':36,fill:C.cream});
   T(g,120,625,'ECO 4343/5343  ·  Hunt & Lautzenheiser ch. 9, pp. 212–244',{'font-size':30,fill:C.cream,opacity:0.62});
-  T(g,120,705,'Today we take his three main ideas and work the arithmetic for each one',{'font-size':28,fill:C.cream,opacity:0.85});
+  T(g,120,705,'We start from the labor market you know, take his three ideas one at a time, and close with the semester',{'font-size':28,fill:C.cream,opacity:0.85});
   T(g,120,745,'Tuesday: Exam 3',{'font-size':28,fill:C.cream,opacity:0.85});
   T(g,120,845,'who-gets-paid.pages.dev',{'font-size':32,'font-weight':700,fill:C.gold});
 }});
 
 scene('Where we are','Today is Marx on his own terms',4,(g,k)=>{plotmap(g,k,['marx'],[
  'Tuesday covered his life and his method. Today we go through the economics.',
- 'We rank his three ideas, then do the arithmetic behind each one.',
- 'We end with the ideas economists kept and with the states built in his name.']);sweep();});
+ 'We start from the labor market you already know, then take his three ideas one at a time with the arithmetic behind each.',
+ 'We end with what economics kept of him and with what the whole semester taught.']);sweep();});
 
 
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
-  T(g,120,380,'Three ideas',{'font-size':84,'font-weight':700,fill:C.cream});
-  T(g,120,452,'Ranked by what an economist needs from Marx',{'font-size':44,fill:C.gold});
-  T(g,120,600,'The rest of Capital builds on these three',{'font-size':30,fill:C.cream,opacity:0.85});
+  T(g,120,380,'The labor market',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'Start with what you know',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Three drawings of the market for elves',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
-scene('Three ideas, ranked','What a student of economics needs from Marx',1,(g,k0)=>{const k=99;
-  const L=[['1','Profit comes from a fair exchange','The capitalist buys labor power at its value and gets a full day of labor. Everything trades at value and there is still a surplus (HL pp. 215–219).'],
-   ['2','The ledger and the laws of motion','c + v + s and the rate of surplus value s/v. Accumulation then produces bigger firms, idle workers, a falling rate of profit, and periodic crises (pp. 220–221, 235–240).'],
-   ['3','Capitalism is a historical stage','Capital is a social relation. The first capital came from force, and the market makes relations between people look like relations between things (pp. 203–204, 211, 231–234).']];
-  L.slice(0,Math.min(k+1,3)).forEach(([n,t,d],i)=>{const y=215+i*175;el('rect',{x:120,y,width:1360,height:150,rx:12,fill:i===0?C.gold:C.mist},g);T(g,165,y+62,n,{'font-size':44,'font-weight':700,fill:i===0?C.ink:C.green});T(g,240,y+52,t,{'font-size':30,'font-weight':700,fill:C.ink});
-    const w=d.split(' ');let l='',rows=[];for(const x of w){if((l+' '+x).length>100){rows.push(l);l=x;}else l=l?l+' '+x:x;}rows.push(l);rows.forEach((r,q)=>T(g,240,y+92+q*28,r,{'font-size':22,fill:C.ink}));});
-  if(k>=3)note(g,'The transformation problem falls under ideas 1 and 2. Alienation falls under idea 3.',770);sweep();});
-
-// ===== THE LABOR MARKET, AS DRAWN NOW =====
-scene('The supply curve is the opportunity cost of work','Start with what you know',5,(g,k)=>{
-  const m=lmkt(g,{S:k>=1});
-  if(k>=2){el('circle',{cx:m.px(40),cy:m.S(40),r:9,fill:C.green},g);T(g,m.px(40)+20,m.S(40)+30,'few options, so a low wage is enough',{'font-size':19,fill:C.green});}
-  if(k>=3){el('circle',{cx:m.px(1000),cy:m.S(1000),r:9,fill:C.green},g);T(g,m.px(1000)-20,m.S(1000)-18,'Elon Musk: you pay his opportunity cost',{'font-size':19,fill:C.green,'text-anchor':'end'});}
-  const cap=['Wage on the vertical axis and workers on the horizontal. We draw one line at a time.',
-   'The supply curve. Each point is the lowest wage that gets one more person to take this job.',
-   'At the bottom is someone with few options, so a low wage is enough to bring him in.',
-   'At the top is someone like Elon Musk. You get him only by paying what he gives up elsewhere.',
-   'It slopes up because people have different opportunity costs. That is Ricardo\'s comparative advantage applied to workers.'];
+scene('The supply of elves is their opportunity cost','Start with what you know. The North Pole has many toy shops.',5,(g,k)=>{
+  const m=lmkt(g,{S:k>=1,xl:'elves'});
+  if(k>=2){el('circle',{cx:m.px(40),cy:m.S(40),r:9,fill:C.green},g);T(g,m.px(40)+20,m.S(40)+30,'an elf with few options',{'font-size':19,fill:C.green});}
+  if(k>=3){el('circle',{cx:m.px(1000),cy:m.S(1000),r:9,fill:C.green},g);T(g,m.px(1000)-20,m.S(1000)-18,'Hermey, who could be a dentist',{'font-size':19,fill:C.green,'text-anchor':'end'});}
+  const cap=['Wage on the vertical axis and elves on the horizontal. We draw one line at a time.',
+   'The supply curve. Each point is the lowest wage that gets one more elf to take a bench.',
+   'At the bottom is an elf with few options, so a low wage is enough to bring him in.',
+   'At the top is Hermey, who would rather be a dentist. You get him only by paying what he gives up.',
+   'It slopes up because elves have different opportunity costs. That is Ricardo\'s comparative advantage applied to workers.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
-scene('The firm hires until the last worker is worth the wage','The competitive labor market',5,(g,k)=>{
-  const m=lmkt(g,{S:true,D:k>=1});
+scene('A toy shop hires elves until the last one is worth the wage','Many shops compete for elves',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:k>=1,xl:'elves'});
   if(k>=1&&k<3)T(g,1000,300,'VMP = P × MP_L',{'font-size':26,'font-weight':700,fill:C.brick});
   if(k>=3)lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
-  const cap=['Now the firm. It hires one more worker whenever that worker is worth more than the wage.',
-   'A worker is worth the price of what the firm sells times what the worker adds to output. Call it the value of the marginal product.',
-   'It slopes down because each extra worker adds less, and that line is the firm\'s demand for labor.',
-   'Where the two lines meet is the wage w* and the employment L* for this job.',
-   'Competitive means every firm takes w* as given. The job is identical and the workers are not, which is why supply slopes up.'];
+  const cap=['Now a toy shop. It hires one more elf whenever that elf is worth more than the wage.',
+   'An elf is worth the price of a toy times the toys the elf adds. Call it the value of the marginal product.',
+   'It slopes down because each extra elf adds less, and that line is the shops\' demand for elves.',
+   'Where the two lines meet is the wage w* and the number of elves hired, L*.',
+   'Competitive means every shop takes w* as given. The bench is identical and the elves are not, which is why supply slopes up.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
-scene('A minimum wage above the market wage cuts employment','The textbook prediction',5,(g,k)=>{
-  const m=lmkt(g,{S:true,D:true});lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
+scene('A North Pole minimum wage cuts elf employment when shops compete','The textbook prediction',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:true,xl:'elves'});lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
   if(k>=1){el('line',{x1:200,y1:400,x2:1150,y2:400,stroke:C.gold,'stroke-width':5},g);T(g,186,407,'w min',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.golddeep});}
   if(k>=2){el('circle',{cx:m.px(410),cy:400,r:8,fill:C.brick},g);el('line',{x1:m.px(410),y1:400,x2:m.px(410),y2:640,stroke:C.brick,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(410),672,'L D',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.brick});
     el('line',{x1:m.px(544)-14,y1:700,x2:m.px(410)+14,y2:700,stroke:C.brick,'stroke-width':3},g);el('polygon',{points:`${m.px(410)},700 ${m.px(410)+16},693 ${m.px(410)+16},707`,fill:C.brick},g);}
   if(k>=3){el('circle',{cx:m.px(682),cy:400,r:8,fill:C.green},g);el('line',{x1:m.px(682),y1:400,x2:m.px(682),y2:640,stroke:C.green,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(682),672,'L S',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.green});
     el('line',{x1:m.px(544)+14,y1:700,x2:m.px(682)-14,y2:700,stroke:C.green,'stroke-width':3},g);el('polygon',{points:`${m.px(682)},700 ${m.px(682)-16},693 ${m.px(682)-16},707`,fill:C.green},g);
-    el('rect',{x:m.px(410),y:384,width:m.px(682)-m.px(410),height:32,fill:C.gold,opacity:0.25},g);T(g,(m.px(410)+m.px(682))/2,376,'unemployed',{'font-size':19,'text-anchor':'middle',fill:C.golddeep,'font-weight':700});}
+    el('rect',{x:m.px(410),y:384,width:m.px(682)-m.px(410),height:32,fill:C.gold,opacity:0.25},g);T(g,(m.px(410)+m.px(682))/2,376,'unemployed elves',{'font-size':19,'text-anchor':'middle',fill:C.golddeep,'font-weight':700});}
   const cap=['Start from w* and L*.',
-   'A minimum wage above w* is a price floor. Firms may not pay less than it.',
-   'Firms move up the demand curve and hire L D, fewer than before.',
-   'More people want the job at the higher wage, L S. The gap between them is unemployment.',
-   'In this model the prediction is unambiguous, since factor demand slopes down (Hotelling\'s lemma). We do not know which workers on the supply curve get the jobs.'];
+   'The North Pole passes a minimum wage above w*. It is a price floor, and no shop may pay less.',
+   'The shops move up the demand curve and hire L D elves, fewer than before.',
+   'More elves want a bench at the higher wage, L S. The gap between them is unemployed elves.',
+   'In this model the prediction is unambiguous, since factor demand slopes down (Hotelling\'s lemma). We do not know which elves on the supply curve get the benches.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
-scene('One buyer faces the whole supply curve','Joan Robinson, 1933',5,(g,k)=>{
-  const m=lmkt(g,{S:true,D:true,M:k>=2});
+scene('Santa is the only employer at the North Pole','Joan Robinson, 1933, with elves',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:true,M:k>=2,xl:'elves'});
   if(k>=3)lmdot(g,m.px(364),m.D(364),C.ink,null,'L m');
   if(k>=4){lmdot(g,m.px(364),m.S(364),C.green,'w m',null);el('line',{x1:m.px(364)+30,y1:m.D(364),x2:m.px(364)+30,y2:m.S(364),stroke:C.gold,'stroke-width':7},g);T(g,m.px(364)+46,528,'exploitation',{'font-size':20,'font-weight':700,fill:C.golddeep});}
-  const cap=['Robinson (1933): the same two lines, with one buyer of labor instead of many.',
-   'To hire one more worker the firm must offer a higher wage, and it pays that raise to everyone it already employs.',
-   'So the marginal cost of labor is the new wage plus the raise for all the others, and MCL rises faster than supply.',
-   'The firm hires where VMP equals MCL, which is fewer workers than the competitive L*.',
-   'It then pays the wage on the supply curve at that employment, below VMP. Robinson called the gap exploitation.'];
+  const cap=['Now Santa buys every toy shop. He is the only one hiring elves. Same two lines, one buyer. Robinson drew this in 1933.',
+   'To hire one more elf Santa must offer a higher wage, and every elf already in the workshop gets the raise too.',
+   'So the marginal cost of an elf is the new wage plus the raise for all the others, and MCL rises faster than supply.',
+   'Santa hires where the last elf\'s VMP equals MCL, which is fewer elves than a competitive market would hire.',
+   'He pays the wage on the supply curve at that employment, below what the last elf adds. Robinson called the gap exploitation.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
-scene('Under monopsony a minimum wage can raise employment','The same drawing with a price floor',5,(g,k)=>{
-  const m=lmkt(g,{S:true,D:true,M:true});lmdot(g,m.px(364),m.D(364),C.ink,null,'L m');lmdot(g,m.px(364),m.S(364),C.green,'w m',null);
+scene('A minimum wage can make Santa hire more elves','Unions and wage floors as answers to one buyer',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:true,M:true,xl:'elves'});lmdot(g,m.px(364),m.D(364),C.ink,null,'L m');lmdot(g,m.px(364),m.S(364),C.green,'w m',null);
   if(k>=1){el('line',{x1:200,y1:460,x2:1150,y2:460,stroke:C.gold,'stroke-width':5},g);T(g,186,467,'w min',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.golddeep});T(g,m.px(20),448,'MCL is now flat here',{'font-size':18,fill:C.golddeep});}
   if(k>=2){el('circle',{cx:m.px(487),cy:460,r:9,fill:C.brick},g);el('line',{x1:m.px(487),y1:460,x2:m.px(487),y2:640,stroke:C.brick,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(487),672,'L new',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.brick});
     el('line',{x1:m.px(364)+14,y1:700,x2:m.px(487)-14,y2:700,stroke:C.brick,'stroke-width':3},g);el('polygon',{points:`${m.px(487)},700 ${m.px(487)-16},693 ${m.px(487)-16},707`,fill:C.brick},g);T(g,(m.px(364)+m.px(487))/2,724,'employment rises',{'font-size':18,'text-anchor':'middle',fill:C.brick});}
-  const cap=['Start from the monopsony outcome, wage w m and employment L m.',
-   'Set a minimum wage between w m and w*. The firm can no longer lower the wage by hiring fewer, so its marginal cost of labor is flat at the floor.',
-   'With no raise to pay, one more hire costs only the floor wage, and VMP is still above it. The firm hires more.',
-   'Smith saw the buyer\'s side in 1776. Masters are “in a sort of tacit, but constant and uniform combination, not to raise the wages of labour,” and Ashenfelter asks how he knew that with no data.',
+  const cap=['Start from Santa\'s choice, wage w m and L m elves.',
+   'The elves unionize, or the North Pole passes a minimum wage between w m and w*. Santa can no longer lower the wage by hiring fewer, so his marginal cost of an elf is flat at the floor.',
+   'With no raise to pay, one more elf costs only the floor wage, and the elf still adds more than that. Santa hires more.',
+   'Smith saw the buyer\'s side in 1776. Masters are “in a sort of tacit, but constant and uniform combination, not to raise the wages of labour.” Santa needs no combination, since he is the only master.',
    'This is why the minimum wage is an empirical fight. Card and Krueger (1994) found no job loss in New Jersey, which the first drawing forbids and this one allows.'];
   note(g,cap[Math.min(k,4)],760);sweep();});
 
-scene('How Marx drew the same market in 1867','Both drawings above came after him',5,(g,k)=>{
+scene('How Marx drew the same market in 1867','The North Pole again, with no marginal product',5,(g,k)=>{
   el('line',{x1:200,y1:640,x2:1400,y2:640,stroke:C.ink,'stroke-width':2.5},g);el('line',{x1:200,y1:640,x2:200,y2:230,stroke:C.ink,'stroke-width':2.5},g);
-  T(g,1400,672,'workers',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
+  T(g,1400,672,'elves',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
   const H=800;
   if(k>=3)el('rect',{x:260,y:330,width:H-260,height:190,fill:C.brick,opacity:0.18},g);
-  if(k>=1){el('line',{x1:260,y1:520,x2:1300,y2:520,stroke:C.green,'stroke-width':4},g);T(g,186,527,'v',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.green});T(g,270,548,'S: the bundle, 4 hours',{'font-size':19,fill:C.green});}
+  if(k>=1){el('line',{x1:260,y1:520,x2:1300,y2:520,stroke:C.green,'stroke-width':4},g);T(g,186,527,'v',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.green});T(g,270,548,'S: the elf\'s bundle, 4 hours',{'font-size':19,fill:C.green});}
   if(k>=2){el('line',{x1:260,y1:330,x2:H,y2:330,stroke:C.brick,'stroke-width':4},g);T(g,270,318,'value added per day, 10 hours, the same for every hour worked',{'font-size':19,fill:C.brick});}
   if(k>=3){T(g,(260+H)/2,436,'surplus value',{'font-size':26,'font-weight':700,fill:C.brick,'text-anchor':'middle'});el('line',{x1:H,y1:330,x2:H,y2:640,stroke:C.ink,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,H,672,'hired',{'font-size':21,'font-weight':700,'text-anchor':'middle'});}
-  if(k>=4){for(let i=0;i<7;i++)el('circle',{cx:H+50+i*50,cy:520,r:9,fill:'none',stroke:C.green,'stroke-width':2.5},g);T(g,H+50,490,'the reserve army, idle at the going wage',{'font-size':19,fill:C.warm});}
-  const cap=['Marx has no marginal product and no opportunity cost. His two lines are different.',
-   'Supply is flat at the bundle. Labor power is a commodity, and its price is what it costs to produce the worker (p. 217).',
-   'Every hour adds the same value, so value added per day is flat at ten hours. Demand is however many workers capital can hire.',
-   'The rectangle between the lines is surplus value, and it goes to whoever bought the day (p. 219).',
-   'The hollow circles are the reserve army, which holds the wage at the bundle (p. 239). Idea 1 is the monopsony gap with a different cause, since the buyer\'s power comes from owning the means of production (p. 216).'];
+  if(k>=4){for(let i=0;i<7;i++)el('circle',{cx:H+50+i*50,cy:520,r:9,fill:'none',stroke:C.green,'stroke-width':2.5},g);T(g,H+50,490,'elves without a bench, the reserve army',{'font-size':19,fill:C.warm});}
+  const cap=['Marx has no marginal product and no opportunity cost. Back to the North Pole with two different lines.',
+   'Supply is flat at the bundle. An elf\'s labor power is a commodity, and its price is what it costs to keep an elf in cocoa and a bunk (p. 217).',
+   'Every hour at the bench adds the same value, so value added per day is flat at ten hours. Santa hires as many elves as his capital can pay.',
+   'The rectangle between the lines is surplus value. Santa gets it because he bought the day (p. 219).',
+   'The hollow circles are the elves with no bench, the reserve army, and they keep the wage at the bundle (p. 239). Idea 1 is the monopsony gap with a different cause, since Santa owns the workshop (p. 216).'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
 scene('The three drawings side by side','Two from the twentieth century and one from 1867',1,(g,k0)=>{const k=3;
@@ -368,7 +359,7 @@ scene('The three drawings side by side','Two from the twentieth century and one 
    el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
    el('line',{x1:sx,y1:540,x2:sx+195,y2:256,stroke:C.earth,'stroke-width':3},g);T(g,sx+200,250,'MCL',{'font-size':17,fill:C.earth,'font-weight':700});
    const hx=sx+83,hy=373,wy=479;dash(hx,hy,hx,560);dash(x0+60,wy,hx,wy);el('circle',{cx:hx,cy:hy,r:6,fill:C.ink},g);el('circle',{cx:hx,cy:wy,r:6,fill:C.green},g);
-   el('line',{x1:hx+26,y1:hy,x2:hx+26,y2:wy,stroke:C.gold,'stroke-width':6},g);T(g,hx+40,432,'gap',{'font-size':17,'font-weight':700,fill:C.golddeep});
+   el('line',{x1:hx+26,y1:hy,x2:hx+26,y2:wy,stroke:C.gold,'stroke-width':6},g);T(g,hx+26,503,'gap',{'font-size':17,'font-weight':700,fill:C.golddeep,'text-anchor':'middle'});
    T(g,x0+40,wy+6,'w',{'font-size':17,'text-anchor':'end'});T(g,hx,582,'L',{'font-size':17,'text-anchor':'middle'});}
   // panel 3: Marx
   if(k>=2){const x0=1060;panel(x0,'Marx, 1867');const sx=x0+80,ex=x0+410,hx=sx+190;
@@ -378,13 +369,13 @@ scene('The three drawings side by side','Two from the twentieth century and one 
    T(g,sx+(hx-sx)/2,408,'surplus',{'font-size':19,'font-weight':700,fill:C.brick,'text-anchor':'middle'});
    dash(hx,320,hx,560,C.ink);T(g,hx,582,'hired',{'font-size':17,'text-anchor':'middle'});
    for(let i=0;i<5;i++)el('circle',{cx:hx+30+i*32,cy:480,r:6,fill:'none',stroke:C.green,'stroke-width':2},g);T(g,hx+30,456,'reserve army',{'font-size':15,fill:C.warm});}
-  note(g,'In the first drawing the wage equals the marginal product. In the second it falls short because one buyer faces the whole supply curve. In the third it falls short because the buyer owns the means of production and the idle keep the wage at the bundle (p. 216).',720);sweep();});
+  note(g,'In the first drawing the wage equals the marginal product. In the second Santa pays less because he is the only buyer of elves. In the third he pays less because he owns the workshop and the idle elves keep the wage at the bundle (p. 216).',720);sweep();});
 
 scene('What Marx means by value','Four earlier answers in this course, then his three terms (HL pp. 206–209)',5,(g,k)=>{
   const prior=[['Ricardo','the labor embodied in it'],['Bentham','the pleasure it gives'],['Senior','utility plus scarcity'],['Bastiat','the service exchanged for it']];
   prior.forEach(([n,d],i)=>{const x=100+i*370;el('rect',{x,y:205,width:330,height:84,rx:10,fill:C.mist},g);T(g,x+20,239,n,{'font-size':22,'font-weight':700,fill:C.ink});T(g,x+20,268,d,{'font-size':18,fill:C.warm});});
-  T(g,100,345,'Marx, on one coat',{'font-size':22,'font-weight':700,fill:C.ink});
-  const terms=[['use value','what the thing does','it keeps you warm (p. 206)',C.green],['exchange value','what it trades for','20 yards of linen, or $10 (p. 206)',C.earth],['value','the hours behind it','10 hours of labor at normal skill (pp. 208–209)',C.brick]];
+  T(g,100,345,'Marx, on one toy',{'font-size':22,'font-weight':700,fill:C.ink});
+  const terms=[['use value','what the thing does','a child plays with it',C.green],['exchange value','what it trades for','two scarves, or $10',C.earth],['value','the hours behind it','10 hours of labor at normal skill (pp. 208–209)',C.brick]];
   terms.forEach(([t,d,e,col],i)=>{if(k<i+1)return;const x=100+i*490;el('rect',{x,y:370,width:440,height:160,rx:12,fill:col},g);T(g,x+24,418,t,{'font-size':28,'font-weight':700,fill:C.cream});T(g,x+24,456,d,{'font-size':21,fill:C.cream});T(g,x+24,500,e,{'font-size':18,fill:C.cream,opacity:0.85});});
   if(k>=4){el('rect',{x:100,y:560,width:1420,height:4,fill:C.gold},g);T(g,100,610,'value  =  the hours of ordinary labor it takes to make the thing, at the skill and pace of the day',{'font-size':24,'font-weight':700,fill:C.green});}
   const cap=['Each writer answered the question differently, and Marx\'s answer picks up where Ricardo\'s stopped.',
@@ -394,40 +385,25 @@ scene('What Marx means by value','Four earlier answers in this course, then his 
    'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
   note(g,cap[Math.min(k,4)],720);sweep();});
 
-scene('Idea 1 in today\'s terms','Labor power and surplus value (HL pp. 215–221)',1,(g,k0)=>{const k=99;
-  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
-   ['labor power','“the aggregate of those mental and physical capabilities” (p. 215)','The ability to work, sold by the day.'],
-   ['value of labor power','“the labour-time necessary for... reproduction” (p. 217)','The wage. It equals the hours it takes to feed and house the worker.'],
-   ['surplus value','“materialized surplus-labour” (p. 218)','The hours worked beyond the wage. It has nothing to do with consumer or producer surplus.']]});
-  note(g,'The wage covers what it costs to keep you. You produce more than that, and the difference is profit.',700);sweep();});
-
-scene('Idea 2 in today\'s terms','The ledger and the laws of motion (HL pp. 220–240)',1,(g,k0)=>{const k=99;
-  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
-   ['c, constant capital','“all nonhuman means of production” (p. 220)','Machines and materials. They pass their cost into the product and add nothing.'],
-   ['v, variable capital','labor power, whose “value was increased” (p. 220)','The wage bill. It comes back bigger.'],
-   ['s/v and c/v','“the degree of exploitation” (p. 220); “means of production per laborer” (p. 226)','Surplus over wages, and machines per worker. r = (s/v) ÷ (c/v + 1).'],
-   ['accumulation','“Accumulate, accumulate! That is Moses and the prophets!” (p. 220)','Last year\'s surplus spent on more machines and more hires.']]});
-  note(g,'“Laws of motion” is Marx\'s phrase for what accumulation does to the system: bigger firms, idle workers, a lower profit rate, and a crash about every ten years (p. 235).',740);sweep();});
-
-scene('Idea 3 in today\'s terms','Capitalism as a historical stage (HL pp. 203–211, 231–234)',1,(g,k0)=>{const k=99;
-  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
-   ['mode of production','production “can take many forms or modes” (p. 203)','The rules of who owns what. Slavery, feudalism, and capitalism are three rule sets.'],
-   ['primitive accumulation','“conquest, enslavement, robbery, murder, briefly force” (p. 233)','Where the first capital and the first landless workers came from.'],
-   ['fetishism','“the action of objects, which rule the producers” (p. 211)','A price looks like a fact about a thing. It is a fact about people.']]});
-  note(g,'Capitalism is one rule set among several. It began with force, and prices hide that.',700);sweep();});
-
-// ===== MAP TO THE COURSE =====
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
-  T(g,120,380,'Where profit comes from',{'font-size':84,'font-weight':700,fill:C.cream});
-  T(g,120,452,'HL pp. 212–222',{'font-size':44,fill:C.gold});
-  T(g,120,600,'Circulation creates no value, so the surplus must be made somewhere else',{'font-size':30,fill:C.cream,opacity:0.85});
+  T(g,120,380,'Idea 1',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'Profit comes from a fair exchange',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Santa buys an elf\'s day at its value and still ends with more than he started (HL pp. 212–222)',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
+scene('Idea 1 in today\'s terms','Labor power and surplus value (HL pp. 215–221)',1,(g,k0)=>{const k=99;
+  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
+   ['M – C – M′','“buying in order to sell dearer” (p. 212)','Santa starts with money, buys wood and elf-days, and sells toys for more money. Where does the more come from?'],
+   ['labor power','“the aggregate of those mental and physical capabilities” (p. 215)','An elf\'s ability to work, sold to Santa by the day.'],
+   ['value of labor power','“the labour-time necessary for... reproduction” (p. 217)','The elf\'s wage. It equals the hours it takes to keep an elf in cocoa and a bunk.'],
+   ['surplus value','“materialized surplus-labour” (p. 218)','The hours an elf works beyond that. It has nothing to do with consumer or producer surplus.']]});
+  note(g,'The wage covers what it costs to keep an elf. The elf makes more than that, and the difference is Santa\'s profit.',720);sweep();});
+
 scene('Trading cannot create a surplus for everyone','HL p. 213: “Circulation, or the exchange of commodities, begets no value”',5,(g,k)=>{
-  tbl(g,{x:200,y:230,heads:['the coat is worth 10','seller gains','buyer gains','sum'],colW:[400,260,260,260],fs:26,rowH:62,rows:[
+  tbl(g,{x:200,y:230,heads:['the toy is worth 10','seller gains','buyer gains','sum'],colW:[400,260,260,260],fs:26,rowH:62,rows:[
    ['sold at its value, 10','0','0','0'],['sold above value, 12','+2','−2','0'],['sold below value, 8','−2','+2','0']].slice(0,Math.min(k+1,3)),bold:(i,j)=>j===3,color:(i,j)=>j===3?C.green:null});
-  if(k>=3)bullets(g,['Cheating moves value from one pocket to another and makes none, so the capitalist class as a whole cannot profit by trading.','So Marx leaves the market for “the hidden abode of production... No admittance except on business” (p. 213).'],520,25,Math.min(k-2,2));
+  if(k>=3)bullets(g,['Cheating moves value from one pocket to another and makes none, so Santa cannot get his surplus by overcharging for toys.','So Marx leaves the market for “the hidden abode of production... No admittance except on business” (p. 213).'],520,25,Math.min(k-2,2));
   if(k>=4)note(g,'The sphere of exchange “is in fact a very Eden of the innate rights of man. There alone rule Freedom, Equality, Property and Bentham” (p. 213). He grants the harmony of exchange and looks for the surplus in production.',760);
   sweep();});
 
@@ -438,10 +414,10 @@ txt('Labor power is the one commodity that yields a surplus','HL pp. 215–216',
  '> HL define capitalism as a commodity-producing society in which one small class has “monopolized the means of production” (p. 216).',
  '> “Workers were \'free\' to make one of two choices: starve or sell their labor power” (p. 216).']);
 
-scene('The worker\'s day','The bundle costs four hours and the day runs ten (HL pp. 217–219)',5,(g,k)=>{
-  if(k>=0)daybar(g,{x:160,y:260,w:1280,h:80,scale:16,nec:4,day:k>=1?10:4,lab:k>=1?'one day, ten hours':'the bundle: four hours of labor keeps a family for a day'});
-  const lines=['The value of labor power is the labor time in the family\'s daily subsistence, “a product of historical development” (p. 217). Here it is four hours.',
-   'The capitalist bought the whole day, which Marx calls “a variable quantity” with a physical limit of “fourteen to eighteen hours” (p. 218).',
+scene('The elf\'s day','Cocoa and a bunk cost four hours and the day runs ten (HL pp. 217–219)',5,(g,k)=>{
+  if(k>=0)daybar(g,{x:160,y:260,w:1280,h:80,scale:16,nec:4,day:k>=1?10:4,lab:k>=1?'one day, ten hours':'the bundle: four hours of labor keeps an elf for a day'});
+  const lines=['The value of labor power is the labor time in the elf\'s daily subsistence, “a product of historical development” (p. 217). Here it is four hours.',
+   'Santa bought the whole day, which Marx calls “a variable quantity” with a physical limit of “fourteen to eighteen hours” (p. 218).',
    'Hours one to four replace the wage, and Marx calls them necessary labor. Hours five to ten are surplus labor, and surplus value is “nothing but materialized surplus-labour” (p. 218).',
    'The rate of surplus value is surplus over necessary, s/v = 6/4 = 1.5, “an exact expression for the degree of exploitation” (pp. 220–221).'];
   bullets(g,lines,420,24,Math.min(k,4));
@@ -450,10 +426,10 @@ scene('The worker\'s day','The bundle costs four hours and the day runs ten (HL 
 scene('Two ways to get more surplus','A longer day or a cheaper bundle',5,(g,k)=>{
   daybar(g,{x:160,y:215,w:1280,h:64,scale:16,nec:4,day:10,lab:'today: necessary 4, surplus 6, s/v = 1.5',fs:20});
   if(k>=1)daybar(g,{x:160,y:370,w:1280,h:64,scale:16,nec:4,day:12,lab:'absolute surplus value: the day goes to 12, surplus 8, s/v = 2.0',fs:20});
-  if(k>=2)daybar(g,{x:160,y:525,w:1280,h:64,scale:16,nec:3,day:10,lab:'relative surplus value: cheaper bread, the bundle costs 3, surplus 7, s/v = 2.33',fs:20});
+  if(k>=2)daybar(g,{x:160,y:525,w:1280,h:64,scale:16,nec:3,day:10,lab:'relative surplus value: cheaper cocoa, the bundle costs 3, surplus 7, s/v = 2.33',fs:20});
   const cap=['Start from the ten-hour day.',
    'The first way is longer hours. The 72-page chapter on the working day is the history of this fight, and the Factory Acts are where it ended (pp. 221–222).',
-   'The second way is productivity in the wage goods. The worker eats the same bread, it takes less labor to make, so the necessary hours fall and the surplus rises.',
+   'The second way is productivity in the wage goods. The elf drinks the same cocoa, it takes less labor to make, so the necessary hours fall and the surplus rises.',
    'Capital has a “were-wolf hunger for surplus-labour” and “oversteps not only the moral, but even the merely physical maximum bounds of the working-day” (p. 221).',
    'A normal working day is “the result of centuries of struggle between capitalist and labourer” (p. 222). Relative surplus value through machinery raises s/v with no fight over hours.'];
   note(g,cap[Math.min(k,4)],690);sweep();});
@@ -461,44 +437,19 @@ scene('Two ways to get more surplus','A longer day or a cheaper bundle',5,(g,k)=
 scene('Idea 1 as a chain of premises','The argument is deductive from the definitions, with our numbers beside it',5,(g,k)=>{
   const P=['Commodities exchange at their values, hours for hours (p. 208).',
    'Exchange moves value from one pocket to another and makes none (p. 213).',
-   'Labor power is a commodity, and its value is the hours in the worker\'s bundle (p. 217).',
-   'The buyer gets the whole day, and the day can run longer than the bundle (p. 218).'];
+   'Labor power is a commodity, and its value is the hours in the elf\'s bundle (p. 217).',
+   'Santa gets the whole day, and the day can run longer than the bundle (p. 218).'];
   P.forEach((t,i)=>{if(k<i)return;const y=205+i*90;el('rect',{x:100,y,width:900,height:72,rx:10,fill:C.mist},g);T(g,124,y+45,String(i+1),{'font-size':26,'font-weight':700,fill:C.green});T(g,170,y+45,t,{'font-size':21,fill:C.ink});});
   if(k>=4){el('rect',{x:100,y:580,width:900,height:90,rx:10,fill:C.gold},g);T(g,124,618,'so',{'font-size':22,'font-weight':700,fill:C.ink});T(g,170,612,'surplus value = day − bundle, made in production,',{'font-size':23,'font-weight':700,fill:C.ink});T(g,170,646,'with every trade at value (p. 219)',{'font-size':23,'font-weight':700,fill:C.ink});}
   const X=1080;T(g,X,232,'with numbers',{'font-size':18,fill:C.warm});el('line',{x1:X,y1:246,x2:1520,y2:246,stroke:C.pale,'stroke-width':2},g);
   if(k>=2)T(g,X,300,'bundle  b = 4 hours',{'font-size':24,fill:C.ink});
   if(k>=3)T(g,X,350,'day  d = 10 hours',{'font-size':24,fill:C.ink});
   if(k>=4){T(g,X,430,'s = d − b = 6',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,490,'s / v = 6 / 4 = 1.5',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,560,'for any b and d:  s = d − b,  s/v = (d − b)/b',{'font-size':20,fill:C.warm});}
-  const cap=['Premise 1 is the labor theory of value from the last slide.','Premise 2 is the coat table: cheating redistributes and creates nothing.',
-   'Premise 3 is the only new definition in the argument. The wage is a price like any other, set by what it costs to make the thing sold.',
+  const cap=['Premise 1 is the labor theory of value from the last slide.','Premise 2 is the toy table: cheating redistributes and creates nothing.',
+   'Premise 3 is the only new definition in the argument. The elf\'s wage is a price like any other, set by what it costs to keep the elf.',
    'Premise 4 is where the surplus comes from. Capacity is sold by the day, and the day is “a variable quantity.”',
    'The theory of surplus value is deductive from these four. The chapters on the working day and on enclosure are documentary, from the factory inspectors\' reports and the statute books.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
-
-S.push({title:'',sub:'',draw:g=>{
-  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
-  T(g,120,380,'The ledger',{'font-size':84,'font-weight':700,fill:C.cream});
-  T(g,120,452,'c + v + s, and the three ratios (HL pp. 220–231)',{'font-size':44,fill:C.gold});
-  T(g,120,600,'Why prices of production differ from values',{'font-size':30,fill:C.cream,opacity:0.85});
-}});
-
-scene('One worker-day in the ledger','C = c + v and C′ = c + v + s (HL p. 220)',7,(g,k)=>{
-  tbl(g,{x:160,y:230,heads:['element','meaning','hours'],colW:[220,760,300],fs:25,rowH:60,rows:[
-   ['c','constant capital: wool 20 and loom 5, which “transferred only their own value”','25'],
-   ['v','variable capital: the labor power bought, worth the four-hour bundle','4'],
-   ['C = c + v','what the capitalist advanced','29'],
-   ['s','surplus value: the six hours past the bundle','6'],
-   ['C′ = c + v + s','what the day\'s cloth is worth','35'],
-   ['C′ − C','the surplus, M′ − M in hours','6']].slice(0,Math.min(k+1,6)),bold:(i,j)=>j===2,color:(i,j)=>i===3||i===5?C.brick:null});
-  if(k>=6)note(g,'The numbers are ours and the definitions are from HL p. 220. Constant capital passes its value through unchanged, and only v comes back bigger.',700);sweep();});
-
-scene('Three ratios students confuse','HL pp. 220, 225–226, 236',5,(g,k)=>{
-  tbl(g,{x:160,y:230,heads:['ratio','name','formula','our day'],colW:[200,420,380,280],fs:25,rowH:64,rows:[
-   ['s / v','rate of surplus value, “the degree of exploitation”','6 / 4','1.50'],
-   ['c / v','organic composition of capital','25 / 4','6.25'],
-   ['r = s / (c + v)','rate of profit, on all capital advanced','6 / 29','0.207'],
-   ['r','the same thing, written with the other two','(s/v) ÷ (c/v + 1)','1.5 ÷ 7.25 = 0.207']].slice(0,Math.min(k+1,4)),bold:(i,j)=>j===3});
-  if(k>=4)note(g,'Equation 9.5 (p. 226) is r = (s/v) ÷ ((c/v) + 1), so exploitation pushes r up and capital per worker pushes it down. The laws of motion all come from this equation.',600);sweep();});
 
 scene('Who gets the six hours','HL p. 221: profit, interest, and rent are “merely the divisions of surplus value among the capitalist class”',5,(g,k)=>{
   const X=160,W=1280,px=W/16,Y=250,H=70;
@@ -507,19 +458,53 @@ scene('Who gets the six hours','HL p. 221: profit, interest, and rent are “mer
   el('rect',{x:X+4*px,y:Y,width:6*px,height:H,fill:C.brick},g);T(g,X+7*px,Y+H/2+9,'surplus 6',{'text-anchor':'middle','font-size':22,'font-weight':700,fill:C.cream});
   for(let h=0;h<=10;h+=2){const x=X+h*px;el('line',{x1:x,y1:Y+H,x2:x,y2:Y+H+10,stroke:C.warm,'stroke-width':1.5},g);T(g,x,Y+H+32,String(h),{'text-anchor':'middle','font-size':16,fill:C.warm});}
   T(g,X,Y-16,'one working day of ten hours',{'font-size':21,'font-weight':700,fill:C.ink});
-  const parts=[['profit','to the firm',3,C.brick],['interest','to the bank',2,'#B85C5C'],['rent','to the landlord',1,'#D08A8A']];
+  const parts=[['profit','to Santa',3,C.brick],['interest','to the bank',2,'#B85C5C'],['rent','to the landlord',1,'#D08A8A']];
   const Y2=470,H2=70;let x=X+4*px;
   if(k>=1){T(g,X,Y2-16,'the six hours, split among the owners',{'font-size':21,'font-weight':700,fill:C.ink});
     el('rect',{x:X,y:Y2,width:4*px,height:H2,rx:8,fill:C.green,opacity:0.35},g);T(g,X+2*px,Y2+H2/2+9,'wage',{'text-anchor':'middle','font-size':22,'font-weight':700,fill:C.green});
     parts.slice(0,Math.min(k,3)).forEach(([lab,who,h,col])=>{el('rect',{x,y:Y2,width:h*px,height:H2,fill:col},g);T(g,x+h*px/2,Y2+H2/2+9,String(h),{'text-anchor':'middle','font-size':22,'font-weight':700,fill:C.cream});
       T(g,x+h*px/2,Y2+H2+34,lab,{'text-anchor':'middle','font-size':18,fill:col,'font-weight':700});T(g,x+h*px/2,Y2+H2+56,who,{'text-anchor':'middle','font-size':16,fill:C.warm});x+=h*px;});
     el('line',{x1:X+4*px,y1:Y+H+44,x2:X+4*px,y2:Y2-36,stroke:C.pale,'stroke-width':2,'stroke-dasharray':'5 5'},g);el('line',{x1:X+10*px,y1:Y+H+44,x2:X+10*px,y2:Y2-36,stroke:C.pale,'stroke-width':2,'stroke-dasharray':'5 5'},g);}
-  const cap=['The worker sold labor power worth four hours and worked ten, so six hours of value belong to whoever bought the day.',
-   'The firm keeps part of the six as profit. The split is ours, since Marx gives no fixed shares.',
-   'The bank that lent the money takes part as interest. It produced nothing, so its share has to come out of the same six hours.',
-   'The landlord takes part as rent, for the same reason. Profit, interest, and rent are three names for one surplus (p. 221).',
-   'Firm, bank, and landlord fight over how to divide the six hours, and the worker is not in that fight. The worker fights over the length of the day and the cost of the bundle, which set the line between four and six.'];
+  const cap=['The elf sold a day worth four hours and worked ten, so six hours of value belong to Santa, who bought the day.',
+   'Santa keeps part of the six as profit. The split is ours, since Marx gives no fixed shares.',
+   'The bank that lent Santa the money takes part as interest. It produced nothing, so its share has to come out of the same six hours.',
+   'Whoever owns the ground under the workshop takes rent, for the same reason. Profit, interest, and rent are three names for one surplus (p. 221).',
+   'Santa, the bank, and the landlord fight over how to divide the six hours, and the elf is not in that fight. The elf fights over the length of the day and the cost of the bundle, which set the line between four and six.'];
   note(g,cap[Math.min(k,4)],700);sweep();});
+
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'Idea 2',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'The ledger and the laws of motion',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Santa\'s books, and what accumulation does to the whole North Pole (HL pp. 220–243)',{'font-size':30,fill:C.cream,opacity:0.85});
+}});
+
+scene('Idea 2 in today\'s terms','The ledger and the laws of motion (HL pp. 220–240)',1,(g,k0)=>{const k=99;
+  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
+   ['c, constant capital','“all nonhuman means of production” (p. 220)','Santa\'s benches, wood, and paint. Their cost passes into the toys and nothing is added.'],
+   ['v, variable capital','labor power, whose “value was increased” (p. 220)','The elves\' wage bill. It comes back bigger.'],
+   ['s, surplus value','“materialized surplus-labour” (p. 218)','The elves\' hours past the bundle. This is where the more in M – C – M′ comes from.'],
+   ['r, rate of profit','surplus over all the capital advanced, s/(c + v) (p. 236)','s ÷ (c + v). What Santa earns per hour he laid out on benches, wood, and elves.'],
+   ['accumulation','“Accumulate, accumulate! That is Moses and the prophets!” (p. 220)','Last Christmas\'s surplus spent on more benches and more elves.']]});
+  note(g,'“Laws of motion” is Marx\'s phrase for what accumulation does to the system: a bigger workshop, idle elves, a lower profit rate, and a crash about every ten Christmases (p. 235).',760);sweep();});
+
+scene('One elf-day in Santa\'s ledger','C = c + v and C′ = c + v + s (HL p. 220)',7,(g,k)=>{
+  tbl(g,{x:160,y:230,heads:['element','meaning','hours'],colW:[220,760,300],fs:25,rowH:60,rows:[
+   ['c','constant capital: wood 20 and bench 5, which “transferred only their own value”','25'],
+   ['v','variable capital: the elf\'s day, worth the four-hour bundle','4'],
+   ['C = c + v','what Santa advanced','29'],
+   ['s','surplus value: the six hours past the bundle','6'],
+   ['C′ = c + v + s','what the day\'s toys are worth','35'],
+   ['C′ − C','the surplus, Santa\'s M′ − M in hours','6']].slice(0,Math.min(k+1,6)),bold:(i,j)=>j===2,color:(i,j)=>i===3||i===5?C.brick:null});
+  if(k>=6)note(g,'The numbers are ours and the definitions are from HL p. 220. Constant capital passes its value through unchanged, and only v comes back bigger.',700);sweep();});
+
+scene('Three ratios students confuse','HL pp. 220, 225–226, 236',5,(g,k)=>{
+  tbl(g,{x:160,y:230,heads:['ratio','name','formula','our day'],colW:[200,420,380,280],fs:25,rowH:64,rows:[
+   ['s / v','rate of surplus value, “the degree of exploitation”','6 / 4','1.50'],
+   ['c / v','organic composition of capital','25 / 4','6.25'],
+   ['r = s / (c + v)','rate of profit, on all capital advanced','6 / 29','0.207'],
+   ['r','the same thing, written with the other two','(s/v) ÷ (c/v + 1)','1.5 ÷ 7.25 = 0.207']].slice(0,Math.min(k+1,4)),bold:(i,j)=>j===3});
+  if(k>=4)note(g,'Equation 9.5 (p. 226) is r = (s/v) ÷ ((c/v) + 1), so exploitation pushes r up and benches per elf push it down. Santa earns 6 on the 29 he advanced. The laws of motion all come from this equation.',600);sweep();});
 
 scene('Value is not price','HL pp. 222–226: equations 9.1 to 9.5',6,(g,k)=>{
   tbl(g,{x:160,y:230,heads:['','equation','in words'],colW:[120,520,640],fs:24,rowH:62,rows:[
@@ -550,23 +535,9 @@ txt('Marx transformed outputs and left inputs at their values','HL pp. 228, 231'
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'The laws of motion',{'font-size':84,'font-weight':700,fill:C.cream});
-  T(g,120,452,'Property and accumulation (HL pp. 231–244)',{'font-size':44,fill:C.gold});
+  T(g,120,452,'What accumulation does to the system (HL pp. 234–243)',{'font-size':44,fill:C.gold});
   T(g,120,600,'The five consequences of accumulation',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
-
-txt('Property turns into its opposite','HL p. 232',[
- '“At first the rights of property seemed to us to be based on a man\'s own labour.... Now, however, property turns out to be the right, on the part of the capitalist, to appropriate the unpaid labour of others.”',
- 'Capital “becomes an alienated, independent, social power, which stands opposed to society as an object” (p. 232).',
- 'Apply the rule that a man owns what he makes to wage labor and you get the opposite result, where the owner keeps what others made.',
- 'This is the dialectic from Tuesday, applied to property.']);
-
-scene('Where the first capital came from','Marx\'s answer to the thrift story (HL pp. 232–234)',5,(g,k)=>{
-  cols2(g,k,{hl:'the economists\' story',hr:'Marx\'s story',xl:100,xm:330,xr:960,mcl:54,mcr:52,fs:20,rows:[
-   ['the origin','Thrift. Capital is “the mere result of human frugality” (Say); profit is “the remuneration of abstinence” (Senior); Malthus, Bastiat, and “even Mill” agreed (p. 233).','“conquest, enslavement, robbery, murder, briefly force, play the part” (p. 233), written “in letters of blood and fire.”'],
-   ['the workers','Free laborers appeared and chose to sell their labor.','Enclosure and the seizure of Church, State, common, and clan lands made “a \'free\'... proletariat” (p. 234), “whipped, branded, tortured” into wage discipline.'],
-   ['the money','Saved out of income.','Gold and silver from the Americas, the East Indies, the slave trade, “the colonies, the national debt, the modern mode of taxation, and the protectionist system” (p. 234).'],
-   ['the verdict','Property is just because it began in labor and saving.','“Force is the midwife of every old society pregnant with a new one.” Capital “comes dripping from head to foot, from every pore, with blood and dirt” (p. 234).']]});
-  if(k>=4)note(g,'HL read the economists\' account as a fable. Marx\'s chapters on primitive accumulation give names, dates, and statutes (pp. 232–234).',828);sweep();});
 
 txt('“Accumulate, accumulate! That is Moses and the prophets!”','HL pp. 220, 234–236',[
  'Once capitalists own the means of production they become advocates of “law and order” (p. 234).',
@@ -579,7 +550,7 @@ scene('The rate of profit falls as capital per worker rises','HL pp. 236–237: 
   tbl(g,{x:160,y:230,heads:['c / v','s / v','r = (s/v) ÷ (c/v + 1)','capital','mass of profit'],colW:[200,200,400,220,260],fs:25,rowH:58,rows:[
    ['1','1.5','0.75','100','75'],['2','1.5','0.50','150','75'],['4','1.5','0.30','250','75'],['9','1.5','0.15','500','75'],['19','1.5','0.075','1000','75']].slice(0,Math.min(k+1,5)),bold:(i,j)=>j===2,color:(i,j)=>j===2?C.brick:null});
   if(k>=5)bullets(g,['“The gradual growth of constant capital in relation to variable capital must necessarily lead to a gradual fall of the general rate of profit” (p. 237).'],620,24,1);
-  if(k>=6)note(g,'The numbers are ours. The mass of profit held at 75 while the rate fell tenfold, so a falling rate does not mean falling profit. HL say that confusion is “frequently and erroneously attributed to Marx” (n. 82).',760);sweep();});
+  if(k>=6)note(g,'The numbers are ours. Santa adds benches faster than elves, so c/v rises. His mass of profit held at 75 while the rate fell tenfold, so a falling rate does not mean falling profit. HL say that confusion is “frequently and erroneously attributed to Marx” (n. 82).',760);sweep();});
 
 txt('What holds the rate of profit up','HL pp. 237–238',[
  'Counteracting influences: a higher s/v (longer days, “Taylorism”), wages pushed below value, cheaper machines, and foreign trade (p. 237).',
@@ -590,22 +561,22 @@ txt('What holds the rate of profit up','HL pp. 237–238',[
 
 scene('The reserve army','HL pp. 238–239: the unemployed “belong to capital quite as absolutely as if the latter had bred it at its own cost”',5,(g,k)=>{
   flow(g,{nodes:[
-   {id:'a',x:70,y:300,w:340,h:110,t:'slack: 100 workers, 90 jobs',sub:'wage 4, the bundle',fill:C.mist},
-   {id:'b',x:630,y:300,w:340,h:110,t:'boom: 100 jobs',sub:'wage bid up to 5, s falls',fill:'#DCEBDD'},
-   {id:'c',x:1190,y:300,w:340,h:110,t:'machines: 85 jobs',sub:'wage back to 4, 15 idle',fill:'#F3D9D9'}],
+   {id:'a',x:70,y:300,w:340,h:110,t:'slack: 100 elves, 90 benches',sub:'wage 4, the bundle',fill:C.mist},
+   {id:'b',x:630,y:300,w:340,h:110,t:'boom: 100 benches',sub:'wage bid up to 5, s falls',fill:'#DCEBDD'},
+   {id:'c',x:1190,y:300,w:340,h:110,t:'machines: 85 benches',sub:'wage back to 4, 15 elves idle',fill:'#F3D9D9'}],
    edges:[['a','b','accumulation'],['b','c','labor-saving capital']],showN:Math.min(k+1,3),showE:Math.max(0,k)});
   const cap=['Marx gets a subsistence wage from capital itself and “totally rejected Malthus\'s principle of population” (p. 238). The numbers are ours.',
-   'A boom hires the idle and bids the wage up, which cuts s/v.',
-   'So capital answers with machinery, the reserve army refills, and the wage falls back. The army is “a necessary product of accumulation” (p. 239).',
-   'The idle workers keep the employed ones in line, because any of them could be replaced tomorrow.',
-   'Restricted wages also limit what workers can buy, which is the first half of the crisis argument (p. 239).'];
+   'A big Christmas puts every elf on a bench and bids the wage up, which cuts s/v.',
+   'So Santa answers with machinery, the reserve army refills, and the wage falls back. The army is “a necessary product of accumulation” (p. 239).',
+   'The idle elves keep the working ones in line, because any of them could be replaced tomorrow.',
+   'Low wages also limit what elves can buy, which is the first half of the crisis argument (p. 239).'];
   note(g,cap[Math.min(k,4)],560);sweep();});
 
 scene('Two departments have to balance','Capital vol. 2, chs. 20–21, Marx\'s own numbers (HL p. 239 in words)',5,(g,k)=>{
   tbl(g,{x:160,y:230,heads:['department','c','v','s','output'],colW:[480,200,200,200,200],fs:26,rowH:64,rows:[
    ['I, capital goods','4000','1000','1000','6000'],['II, consumer goods','2000','500','500','3000']].slice(0,Math.min(k+1,2)),bold:(i,j)=>j===4});
   if(k>=2)T(g,160,470,'balance for simple reproduction:   v_I + s_I  =  c_II        1000 + 1000  =  2000',{'font-size':28,'font-weight':700,fill:C.green});
-  if(k>=3)bullets(g,['Department I needs to sell 2000 of machines to Department II, and Department II needs to sell 2000 of bread to Department I\'s workers and owners.','Break the balance and one department holds unsold goods, a crisis from “a structural imbalance between the productive capacities of the two sectors and the distribution of income” (p. 240).'],540,24,Math.min(k-2,2));
+  if(k>=3)bullets(g,['Department I needs to sell 2000 of benches to Department II, and Department II needs to sell 2000 of cocoa to Department I\'s elves and owners.','Break the balance and one department holds unsold goods, a crisis from “a structural imbalance between the productive capacities of the two sectors and the distribution of income” (p. 240).'],540,24,Math.min(k-2,2));
   if(k>=4)note(g,'HL stress that the crisis comes from a structural imbalance between the two departments and does not need a general shortage of demand (p. 240). The cycle Marx expected is “decennial” (p. 240).',790);sweep();});
 
 scene('Misery rises even when wages do','HL pp. 242–243: the law of increasing misery',5,(g,k)=>{
@@ -617,11 +588,49 @@ scene('Misery rises even when wages do','HL pp. 242–243: the law of increasing
 
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'Idea 3',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'Capitalism is a historical stage',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Capital is a social relation that began with force, and the market hides it (HL pp. 203–211, 231–234)',{'font-size':30,fill:C.cream,opacity:0.85});
+}});
+
+scene('Idea 3 in today\'s terms','Capitalism as a historical stage (HL pp. 203–211, 231–234)',1,(g,k0)=>{const k=99;
+  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
+   ['mode of production','production “can take many forms or modes” (p. 203)','The rules of who owns the workshop. Slavery, feudalism, and capitalism are three rule sets.'],
+   ['primitive accumulation','“conquest, enslavement, robbery, murder, briefly force” (p. 233)','How Santa came to own the workshop while the elves came to own only their hands.'],
+   ['fetishism','“the action of objects, which rule the producers” (p. 211)','A toy\'s price looks like a fact about the toy. It is a fact about Santa and the elves.']]});
+  note(g,'Santa\'s North Pole is one rule set among several. It began with force, and the price tag hides that.',700);sweep();});
+
+// ===== MAP TO THE COURSE =====
+txt('Property turns into its opposite','HL p. 232',[
+ '“At first the rights of property seemed to us to be based on a man\'s own labour.... Now, however, property turns out to be the right, on the part of the capitalist, to appropriate the unpaid labour of others.”',
+ 'Capital “becomes an alienated, independent, social power, which stands opposed to society as an object” (p. 232).',
+ 'Apply the rule that a man owns what he makes to wage labor and you get the opposite result, where Santa keeps what the elves made.',
+ 'This is the dialectic from Tuesday, applied to property.']);
+
+scene('Where the first capital came from','Marx\'s answer to the thrift story (HL pp. 232–234)',5,(g,k)=>{
+  cols2(g,k,{hl:'the economists\' story',hr:'Marx\'s story',xl:100,xm:330,xr:960,mcl:54,mcr:52,fs:20,rows:[
+   ['the origin','Thrift. Capital is “the mere result of human frugality” (Say); profit is “the remuneration of abstinence” (Senior); Malthus, Bastiat, and “even Mill” agreed (p. 233).','“conquest, enslavement, robbery, murder, briefly force, play the part” (p. 233), written “in letters of blood and fire.”'],
+   ['the workers','Free laborers appeared and chose to sell their labor.','Enclosure and the seizure of Church, State, common, and clan lands made “a \'free\'... proletariat” (p. 234), “whipped, branded, tortured” into wage discipline.'],
+   ['the money','Saved out of income.','Gold and silver from the Americas, the East Indies, the slave trade, “the colonies, the national debt, the modern mode of taxation, and the protectionist system” (p. 234).'],
+   ['the verdict','Property is just because it began in labor and saving.','“Force is the midwife of every old society pregnant with a new one.” Capital “comes dripping from head to foot, from every pore, with blood and dirt” (p. 234).']]});
+  if(k>=4)note(g,'HL read the economists\' account as a fable. Marx\'s chapters on primitive accumulation give names, dates, and statutes (pp. 232–234).',828);sweep();});
+
+scene('The three ideas at the North Pole','One picture of all three',1,(g,k0)=>{const k=99;
+  const L=[['1','Profit comes from a fair exchange','Santa pays each elf the four hours it costs to keep an elf and gets ten hours of toys. Every trade is at value and he still ends with six hours (pp. 215–219).'],
+   ['2','The ledger and the laws of motion','c is benches and wood, v is the elf wage bill, s is the six hours, and r = s ÷ (c + v). Benches pile up faster than elves, so r falls and the idle elves hold the wage down (pp. 220, 236–239).'],
+   ['3','Capitalism is a historical stage','Santa owns the workshop and the elves own only their hands. That rule set has a history of force, and the price tag on a toy hides it (pp. 211, 216, 232–234).']];
+  L.slice(0,Math.min(k+1,3)).forEach(([n,t,d],i)=>{const y=215+i*175;el('rect',{x:120,y,width:1360,height:150,rx:12,fill:i===0?C.gold:C.mist},g);T(g,165,y+62,n,{'font-size':44,'font-weight':700,fill:i===0?C.ink:C.green});T(g,240,y+52,t,{'font-size':30,'font-weight':700,fill:C.ink});
+    const w=d.split(' ');let l='',rows=[];for(const x of w){if((l+' '+x).length>100){rows.push(l);l=x;}else l=l?l+' '+x:x;}rows.push(l);rows.forEach((r,q)=>T(g,240,y+92+q*28,r,{'font-size':22,fill:C.ink}));});
+  if(k>=3)note(g,'M – C – M′ at the North Pole: Santa starts with money and ends with more, and the more is the elves\' six hours. If you keep one idea, keep the first.',770);sweep();});
+
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'What became of it',{'font-size':84,'font-weight':700,fill:C.cream});
   T(g,120,452,'Which of his ideas economists kept',{'font-size':44,fill:C.gold});
   T(g,120,600,'Economists kept several of his pieces and dropped the labor theory of value that held them together',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
+// ===== THE LABOR MARKET, AS DRAWN NOW =====
 scene('What economics kept from Marx','Each idea and the economists who later used it',9,(g,k)=>{
   const rows=[
    ['reproduction schemes, vol. 2','Leontief 1941: input-output; two-sector growth models','macro'],
@@ -666,12 +675,122 @@ scene('What it became','The states built in his name from 1916 to 1991',5,(g,k)=
   note(g,cap[Math.min(k,4)],790);sweep();});
 
 // ===== THE SEMESTER =====
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'What have we learned',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'The semester in five slides',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Three questions, one table, four drawings, and the map',{'font-size':30,fill:C.cream,opacity:0.85});
+}});
+
+scene('Three questions ran through the semester','Each writer answered all three',4,(g,k)=>{
+  const Qs=[['What is value, and where does it come from?','labor embodied','utility at the margin',C.brick],
+   ['Where does profit come from, and who gets it?','a deduction from the product','a payment for a service',C.green],
+   ['Does spending keep up with production?','not always: the glut','always: Say\'s Law',C.earth]];
+  Qs.forEach(([q,a,b,col],i)=>{if(k<i)return;const y=205+i*165;el('rect',{x:100,y,width:1400,height:135,rx:12,fill:C.mist},g);T(g,130,y+48,q,{'font-size':27,'font-weight':700,fill:C.ink});
+    el('rect',{x:130,y:y+70,width:14,height:14,fill:col},g);T(g,156,y+83,a,{'font-size':21,fill:C.ink});el('rect',{x:800,y:y+70,width:14,height:14,fill:C.pale},g);T(g,826,y+83,b,{'font-size':21,fill:C.ink});});
+  const cap=['The first question is the one every writer began with. Smith, Ricardo, and Marx said labor. Bentham, Say, Senior, and Bastiat said utility.',
+   'The second follows from the first. If labor makes value, profit is taken out of it. If utility does, profit is paid for a service.',
+   'The third is the macro question. Malthus and Marx said production can outrun spending. Say, Senior, and Bastiat said it cannot.',
+   'For most of the century the writers kept the three apart. Marx joined them in one system, and after 1871 the field split them into separate courses.'];
+  note(g,cap[Math.min(k,3)],740);sweep();});
+
+
+scene('The semester on one page','Every writer\'s answer to the course question',1,(g,k0)=>{const k=99;
+  tbl(g,{x:90,y:222,heads:['writer','value comes from','profit is','a slump is','verdict'],colW:[230,290,330,320,250],fs:20,rowH:52,rows:[
+   ['Smith, 1776','labor, then cost','a deduction, and a payment','not his question','harmony, with a state for the rich'],
+   ['Malthus, 1820','labor and demand','a reward that can be too high','a general glut','conflict, fixed by landlords'],
+   ['Ricardo, 1817','labor embodied','what is left after the basket','a transition','conflict between classes'],
+   ['Say and Senior','utility; abstinence','a price of a service','impossible','harmony'],
+   ['Bentham','utility, cardinal','a payment for pain','the chest','harmony, then doubts'],
+   ['Bastiat, 1850','utility in exchange','a payment for a service','impossible','harmony by Providence'],
+   ['Mill, 1848','cost, with both theories','a residual and a price','periodic, Say\'s Law kept','harmony with reform'],
+   ['Marx, 1867','abstract labor','surplus labor, s','built into accumulation','conflict, measured by s/v']].slice(0,Math.min(k+1,8)),bold:(i,j)=>i===7,color:(i,j)=>i===7?C.brick:null});
+  if(k>=8)note(g,'Jevons, Menger, and Walras answer none of these questions. They ask instead what the last unit is worth, the question the next course starts with.',720);sweep();});
+
+
+scene('Four models carried the course','One drawing each',5,(g,k)=>{
+  const card=(i,name,line1,line2,draw)=>{if(k<i+1)return;const x=100+(i%2)*720,y=205+Math.floor(i/2)*250;el('rect',{x,y,width:680,height:220,rx:12,fill:C.mist},g);
+    T(g,x+24,y+42,name,{'font-size':25,'font-weight':700,fill:C.ink});T(g,x+24,y+78,line1,{'font-size':19,fill:C.ink});T(g,x+24,y+104,line2,{'font-size':19,fill:C.ink});draw(x+24,y+130);};
+  card(0,'Ricardo: profit in equilibrium','Rent takes the margin and wages take the basket.','Profit is what is left, and it falls on worse land.',(x,y)=>{el('rect',{x,y,width:600,height:50,rx:6,fill:C.pale},g);el('rect',{x,y,width:240,height:50,rx:6,fill:C.green},g);el('rect',{x:x+240,y,width:220,height:50,fill:C.brick},g);el('rect',{x:x+460,y,width:140,height:50,fill:C.earth},g);
+    T(g,x+120,y+32,'wages',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.cream});T(g,x+350,y+32,'profit',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.cream});T(g,x+530,y+32,'rent',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.cream});});
+  card(1,'Say: the loop closes','Every sale funds a purchase.','Production is its own demand.',(x,y)=>{const cx=x+300,cy=y+25;el('ellipse',{cx,cy,rx:230,ry:28,fill:'none',stroke:C.green,'stroke-width':4},g);el('polygon',{points:`${cx+30},${cy-28} ${cx+10},${cy-38} ${cx+10},${cy-18}`,fill:C.green},g);el('polygon',{points:`${cx-30},${cy+28} ${cx-10},${cy+18} ${cx-10},${cy+38}`,fill:C.green},g);
+    T(g,x+10,cy+7,'firms',{'font-size':17,'font-weight':700,fill:C.ink});T(g,x+545,cy+7,'households',{'font-size':17,'font-weight':700,fill:C.ink});});
+  card(2,'Malthus and Bentham: the leak','A landlord who will not spend, or money in a chest,','leaves goods unsold. That is a general glut.',(x,y)=>{const cx=x+300,cy=y+25;el('ellipse',{cx,cy,rx:230,ry:28,fill:'none',stroke:C.brick,'stroke-width':4,'stroke-dasharray':'12 8'},g);
+    el('rect',{x:cx-30,y:cy+34,width:60,height:28,rx:4,fill:C.earth},g);T(g,cx,cy+54,'chest',{'text-anchor':'middle','font-size':15,'font-weight':700,fill:C.cream});el('line',{x1:cx,y1:cy+28,x2:cx,y2:cy+34,stroke:C.brick,'stroke-width':3},g);});
+  card(3,'Marx: surplus value','The day is longer than the bundle.','The difference is profit, interest, and rent.',(x,y)=>{el('rect',{x,y,width:600,height:50,rx:6,fill:C.mist,stroke:C.pale,'stroke-width':2},g);el('rect',{x,y,width:240,height:50,rx:6,fill:C.green},g);el('rect',{x:x+240,y,width:360,height:50,fill:C.brick},g);
+    T(g,x+120,y+32,'necessary 4',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.cream});T(g,x+420,y+32,'surplus 6',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.cream});});
+  const cap=['The first is Ricardo\'s corn model, which you played as the farm game.',
+   'The second is the loop from the Say and Senior week, Quesnay\'s and Mankiw\'s.',
+   'The third is the same loop with a chest, from Bentham and from Malthus\'s landlord.',
+   'The fourth is today\'s, and it is the Ricardo bar with a reason for the profit.',
+   'Four drawings, and every argument of the semester was about one of them.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
+
+scene('These were micro and macro before the split','Where each question went after 1871',4,(g,k)=>{
+  const rows=[['what is value','price theory','Jevons, Menger, Walras, 1871'],['where profit comes from','the theory of distribution','Clark, 1899; labor economics today'],['production and spending','macroeconomics','Keynes, 1936']];
+  rows.forEach((r,i)=>{if(k<i+1)return;const y=215+i*120;el('rect',{x:100,y,width:440,height:80,rx:10,fill:'#F3D9D9'},g);T(g,320,y+48,r[0],{'text-anchor':'middle','font-size':22,'font-weight':700,fill:C.ink});
+    el('line',{x1:540,y1:y+40,x2:700,y2:y+40,stroke:C.warm,'stroke-width':3},g);el('polygon',{points:`714,${y+40} 700,${y+32} 700,${y+48}`,fill:C.warm},g);
+    el('rect',{x:720,y,width:400,height:80,rx:10,fill:C.mist},g);T(g,920,y+48,r[1],{'text-anchor':'middle','font-size':22,'font-weight':700,fill:C.ink});T(g,1150,y+48,r[2],{'font-size':19,fill:C.green});});
+  const cap=['Every writer this semester argued all three questions inside one system.',
+   'After 1871 the value question became price theory, and the labor theory of value left with it.',
+   'The profit question became the theory of distribution, where each factor is paid what it adds.',
+   'The spending question waited until 1936 and became a separate course called macroeconomics.'];
+  note(g,cap[Math.min(k,3)],740);sweep();});
+
+
+scene('Every writer answered the question of the course','Does exchange harmonize interests or hide a conflict?',3,(g,k)=>{plotmap(g,k,['smith','ric','hod','marx','ben','say','bas','mill'],[
+ 'The production line said value is labor and profit a deduction, so the classes conflict.',
+ 'The exchange line said value is utility and every payment buys a service, so they harmonize.',
+ 'Mill stood on both, Marx ended the first, and 1871 changed the question.']);sweep();});
+
+
+S.push({title:'',sub:'',draw:g=>{
+  el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
+  T(g,120,380,'Why this class',{'font-size':84,'font-weight':700,fill:C.cream});
+  T(g,120,452,'Two reasons',{'font-size':44,fill:C.gold});
+  T(g,120,600,'Where your tools came from, and why the old arguments are back',{'font-size':30,fill:C.cream,opacity:0.85});
+}});
+
+txt('Where the models you use came from','The first reason to take this course',[
+ 'Supply and demand, the marginal product, comparative advantage, Say\'s Law, and the general glut were arguments before they were tools.',
+ 'Seeing the argument shows you what each tool assumes and what it leaves out.',
+ 'That is what standing on the shoulders of giants means in practice.']);
+
+
+scene('The old debates are back because of AI','The second reason',5,(g,k)=>{
+  const rows=[['Is value embedded labor?','Models are trained on text and images people made. The fight over paying for training data is the labor theory of value in a new form.'],
+   ['Who gets paid when machines do the work?','Ricardo\'s 1821 machinery chapter and Marx\'s rising c/v are the first versions of the automation question.'],
+   ['Does spending keep up with production?','If wages fall while output rises, the two-department imbalance and the general glut return as a question about demand.'],
+   ['Who owns the capital, and how did they get it?','Senior\'s abstinence and Marx\'s primitive accumulation are two stories about the fortunes behind today\'s compute.']];
+  rows.forEach((r,i)=>{if(k<i+1)return;const y=205+i*125;el('rect',{x:100,y,width:1400,height:105,rx:12,fill:i%2?C.mist:'#F3D9D9'},g);T(g,130,y+40,r[0],{'font-size':24,'font-weight':700,fill:C.ink});
+    const w=r[1].split(' ');let l='',rows2=[];for(const x of w){if((l+' '+x).length>120){rows2.push(l);l=x;}else l=l?l+' '+x:x;}rows2.push(l);rows2.forEach((ln,q)=>T(g,130,y+70+q*24,ln,{'font-size':19,fill:C.ink}));});
+  const cap=['The first argument of the semester was whether value is the labor inside a thing. It is being argued again in court.',
+   'The second was whether machines displace the workers who built them. Ricardo changed his mind about it in 1821.',
+   'The third was whether a market can leave goods unsold. Automation asks it again about wages.',
+   'The fourth was whether the first fortunes came from thrift or from force.',
+   'None of this is settled. You have now read the first round of each argument, which is more than most people arguing them have.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
+
+scene('You have seen this argument before','Hegel\'s triangle, one more time',4,(g,k)=>{
+  const pts=[[800,290],[380,640],[1220,640]];const lab=[['labor makes value','Smith, Ricardo, Marx'],['the margin makes value','Bentham, Say, Jevons'],['the next synthesis','unknown']];
+  if(k>=1)el('line',{x1:pts[0][0],y1:pts[0][1],x2:pts[1][0],y2:pts[1][1],stroke:C.pale,'stroke-width':3},g);
+  if(k>=2){el('line',{x1:pts[1][0],y1:pts[1][1],x2:pts[2][0],y2:pts[2][1],stroke:C.pale,'stroke-width':3},g);el('line',{x1:pts[2][0],y1:pts[2][1],x2:pts[0][0],y2:pts[0][1],stroke:C.pale,'stroke-width':3},g);}
+  pts.forEach(([x,y],i)=>{if(k<i)return;const col=[C.brick,C.green,C.gold][i];el('circle',{cx:x,cy:y,r:46,fill:col},g);T(g,x,y+(i===0?-86:92),lab[i][0],{'text-anchor':'middle','font-size':26,'font-weight':700,fill:C.ink});T(g,x,y+(i===0?-56:120),lab[i][1],{'text-anchor':'middle','font-size':19,fill:C.warm});T(g,x,y+9,String(i+1),{'text-anchor':'middle','font-size':30,'font-weight':700,fill:i===2?C.ink:C.cream});});
+  const cap=['The thesis was the labor theory of value, from Smith through Marx.',
+   'The antithesis was the margin, from Bentham through Jevons, and it won in 1871.',
+   'The synthesis after 1871 kept the margin and dropped labor. AI puts labor back in the picture, as the thing the machines were trained on.',
+   'Nobody knows the next synthesis. What you know is that this is the second time around, and you have read the first.'];
+  note(g,cap[Math.min(k,3)],790);sweep();});
+
+
 txt('What to remember','',[
- 'His three main ideas are profit from a fair exchange, the ledger and its laws of motion, and capitalism as a stage that began with force.',
- 'Surplus value comes from buying labor power at its four-hour value and using it for ten, so a fair exchange still leaves six hours for the buyer.',
- 'The ledger is c + v + s, and the three ratios are s/v (exploitation), c/v (capital per worker), and r = (s/v) ÷ (c/v + 1).',
- '> Competition equalizes r, so prices leave values (Tables 9.1–9.2), and accumulation raises c/v, so r tends to fall and the reserve army refills.',
- '> Economics kept the reserve army, the reproduction schemes, M – C – M\', and the cycle, and dropped the labor theory of value and the falling rate as a law.',
+ 'Marx\'s three ideas are profit from a fair exchange, the ledger and its laws of motion, and capitalism as a stage that began with force.',
+ 'Surplus value is the day minus the bundle, so a fair exchange still leaves six hours for the buyer.',
+ '> The ledger is c + v + s, and r = (s/v) ÷ (c/v + 1) falls as machines per worker rise.',
+ '> Economics kept the reserve army, the reproduction schemes, and the cycle, and dropped the labor theory of value.',
+ 'The semester asked what value is, where profit comes from, and whether spending keeps up with production, and in 1871 the field changed the question.',
  'Exam 3 is Tuesday, December 8, in this room.']);
 
 // ---------------- engine ----------------
