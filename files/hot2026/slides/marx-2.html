@@ -353,6 +353,33 @@ scene('How Marx drew the same market in 1867','Both drawings above came after hi
    'The hollow circles are the reserve army, which holds the wage at the bundle (p. 239). Idea 1 is the monopsony gap with a different cause, since the buyer\'s power comes from owning the means of production (p. 216).'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
+scene('The three drawings side by side','Two from the twentieth century and one from 1867',1,(g,k0)=>{const k=3;
+  const panel=(x0,lab)=>{el('line',{x1:x0+60,y1:560,x2:x0+440,y2:560,stroke:C.ink,'stroke-width':2},g);el('line',{x1:x0+60,y1:560,x2:x0+60,y2:250,stroke:C.ink,'stroke-width':2},g);
+    T(g,x0+445,585,'L',{'font-size':17,fill:C.warm,'text-anchor':'end'});T(g,x0+40,250,'w',{'font-size':17,fill:C.warm,'text-anchor':'end'});T(g,x0+60,225,lab,{'font-size':21,'font-weight':700,fill:C.ink});};
+  const dash=(x1,y1,x2,y2,col)=>el('line',{x1,y1,x2,y2,stroke:col||C.warm,'stroke-width':1.5,'stroke-dasharray':'5 4'},g);
+  // panel 1: competitive
+  {const x0=100;panel(x0,'today: competitive');const sx=x0+80,ex=x0+410;
+   el('line',{x1:sx,y1:540,x2:ex,y2:300,stroke:C.green,'stroke-width':3},g);T(g,ex-10,292,'S',{'font-size':17,fill:C.green,'font-weight':700});
+   el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
+   const ix=sx+165,iy=415;dash(x0+60,iy,ix,iy);dash(ix,iy,ix,560);el('circle',{cx:ix,cy:iy,r:6,fill:C.ink},g);T(g,x0+40,iy+6,'w*',{'font-size':17,'text-anchor':'end'});T(g,ix,582,'L*',{'font-size':17,'text-anchor':'middle'});}
+  // panel 2: monopsony
+  if(k>=1){const x0=580;panel(x0,'today: monopsony');const sx=x0+80,ex=x0+410;
+   el('line',{x1:sx,y1:540,x2:ex,y2:300,stroke:C.green,'stroke-width':3},g);T(g,ex-10,292,'S',{'font-size':17,fill:C.green,'font-weight':700});
+   el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
+   el('line',{x1:sx,y1:540,x2:sx+195,y2:256,stroke:C.earth,'stroke-width':3},g);T(g,sx+200,250,'MCL',{'font-size':17,fill:C.earth,'font-weight':700});
+   const hx=sx+83,hy=373,wy=479;dash(hx,hy,hx,560);dash(x0+60,wy,hx,wy);el('circle',{cx:hx,cy:hy,r:6,fill:C.ink},g);el('circle',{cx:hx,cy:wy,r:6,fill:C.green},g);
+   el('line',{x1:hx+26,y1:hy,x2:hx+26,y2:wy,stroke:C.gold,'stroke-width':6},g);T(g,hx+40,432,'gap',{'font-size':17,'font-weight':700,fill:C.golddeep});
+   T(g,x0+40,wy+6,'w',{'font-size':17,'text-anchor':'end'});T(g,hx,582,'L',{'font-size':17,'text-anchor':'middle'});}
+  // panel 3: Marx
+  if(k>=2){const x0=1060;panel(x0,'Marx, 1867');const sx=x0+80,ex=x0+410,hx=sx+190;
+   el('rect',{x:sx,y:320,width:hx-sx,height:160,fill:C.brick,opacity:0.18},g);
+   el('line',{x1:sx,y1:480,x2:ex,y2:480,stroke:C.green,'stroke-width':3},g);T(g,x0+40,486,'v',{'font-size':17,'text-anchor':'end'});T(g,sx+4,504,'S: the bundle, 4 hours',{'font-size':15,fill:C.green});
+   el('line',{x1:sx,y1:320,x2:hx,y2:320,stroke:C.brick,'stroke-width':3},g);T(g,sx+4,308,'value added per day, 10 hours',{'font-size':15,fill:C.brick});
+   T(g,sx+(hx-sx)/2,408,'surplus',{'font-size':19,'font-weight':700,fill:C.brick,'text-anchor':'middle'});
+   dash(hx,320,hx,560,C.ink);T(g,hx,582,'hired',{'font-size':17,'text-anchor':'middle'});
+   for(let i=0;i<5;i++)el('circle',{cx:hx+30+i*32,cy:480,r:6,fill:'none',stroke:C.green,'stroke-width':2},g);T(g,hx+30,456,'reserve army',{'font-size':15,fill:C.warm});}
+  note(g,'In the first drawing the wage equals the marginal product. In the second it falls short because one buyer faces the whole supply curve. In the third it falls short because the buyer owns the means of production and the idle keep the wage at the bundle (p. 216).',720);sweep();});
+
 scene('What Marx means by value','Four earlier answers in this course, then his three terms (HL pp. 206–209)',5,(g,k)=>{
   const prior=[['Ricardo','the labor embodied in it'],['Bentham','the pleasure it gives'],['Senior','utility plus scarcity'],['Bastiat','the service exchanged for it']];
   prior.forEach(([n,d],i)=>{const x=100+i*370;el('rect',{x,y:205,width:330,height:84,rx:10,fill:C.mist},g);T(g,x+20,239,n,{'font-size':22,'font-weight':700,fill:C.ink});T(g,x+20,268,d,{'font-size':18,fill:C.warm});});
@@ -363,7 +390,7 @@ scene('What Marx means by value','Four earlier answers in this course, then his 
   const cap=['Each writer answered the question differently, and Marx\'s answer picks up where Ricardo\'s stopped.',
    'Use value is the useful quality of the thing. Marx says it cannot set the ratio goods trade at, because use values “are merely different qualities” (p. 207).',
    'Exchange value is a ratio, usually written as a money price (p. 206). This is the number you see.',
-   'Value is the labor time behind the thing, and “the value of one commodity is to the value of any other, as the labour time necessary for the production of the one is to that necessary for the production of the other” (p. 208).',
+   'Value is the labor time behind the thing, counted as hours of plain effort with the differences between trades ignored. Marx calls that abstract labor (p. 209).',
    'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
   note(g,cap[Math.min(k,4)],720);sweep();});
 
@@ -501,7 +528,7 @@ scene('Value is not price','HL pp. 222–226: equations 9.1 to 9.5',6,(g,k)=>{
    ['9.3','p = c + v + r(c + v)','price of production = cost + the average profit on cost'],
    ['9.4','W ↔ P','the value side and the price side, term by term'],
    ['9.5','r = (s/v) ÷ ((c/v) + 1)','the profit rate from the two ratios']].slice(0,Math.min(k+1,5)),bold:(i,j)=>j===1});
-  if(k>=5)note(g,'Abstract labor is “the substance or essence of value, while the price was the empirical manifestation” (p. 224). In vol. 1 he used value and exchange value interchangeably, which HL say “compounded the confusion for students” (p. 208).',660);sweep();});
+  if(k>=5)note(g,'Abstract labor, the hours of plain effort behind a thing, is “the substance or essence of value, while the price was the empirical manifestation” (p. 224). In vol. 1 he used value and exchange value interchangeably, which HL say “compounded the confusion for students” (p. 208).',660);sweep();});
 
 scene('Table 9.1: profit rates when prices equal values','HL p. 229, Marx\'s own numbers',7,(g,k)=>{
   tbl(g,{x:110,y:225,heads:['industry','total capital','c used up','v','s','c + v','value','rate'],colW:[180,180,170,120,120,160,180,170],fs:23,rowH:56,rows:[
