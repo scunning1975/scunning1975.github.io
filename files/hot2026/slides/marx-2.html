@@ -275,7 +275,7 @@ scene('The supply of elves is their opportunity cost','Start with what you know.
 
 scene('A toy shop hires elves until the last one is worth the wage','Many shops compete for elves',5,(g,k)=>{
   const m=lmkt(g,{S:true,D:k>=1,xl:'elves'});
-  if(k>=1&&k<3)T(g,400,392,'VMP = P × MP_L',{'font-size':26,'font-weight':700,fill:C.brick});
+  if(k>=1&&k<3)T(g,330,408,'VMP = P × MP_L',{'font-size':26,'font-weight':700,fill:C.brick});
   if(k>=3)lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
   const cap=['Now a toy shop. It hires one more elf whenever that elf is worth more than the wage.',
    'An elf is worth the price of a toy times the toys the elf adds. Call it the value of the marginal product.',
@@ -433,6 +433,17 @@ scene('Who gets the six hours','HL p. 221: profit, interest, and rent are “mer
    'Santa, the bank, and the landlord fight over how to divide the six hours, and the elf is not in that fight. The elf fights over the length of the day and the cost of the bundle, which set the line between four and six.'];
   note(g,cap[Math.min(k,4)],700);sweep();});
 
+txt('Why Idea 1 matters and where it is today','Profit from a fair exchange',[
+ 'Labor power as a commodity',
+ '> matters: the wage is a price, set by the cost of keeping the worker',
+ '> today: the reservation wage and the opportunity cost of work, slide 3',
+ 'Surplus made in production rather than in trade',
+ '> matters: a fair market can still leave the owner with six hours',
+ '> today: the marginal-product wage in every labor textbook, Clark 1899',
+ 'The day as a variable',
+ '> matters: the fight over hours and the cost of the bundle sets the split',
+ '> today: monopsony, the wage below VMP, Robinson 1933 and Manning 2003']);
+
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'Idea 2',{'font-size':84,'font-weight':700,fill:C.cream});
@@ -517,6 +528,17 @@ scene('Misery rises even when wages do','HL pp. 242–243: the law of increasing
 
 // ===== THREE READINGS =====
 
+txt('Why Idea 2 matters and where it is today','The ledger and the laws of motion',[
+ 'c, v, s and r = s ÷ (c + v)',
+ '> matters: one ratio ties exploitation, machines per worker, and profit together',
+ '> today: the capital share and the labor share, Piketty 2014',
+ 'The falling rate and the reserve army',
+ '> matters: a wage held down by idle workers, with no Malthus needed',
+ '> today: unemployment as a discipline device, Shapiro and Stiglitz 1984; the automation debate',
+ 'Two departments that have to balance',
+ '> matters: a crisis built into the model, about every ten years',
+ '> today: input-output tables, Leontief 1941; two-sector growth models']);
+
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'Idea 3',{'font-size':84,'font-weight':700,fill:C.cream});
@@ -540,6 +562,17 @@ scene('Where the first capital came from','Marx\'s answer to the thrift story (H
    ['the money','Saved out of income.','Gold and silver from the Americas, the East Indies, the slave trade, “the colonies, the national debt, the modern mode of taxation, and the protectionist system” (p. 234).'],
    ['the verdict','Property is just because it began in labor and saving.','“Force is the midwife of every old society pregnant with a new one.” Capital “comes dripping from head to foot, from every pore, with blood and dirt” (p. 234).']]});
   if(k>=4)note(g,'HL read the economists\' account as a fable. Marx\'s chapters on primitive accumulation give names, dates, and statutes (pp. 232–234).',828);sweep();});
+
+txt('Why Idea 3 matters and where it is today','Capitalism as a historical stage',[
+ 'A mode of production is a rule set',
+ '> matters: who owns the workshop is a fact with a history',
+ '> today: institutions and growth, North 1981, Acemoglu and Robinson 2006',
+ 'Primitive accumulation',
+ '> matters: the first capital came from force, by name and statute',
+ '> today: the fortunes behind compute, thrift or seizure',
+ 'Fetishism',
+ '> matters: a price tag hides the relation between Santa and the elves',
+ '> today: who made the training data, and whether they were paid']);
 
 scene('The three ideas at the North Pole','One picture of all three',1,(g,k0)=>{const k=99;
   const L=[['1','Profit comes from a fair exchange','Santa pays each elf the four hours it costs to keep an elf and gets ten hours of toys. Every trade is at value and he still ends with six hours (pp. 215–219).'],
