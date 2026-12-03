@@ -322,6 +322,20 @@ scene('A minimum wage can make Santa hire more elves','Unions and wage floors as
    'This is why the minimum wage is an empirical fight. Card and Krueger (1994) found no job loss in New Jersey, which the first drawing forbids and this one allows.'];
   note(g,cap[Math.min(k,4)],760);sweep();});
 
+scene('What Marx means by value','Four earlier answers in this course, then his three terms (HL pp. 206–209)',5,(g,k)=>{
+  const prior=[['Ricardo','the labor embodied in it'],['Bentham','the pleasure it gives'],['Senior','utility plus scarcity'],['Bastiat','the service exchanged for it']];
+  prior.forEach(([n,d],i)=>{const x=100+i*370;el('rect',{x,y:205,width:330,height:84,rx:10,fill:C.mist},g);T(g,x+20,239,n,{'font-size':22,'font-weight':700,fill:C.ink});T(g,x+20,268,d,{'font-size':18,fill:C.warm});});
+  T(g,100,345,'Marx, on one toy',{'font-size':22,'font-weight':700,fill:C.ink});
+  const terms=[['use value','what the thing does','a child plays with it',C.green],['exchange value','what it trades for','two scarves, or $10',C.earth],['value','the hours behind it','10 hours of labor at normal skill (pp. 208–209)',C.brick]];
+  terms.forEach(([t,d,e,col],i)=>{if(k<i+1)return;const x=100+i*490;el('rect',{x,y:370,width:440,height:160,rx:12,fill:col},g);T(g,x+24,418,t,{'font-size':28,'font-weight':700,fill:C.cream});T(g,x+24,456,d,{'font-size':21,fill:C.cream});T(g,x+24,500,e,{'font-size':18,fill:C.cream,opacity:0.85});});
+  if(k>=4){el('rect',{x:100,y:560,width:1420,height:4,fill:C.gold},g);T(g,100,610,'value  =  the hours of ordinary labor it takes to make the thing, at the skill and pace of the day',{'font-size':24,'font-weight':700,fill:C.green});}
+  const cap=['Each writer answered the question differently, and Marx\'s answer picks up where Ricardo\'s stopped.',
+   'Use value is the useful quality of the thing. Marx says it cannot set the ratio goods trade at, because use values “are merely different qualities” (p. 207).',
+   'Exchange value is a ratio, usually written as a money price (p. 206). This is the number you see.',
+   'Value is the labor time behind the thing, counted as hours of plain effort with the differences between trades ignored. Marx calls that abstract labor (p. 209).',
+   'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
+  note(g,cap[Math.min(k,4)],720);sweep();});
+
 scene('How Marx drew the same market in 1867','The North Pole again, with no marginal product',5,(g,k)=>{
   el('line',{x1:200,y1:640,x2:1400,y2:640,stroke:C.ink,'stroke-width':2.5},g);el('line',{x1:200,y1:640,x2:200,y2:230,stroke:C.ink,'stroke-width':2.5},g);
   T(g,1400,672,'elves',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
@@ -338,19 +352,6 @@ scene('How Marx drew the same market in 1867','The North Pole again, with no mar
    'The hollow circles are the elves with no bench, the reserve army, and they keep the wage at the bundle (p. 239). Idea 1 is the monopsony gap with a different cause, since Santa owns the workshop (p. 216).'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
-scene('What Marx means by value','Four earlier answers in this course, then his three terms (HL pp. 206–209)',5,(g,k)=>{
-  const prior=[['Ricardo','the labor embodied in it'],['Bentham','the pleasure it gives'],['Senior','utility plus scarcity'],['Bastiat','the service exchanged for it']];
-  prior.forEach(([n,d],i)=>{const x=100+i*370;el('rect',{x,y:205,width:330,height:84,rx:10,fill:C.mist},g);T(g,x+20,239,n,{'font-size':22,'font-weight':700,fill:C.ink});T(g,x+20,268,d,{'font-size':18,fill:C.warm});});
-  T(g,100,345,'Marx, on one toy',{'font-size':22,'font-weight':700,fill:C.ink});
-  const terms=[['use value','what the thing does','a child plays with it',C.green],['exchange value','what it trades for','two scarves, or $10',C.earth],['value','the hours behind it','10 hours of labor at normal skill (pp. 208–209)',C.brick]];
-  terms.forEach(([t,d,e,col],i)=>{if(k<i+1)return;const x=100+i*490;el('rect',{x,y:370,width:440,height:160,rx:12,fill:col},g);T(g,x+24,418,t,{'font-size':28,'font-weight':700,fill:C.cream});T(g,x+24,456,d,{'font-size':21,fill:C.cream});T(g,x+24,500,e,{'font-size':18,fill:C.cream,opacity:0.85});});
-  if(k>=4){el('rect',{x:100,y:560,width:1420,height:4,fill:C.gold},g);T(g,100,610,'value  =  the hours of ordinary labor it takes to make the thing, at the skill and pace of the day',{'font-size':24,'font-weight':700,fill:C.green});}
-  const cap=['Each writer answered the question differently, and Marx\'s answer picks up where Ricardo\'s stopped.',
-   'Use value is the useful quality of the thing. Marx says it cannot set the ratio goods trade at, because use values “are merely different qualities” (p. 207).',
-   'Exchange value is a ratio, usually written as a money price (p. 206). This is the number you see.',
-   'Value is the labor time behind the thing, counted as hours of plain effort with the differences between trades ignored. Marx calls that abstract labor (p. 209).',
-   'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
-  note(g,cap[Math.min(k,4)],720);sweep();});
 
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
@@ -405,7 +406,7 @@ scene('Idea 1 as a chain of premises','The argument is deductive from the defini
   if(k>=2)T(g,X,300,'bundle  b = 4 hours',{'font-size':24,fill:C.ink});
   if(k>=3)T(g,X,350,'day  d = 10 hours',{'font-size':24,fill:C.ink});
   if(k>=4){T(g,X,430,'s = d − b = 6',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,490,'s / v = 6 / 4 = 1.5',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,560,'for any b and d:  s = d − b,  s/v = (d − b)/b',{'font-size':20,fill:C.warm});}
-  const cap=['Premise 1 is the labor theory of value from the last slide.','Premise 2 is the toy table, where cheating redistributes and creates nothing.',
+  const cap=['Premise 1 is the labor theory of value from the value slide.','Premise 2 is the toy table, where cheating redistributes and creates nothing.',
    'Premise 3 is the only new definition in the argument. The elf\'s wage is a price like any other, set by what it costs to keep the elf.',
    'Premise 4 is where the surplus comes from. Capacity is sold by the day, and the day is “a variable quantity.”',
    'The theory of surplus value is deductive from these four. The chapters on the working day and on enclosure are documentary, from the factory inspectors\' reports and the statute books.'];
