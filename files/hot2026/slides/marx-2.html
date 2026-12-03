@@ -265,11 +265,25 @@ scene('Three ideas, ranked','What a student of economics needs from Marx',1,(g,k
     const w=d.split(' ');let l='',rows=[];for(const x of w){if((l+' '+x).length>100){rows.push(l);l=x;}else l=l?l+' '+x:x;}rows.push(l);rows.forEach((r,q)=>T(g,240,y+92+q*28,r,{'font-size':22,fill:C.ink}));});
   if(k>=3)note(g,'The transformation problem falls under ideas 1 and 2. Alienation falls under idea 3.',770);sweep();});
 
+scene('What Marx means by value','Four earlier answers in this course, then his three terms (HL pp. 206–209)',5,(g,k)=>{
+  const prior=[['Ricardo','the labor embodied in it'],['Bentham','the pleasure it gives'],['Senior','utility plus scarcity'],['Bastiat','the service exchanged for it']];
+  prior.forEach(([n,d],i)=>{const x=100+i*370;el('rect',{x,y:205,width:330,height:84,rx:10,fill:C.mist},g);T(g,x+20,239,n,{'font-size':22,'font-weight':700,fill:C.ink});T(g,x+20,268,d,{'font-size':18,fill:C.warm});});
+  T(g,100,345,'Marx, on one coat',{'font-size':22,'font-weight':700,fill:C.ink});
+  const terms=[['use value','what the thing does','it keeps you warm (p. 206)',C.green],['exchange value','what it trades for','20 yards of linen, or $10 (p. 206)',C.earth],['value','the hours behind it','10 hours of labor at normal skill (pp. 208–209)',C.brick]];
+  terms.forEach(([t,d,e,col],i)=>{if(k<i+1)return;const x=100+i*490;el('rect',{x,y:370,width:440,height:160,rx:12,fill:col},g);T(g,x+24,418,t,{'font-size':28,'font-weight':700,fill:C.cream});T(g,x+24,456,d,{'font-size':21,fill:C.cream});T(g,x+24,500,e,{'font-size':18,fill:C.cream,opacity:0.85});});
+  if(k>=4){el('rect',{x:100,y:560,width:1420,height:4,fill:C.gold},g);T(g,100,610,'value  =  socially necessary labor time  =  abstract labor, hours at the average skill and intensity of the day',{'font-size':24,'font-weight':700,fill:C.green});}
+  const cap=['Each writer answered the question differently, and Marx\'s answer picks up where Ricardo\'s stopped.',
+   'Use value is the useful quality of the thing. Marx says it cannot set the ratio goods trade at, because use values “are merely different qualities” (p. 207).',
+   'Exchange value is a ratio, usually written as a money price (p. 206). This is the number you see.',
+   'Value is the labor time behind the thing, and “the value of one commodity is to the value of any other, as the labour time necessary for the production of the one is to that necessary for the production of the other” (p. 208).',
+   'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
+  note(g,cap[Math.min(k,4)],720);sweep();});
+
 scene('Idea 1 in today\'s terms','Labor power and surplus value (HL pp. 215–221)',1,(g,k0)=>{const k=99;
   cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
    ['labor power','“the aggregate of those mental and physical capabilities existing in a human being” (p. 215), sold “only for a definite period” (p. 215)','The wage buys the worker\'s hours, and whatever those hours produce belongs to the buyer.'],
    ['value of labor power','“the labour-time necessary for the production, and consequently also the reproduction of this special article” (p. 217)','The wage is set by what it costs to keep the worker and the family going, a cost that is “a product of historical development.”'],
-   ['surplus value','“The difference between M\' and M” (p. 212); “nothing but materialized surplus-labour” (p. 218)','Value added minus the wage bill. Profit, interest, and rent are the ways that difference gets split.']]});
+   ['surplus value','“The difference between M\' and M” (p. 212); “nothing but materialized surplus-labour” (p. 218)','Value added minus the wage bill, so unpaid hours. It is unrelated to the consumer and producer surplus of later textbooks.']]});
   if(k>=3)note(g,'The wage covers what it costs to keep you. You produce more than that, and the difference is profit. Marx says the difference survives even when every trade is fair.',760);sweep();});
 
 scene('Idea 2 in today\'s terms','The ledger and the laws of motion (HL pp. 220–240)',1,(g,k0)=>{const k=99;
@@ -277,8 +291,8 @@ scene('Idea 2 in today\'s terms','The ledger and the laws of motion (HL pp. 220�
    ['constant and variable capital','c is “all nonhuman means of production,” which transfer their own value; v is labor power, whose “value was increased” (p. 220)','Materials and machines versus the wage bill. s/v, surplus over wages, is “the degree of exploitation.”'],
    ['organic composition','c/v, “the quantity of means of production per laborer” (p. 226), rising as capital accumulates','The capital–labor ratio. r = (s/v) ÷ (c/v + 1), so a rising ratio pulls the profit rate down.'],
    ['reserve army','“a surplus labouring population... a necessary product of accumulation” (p. 239)','Unemployment works as a discipline device, because idle workers keep wages from rising in a boom.'],
-   ['two departments','capital goods and consumer goods must “balance” for the system to reproduce (p. 239)','Sectoral imbalance and a wage share too small to buy the output cause a crisis without a general glut.']]});
-  if(k>=4)note(g,'Competition forces every capitalist to accumulate, and the result is bigger firms, idle workers, lower returns, and a crash about every ten years.',770);sweep();});
+   ['accumulation','“extend it he cannot except by means of progressive accumulation” (p. 235); “Accumulate, accumulate! That is Moses and the prophets!” (p. 220)','Last year\'s surplus spent on more machines and more hires. Competition makes the saving compulsory.']]});
+  if(k>=4)note(g,'“Laws of motion” is Marx\'s phrase for the four trends accumulation forces on the system: bigger firms, idle workers, a lower profit rate, and a crash about every ten years (p. 235).',770);sweep();});
 
 scene('Idea 3 in today\'s terms','Capitalism as a historical stage (HL pp. 203–211, 231–234)',1,(g,k0)=>{const k=99;
   cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
@@ -328,6 +342,23 @@ scene('Two ways to get more surplus','A longer day or a cheaper bundle',5,(g,k)=
    'Capital has a “were-wolf hunger for surplus-labour” and “oversteps not only the moral, but even the merely physical maximum bounds of the working-day” (p. 221).',
    'A normal working day is “the result of centuries of struggle between capitalist and labourer” (p. 222). Relative surplus value through machinery raises s/v with no fight over hours.'];
   note(g,cap[Math.min(k,4)],690);sweep();});
+
+scene('Idea 1 as a chain of premises','The argument is deductive from the definitions, with our numbers beside it',5,(g,k)=>{
+  const P=['Commodities exchange at their values, hours for hours (p. 208).',
+   'Exchange moves value from one pocket to another and makes none (p. 213).',
+   'Labor power is a commodity, and its value is the hours in the worker\'s bundle (p. 217).',
+   'The buyer gets the whole day, and the day can run longer than the bundle (p. 218).'];
+  P.forEach((t,i)=>{if(k<i)return;const y=205+i*90;el('rect',{x:100,y,width:900,height:72,rx:10,fill:C.mist},g);T(g,124,y+45,String(i+1),{'font-size':26,'font-weight':700,fill:C.green});T(g,170,y+45,t,{'font-size':21,fill:C.ink});});
+  if(k>=4){el('rect',{x:100,y:580,width:900,height:90,rx:10,fill:C.gold},g);T(g,124,618,'so',{'font-size':22,'font-weight':700,fill:C.ink});T(g,170,612,'surplus value = day − bundle, made in production,',{'font-size':23,'font-weight':700,fill:C.ink});T(g,170,646,'with every trade at value (p. 219)',{'font-size':23,'font-weight':700,fill:C.ink});}
+  const X=1080;T(g,X,232,'with numbers',{'font-size':18,fill:C.warm});el('line',{x1:X,y1:246,x2:1520,y2:246,stroke:C.pale,'stroke-width':2},g);
+  if(k>=2)T(g,X,300,'bundle  b = 4 hours',{'font-size':24,fill:C.ink});
+  if(k>=3)T(g,X,350,'day  d = 10 hours',{'font-size':24,fill:C.ink});
+  if(k>=4){T(g,X,430,'s = d − b = 6',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,490,'s / v = 6 / 4 = 1.5',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,560,'for any b and d:  s = d − b,  s/v = (d − b)/b',{'font-size':20,fill:C.warm});}
+  const cap=['Premise 1 is the labor theory of value from the last slide.','Premise 2 is the coat table: cheating redistributes and creates nothing.',
+   'Premise 3 is the only new definition in the argument. The wage is a price like any other, set by what it costs to make the thing sold.',
+   'Premise 4 is where the surplus comes from. Capacity is sold by the day, and the day is “a variable quantity.”',
+   'The theory of surplus value is deductive from these four. The chapters on the working day and on enclosure are documentary, from the factory inspectors\' reports and the statute books.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
 
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
