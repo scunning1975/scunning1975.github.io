@@ -275,7 +275,7 @@ scene('The supply of elves is their opportunity cost','Start with what you know.
 
 scene('A toy shop hires elves until the last one is worth the wage','Many shops compete for elves',5,(g,k)=>{
   const m=lmkt(g,{S:true,D:k>=1,xl:'elves'});
-  if(k>=1&&k<3)T(g,1000,300,'VMP = P × MP_L',{'font-size':26,'font-weight':700,fill:C.brick});
+  if(k>=1&&k<3)T(g,400,392,'VMP = P × MP_L',{'font-size':26,'font-weight':700,fill:C.brick});
   if(k>=3)lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
   const cap=['Now a toy shop. It hires one more elf whenever that elf is worth more than the wage.',
    'An elf is worth the price of a toy times the toys the elf adds. Call it the value of the marginal product.',
