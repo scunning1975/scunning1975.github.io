@@ -279,6 +279,37 @@ scene('What Marx means by value','Four earlier answers in this course, then his 
    'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
   note(g,cap[Math.min(k,4)],720);sweep();});
 
+scene('Three drawings of the labor market','Two from today and one from 1867',4,(g,k)=>{
+  const panel=(x0,lab)=>{el('line',{x1:x0+60,y1:560,x2:x0+440,y2:560,stroke:C.ink,'stroke-width':2},g);el('line',{x1:x0+60,y1:560,x2:x0+60,y2:250,stroke:C.ink,'stroke-width':2},g);
+    T(g,x0+445,585,'L',{'font-size':17,fill:C.warm,'text-anchor':'end'});T(g,x0+40,250,'w',{'font-size':17,fill:C.warm,'text-anchor':'end'});T(g,x0+60,225,lab,{'font-size':21,'font-weight':700,fill:C.ink});};
+  const dash=(x1,y1,x2,y2,col)=>el('line',{x1,y1,x2,y2,stroke:col||C.warm,'stroke-width':1.5,'stroke-dasharray':'5 4'},g);
+  // panel 1: competitive
+  {const x0=100;panel(x0,'today: competitive');const sx=x0+80,ex=x0+410;
+   el('line',{x1:sx,y1:540,x2:ex,y2:300,stroke:C.green,'stroke-width':3},g);T(g,ex-10,292,'S',{'font-size':17,fill:C.green,'font-weight':700});
+   el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
+   const ix=sx+165,iy=415;dash(x0+60,iy,ix,iy);dash(ix,iy,ix,560);el('circle',{cx:ix,cy:iy,r:6,fill:C.ink},g);T(g,x0+40,iy+6,'w*',{'font-size':17,'text-anchor':'end'});T(g,ix,582,'L*',{'font-size':17,'text-anchor':'middle'});}
+  // panel 2: monopsony
+  if(k>=1){const x0=580;panel(x0,'today: monopsony');const sx=x0+80,ex=x0+410;
+   el('line',{x1:sx,y1:540,x2:ex,y2:300,stroke:C.green,'stroke-width':3},g);T(g,ex-10,292,'S',{'font-size':17,fill:C.green,'font-weight':700});
+   el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
+   el('line',{x1:sx,y1:540,x2:sx+195,y2:256,stroke:C.earth,'stroke-width':3},g);T(g,sx+200,250,'MCL',{'font-size':17,fill:C.earth,'font-weight':700});
+   const hx=sx+83,hy=373,wy=479;dash(hx,hy,hx,560);dash(x0+60,wy,hx,wy);el('circle',{cx:hx,cy:hy,r:6,fill:C.ink},g);el('circle',{cx:hx,cy:wy,r:6,fill:C.green},g);
+   el('line',{x1:hx+26,y1:hy,x2:hx+26,y2:wy,stroke:C.gold,'stroke-width':6},g);T(g,hx+40,432,'gap',{'font-size':17,'font-weight':700,fill:C.golddeep});
+   T(g,x0+40,wy+6,'w',{'font-size':17,'text-anchor':'end'});T(g,hx,582,'L',{'font-size':17,'text-anchor':'middle'});}
+  // panel 3: Marx
+  if(k>=2){const x0=1060;panel(x0,'Marx, 1867');const sx=x0+80,ex=x0+410,hx=sx+190;
+   el('rect',{x:sx,y:320,width:hx-sx,height:160,fill:C.brick,opacity:0.18},g);
+   el('line',{x1:sx,y1:480,x2:ex,y2:480,stroke:C.green,'stroke-width':3},g);T(g,x0+40,486,'v',{'font-size':17,'text-anchor':'end'});T(g,sx+4,504,'S: the bundle, 4 hours',{'font-size':15,fill:C.green});
+   el('line',{x1:sx,y1:320,x2:hx,y2:320,stroke:C.brick,'stroke-width':3},g);T(g,sx+4,308,'value added per day, 10 hours',{'font-size':15,fill:C.brick});
+   T(g,sx+(hx-sx)/2,408,'surplus',{'font-size':19,'font-weight':700,fill:C.brick,'text-anchor':'middle'});
+   dash(hx,320,hx,560,C.ink);T(g,hx,582,'hired',{'font-size':17,'text-anchor':'middle'});
+   for(let i=0;i<5;i++)el('circle',{cx:hx+30+i*32,cy:480,r:6,fill:'none',stroke:C.green,'stroke-width':2},g);T(g,hx+30,456,'reserve army',{'font-size':15,fill:C.warm});}
+  const cap=['Today\'s textbook: firms hire until the value of the marginal product equals the wage. Each worker is paid what the last one adds, and there is no surplus beyond capital\'s own return.',
+   'Monopsony: one buyer faces the whole supply curve, hires fewer, and pays a wage below the marginal product. Robinson (1933) called that gap exploitation.',
+   'Marx: there is no marginal product. Every hour adds the same value, the wage is the bundle, and the gap is the whole day above it. The idle workers on the right keep the wage from rising.',
+   'So idea 1 is the monopsony picture with a different cause. The buyer\'s power comes from owning the means of production and from the reserve army, which HL call a class monopoly (p. 216).'];
+  note(g,cap[Math.min(k,3)],720);sweep();});
+
 scene('Idea 1 in today\'s terms','Labor power and surplus value (HL pp. 215–221)',1,(g,k0)=>{const k=99;
   cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
    ['labor power','“the aggregate of those mental and physical capabilities existing in a human being” (p. 215), sold “only for a definite period” (p. 215)','The wage buys the worker\'s hours, and whatever those hours produce belongs to the buyer.'],
