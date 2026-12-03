@@ -162,6 +162,17 @@ function table5(g,k,o){const show=[true,true,k>=1,k>=2,k>=3,k>=4];
   if(k>=4&&o.note)note(g,o.note,735);}
 
 
+// ---------------- labor market drawing ----------------
+function lmkt(g,o){const S=t=>610-0.3077*t,D=t=>270+0.3173*t,M=t=>610-0.6154*t,px=t=>260+t;
+  el('line',{x1:200,y1:640,x2:1400,y2:640,stroke:C.ink,'stroke-width':2.5},g);el('line',{x1:200,y1:640,x2:200,y2:230,stroke:C.ink,'stroke-width':2.5},g);
+  T(g,1400,672,'workers',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
+  if(o.S){el('line',{x1:px(0),y1:S(0),x2:px(1040),y2:S(1040),stroke:C.green,'stroke-width':4},g);T(g,px(1040)+14,S(1040)+8,'S',{'font-size':22,'font-weight':700,fill:C.green});}
+  if(o.D){el('line',{x1:px(0),y1:D(0),x2:px(1040),y2:D(1040),stroke:C.brick,'stroke-width':4},g);T(g,px(1040)+14,D(1040)+8,'VMP',{'font-size':22,'font-weight':700,fill:C.brick});}
+  if(o.M){el('line',{x1:px(0),y1:M(0),x2:px(585),y2:M(585),stroke:C.earth,'stroke-width':4},g);T(g,px(585)+10,M(585)-4,'MCL',{'font-size':22,'font-weight':700,fill:C.earth});}
+  return {S,D,M,px};}
+function lmdot(g,x,y,col,wl,ll){el('line',{x1:200,y1:y,x2:x,y2:y,stroke:C.warm,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);el('line',{x1:x,y1:y,x2:x,y2:640,stroke:C.warm,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);
+  el('circle',{cx:x,cy:y,r:8,fill:col||C.ink},g);if(wl)T(g,186,y+7,wl,{'font-size':21,'font-weight':700,'text-anchor':'end',fill:col||C.ink});if(ll)T(g,x,672,ll,{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:col||C.ink});}
+
 // ---------------- scenes ----------------
 const S=[];
 const txt=(title,sub,lines,extra)=>S.push({title,sub,stages:1,draw:(g,k)=>{bullets(g,lines,null,null,lines.length);if(extra)extra(g);}});
@@ -265,13 +276,90 @@ scene('Three ideas, ranked','What a student of economics needs from Marx',1,(g,k
     const w=d.split(' ');let l='',rows=[];for(const x of w){if((l+' '+x).length>100){rows.push(l);l=x;}else l=l?l+' '+x:x;}rows.push(l);rows.forEach((r,q)=>T(g,240,y+92+q*28,r,{'font-size':22,fill:C.ink}));});
   if(k>=3)note(g,'The transformation problem falls under ideas 1 and 2. Alienation falls under idea 3.',770);sweep();});
 
+// ===== THE LABOR MARKET, AS DRAWN NOW =====
+scene('The supply curve is the opportunity cost of work','Start with what you know',5,(g,k)=>{
+  const m=lmkt(g,{S:k>=1});
+  if(k>=2){el('circle',{cx:m.px(40),cy:m.S(40),r:9,fill:C.green},g);T(g,m.px(40)+20,m.S(40)+30,'few options, so a low wage is enough',{'font-size':19,fill:C.green});}
+  if(k>=3){el('circle',{cx:m.px(1000),cy:m.S(1000),r:9,fill:C.green},g);T(g,m.px(1000)-20,m.S(1000)-18,'Elon Musk: you pay his opportunity cost',{'font-size':19,fill:C.green,'text-anchor':'end'});}
+  const cap=['Wage on the vertical axis and workers on the horizontal. We draw one line at a time.',
+   'The supply curve. Each point is the lowest wage that gets one more person to take this job.',
+   'At the bottom is someone with few options, so a low wage is enough to bring him in.',
+   'At the top is someone like Elon Musk. You get him only by paying what he gives up elsewhere.',
+   'It slopes up because people have different opportunity costs. That is Ricardo\'s comparative advantage applied to workers.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
+scene('The firm hires until the last worker is worth the wage','The competitive labor market',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:k>=1});
+  if(k>=1&&k<3)T(g,1000,300,'VMP = P × MP_L',{'font-size':26,'font-weight':700,fill:C.brick});
+  if(k>=3)lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
+  const cap=['Now the firm. It hires one more worker whenever that worker is worth more than the wage.',
+   'A worker is worth the price of what the firm sells times what the worker adds to output. Call it the value of the marginal product.',
+   'It slopes down because each extra worker adds less, and that line is the firm\'s demand for labor.',
+   'Where the two lines meet is the wage w* and the employment L* for this job.',
+   'Competitive means every firm takes w* as given. The job is identical and the workers are not, which is why supply slopes up.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
+scene('A minimum wage above the market wage cuts employment','The textbook prediction',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:true});lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
+  if(k>=1){el('line',{x1:200,y1:400,x2:1150,y2:400,stroke:C.gold,'stroke-width':5},g);T(g,186,407,'w min',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.golddeep});}
+  if(k>=2){el('circle',{cx:m.px(410),cy:400,r:8,fill:C.brick},g);el('line',{x1:m.px(410),y1:400,x2:m.px(410),y2:640,stroke:C.brick,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(410),672,'L D',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.brick});
+    el('line',{x1:m.px(544)-14,y1:700,x2:m.px(410)+14,y2:700,stroke:C.brick,'stroke-width':3},g);el('polygon',{points:`${m.px(410)},700 ${m.px(410)+16},693 ${m.px(410)+16},707`,fill:C.brick},g);}
+  if(k>=3){el('circle',{cx:m.px(682),cy:400,r:8,fill:C.green},g);el('line',{x1:m.px(682),y1:400,x2:m.px(682),y2:640,stroke:C.green,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(682),672,'L S',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.green});
+    el('line',{x1:m.px(544)+14,y1:700,x2:m.px(682)-14,y2:700,stroke:C.green,'stroke-width':3},g);el('polygon',{points:`${m.px(682)},700 ${m.px(682)-16},693 ${m.px(682)-16},707`,fill:C.green},g);
+    el('rect',{x:m.px(410),y:384,width:m.px(682)-m.px(410),height:32,fill:C.gold,opacity:0.25},g);T(g,(m.px(410)+m.px(682))/2,376,'unemployed',{'font-size':19,'text-anchor':'middle',fill:C.golddeep,'font-weight':700});}
+  const cap=['Start from w* and L*.',
+   'A minimum wage above w* is a price floor. Firms may not pay less than it.',
+   'Firms move up the demand curve and hire L D, fewer than before.',
+   'More people want the job at the higher wage, L S. The gap between them is unemployment.',
+   'In this model the prediction is unambiguous, since factor demand slopes down (Hotelling\'s lemma). We do not know which workers on the supply curve get the jobs.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
+scene('One buyer faces the whole supply curve','Joan Robinson, 1933',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:true,M:k>=2});
+  if(k>=3)lmdot(g,m.px(364),m.D(364),C.ink,null,'L m');
+  if(k>=4){lmdot(g,m.px(364),m.S(364),C.green,'w m',null);el('line',{x1:m.px(364)+30,y1:m.D(364),x2:m.px(364)+30,y2:m.S(364),stroke:C.gold,'stroke-width':7},g);T(g,m.px(364)+46,528,'exploitation',{'font-size':20,'font-weight':700,fill:C.golddeep});}
+  const cap=['Robinson (1933): the same two lines, with one buyer of labor instead of many.',
+   'To hire one more worker the firm must offer a higher wage, and it pays that raise to everyone it already employs.',
+   'So the marginal cost of labor is the new wage plus the raise for all the others, and MCL rises faster than supply.',
+   'The firm hires where VMP equals MCL, which is fewer workers than the competitive L*.',
+   'It then pays the wage on the supply curve at that employment, below VMP. Robinson called the gap exploitation.'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
+scene('Under monopsony a minimum wage can raise employment','The same drawing with a price floor',5,(g,k)=>{
+  const m=lmkt(g,{S:true,D:true,M:true});lmdot(g,m.px(364),m.D(364),C.ink,null,'L m');lmdot(g,m.px(364),m.S(364),C.green,'w m',null);
+  if(k>=1){el('line',{x1:200,y1:460,x2:1150,y2:460,stroke:C.gold,'stroke-width':5},g);T(g,186,467,'w min',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.golddeep});T(g,m.px(20),448,'MCL is now flat here',{'font-size':18,fill:C.golddeep});}
+  if(k>=2){el('circle',{cx:m.px(487),cy:460,r:9,fill:C.brick},g);el('line',{x1:m.px(487),y1:460,x2:m.px(487),y2:640,stroke:C.brick,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(487),672,'L new',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.brick});
+    el('line',{x1:m.px(364)+14,y1:700,x2:m.px(487)-14,y2:700,stroke:C.brick,'stroke-width':3},g);el('polygon',{points:`${m.px(487)},700 ${m.px(487)-16},693 ${m.px(487)-16},707`,fill:C.brick},g);T(g,(m.px(364)+m.px(487))/2,724,'employment rises',{'font-size':18,'text-anchor':'middle',fill:C.brick});}
+  const cap=['Start from the monopsony outcome, wage w m and employment L m.',
+   'Set a minimum wage between w m and w*. The firm can no longer lower the wage by hiring fewer, so its marginal cost of labor is flat at the floor.',
+   'With no raise to pay, one more hire costs only the floor wage, and VMP is still above it. The firm hires more.',
+   'Smith saw the buyer\'s side in 1776. Masters are “in a sort of tacit, but constant and uniform combination, not to raise the wages of labour,” and Ashenfelter asks how he knew that with no data.',
+   'This is why the minimum wage is an empirical fight. Card and Krueger (1994) found no job loss in New Jersey, which the first drawing forbids and this one allows.'];
+  note(g,cap[Math.min(k,4)],760);sweep();});
+
+scene('How Marx drew the same market in 1867','Both drawings above came after him',5,(g,k)=>{
+  el('line',{x1:200,y1:640,x2:1400,y2:640,stroke:C.ink,'stroke-width':2.5},g);el('line',{x1:200,y1:640,x2:200,y2:230,stroke:C.ink,'stroke-width':2.5},g);
+  T(g,1400,672,'workers',{'font-size':19,fill:C.warm,'text-anchor':'end'});T(g,186,226,'wage',{'font-size':19,fill:C.warm,'text-anchor':'end'});
+  const H=800;
+  if(k>=3)el('rect',{x:260,y:330,width:H-260,height:190,fill:C.brick,opacity:0.18},g);
+  if(k>=1){el('line',{x1:260,y1:520,x2:1300,y2:520,stroke:C.green,'stroke-width':4},g);T(g,186,527,'v',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.green});T(g,270,548,'S: the bundle, 4 hours',{'font-size':19,fill:C.green});}
+  if(k>=2){el('line',{x1:260,y1:330,x2:H,y2:330,stroke:C.brick,'stroke-width':4},g);T(g,270,318,'value added per day, 10 hours, the same for every hour worked',{'font-size':19,fill:C.brick});}
+  if(k>=3){T(g,(260+H)/2,436,'surplus value',{'font-size':26,'font-weight':700,fill:C.brick,'text-anchor':'middle'});el('line',{x1:H,y1:330,x2:H,y2:640,stroke:C.ink,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,H,672,'hired',{'font-size':21,'font-weight':700,'text-anchor':'middle'});}
+  if(k>=4){for(let i=0;i<7;i++)el('circle',{cx:H+50+i*50,cy:520,r:9,fill:'none',stroke:C.green,'stroke-width':2.5},g);T(g,H+50,490,'the reserve army, idle at the going wage',{'font-size':19,fill:C.warm});}
+  const cap=['Marx has no marginal product and no opportunity cost. His two lines are different.',
+   'Supply is flat at the bundle. Labor power is a commodity, and its price is what it costs to produce the worker (p. 217).',
+   'Every hour adds the same value, so value added per day is flat at ten hours. Demand is however many workers capital can hire.',
+   'The rectangle between the lines is surplus value, and it goes to whoever bought the day (p. 219).',
+   'The hollow circles are the reserve army, which holds the wage at the bundle (p. 239). Idea 1 is the monopsony gap with a different cause, since the buyer\'s power comes from owning the means of production (p. 216).'];
+  note(g,cap[Math.min(k,4)],740);sweep();});
+
 scene('What Marx means by value','Four earlier answers in this course, then his three terms (HL pp. 206–209)',5,(g,k)=>{
   const prior=[['Ricardo','the labor embodied in it'],['Bentham','the pleasure it gives'],['Senior','utility plus scarcity'],['Bastiat','the service exchanged for it']];
   prior.forEach(([n,d],i)=>{const x=100+i*370;el('rect',{x,y:205,width:330,height:84,rx:10,fill:C.mist},g);T(g,x+20,239,n,{'font-size':22,'font-weight':700,fill:C.ink});T(g,x+20,268,d,{'font-size':18,fill:C.warm});});
   T(g,100,345,'Marx, on one coat',{'font-size':22,'font-weight':700,fill:C.ink});
   const terms=[['use value','what the thing does','it keeps you warm (p. 206)',C.green],['exchange value','what it trades for','20 yards of linen, or $10 (p. 206)',C.earth],['value','the hours behind it','10 hours of labor at normal skill (pp. 208–209)',C.brick]];
   terms.forEach(([t,d,e,col],i)=>{if(k<i+1)return;const x=100+i*490;el('rect',{x,y:370,width:440,height:160,rx:12,fill:col},g);T(g,x+24,418,t,{'font-size':28,'font-weight':700,fill:C.cream});T(g,x+24,456,d,{'font-size':21,fill:C.cream});T(g,x+24,500,e,{'font-size':18,fill:C.cream,opacity:0.85});});
-  if(k>=4){el('rect',{x:100,y:560,width:1420,height:4,fill:C.gold},g);T(g,100,610,'value  =  socially necessary labor time  =  abstract labor, hours at the average skill and intensity of the day',{'font-size':24,'font-weight':700,fill:C.green});}
+  if(k>=4){el('rect',{x:100,y:560,width:1420,height:4,fill:C.gold},g);T(g,100,610,'value  =  the hours of ordinary labor it takes to make the thing, at the skill and pace of the day',{'font-size':24,'font-weight':700,fill:C.green});}
   const cap=['Each writer answered the question differently, and Marx\'s answer picks up where Ricardo\'s stopped.',
    'Use value is the useful quality of the thing. Marx says it cannot set the ratio goods trade at, because use values “are merely different qualities” (p. 207).',
    'Exchange value is a ratio, usually written as a money price (p. 206). This is the number you see.',
@@ -279,58 +367,27 @@ scene('What Marx means by value','Four earlier answers in this course, then his 
    'In volume 1 Marx uses value and exchange value interchangeably (p. 208), so when he says value today, read hours.'];
   note(g,cap[Math.min(k,4)],720);sweep();});
 
-scene('Three drawings of the labor market','Two from today and one from 1867',4,(g,k)=>{
-  const panel=(x0,lab)=>{el('line',{x1:x0+60,y1:560,x2:x0+440,y2:560,stroke:C.ink,'stroke-width':2},g);el('line',{x1:x0+60,y1:560,x2:x0+60,y2:250,stroke:C.ink,'stroke-width':2},g);
-    T(g,x0+445,585,'L',{'font-size':17,fill:C.warm,'text-anchor':'end'});T(g,x0+40,250,'w',{'font-size':17,fill:C.warm,'text-anchor':'end'});T(g,x0+60,225,lab,{'font-size':21,'font-weight':700,fill:C.ink});};
-  const dash=(x1,y1,x2,y2,col)=>el('line',{x1,y1,x2,y2,stroke:col||C.warm,'stroke-width':1.5,'stroke-dasharray':'5 4'},g);
-  // panel 1: competitive
-  {const x0=100;panel(x0,'today: competitive');const sx=x0+80,ex=x0+410;
-   el('line',{x1:sx,y1:540,x2:ex,y2:300,stroke:C.green,'stroke-width':3},g);T(g,ex-10,292,'S',{'font-size':17,fill:C.green,'font-weight':700});
-   el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
-   const ix=sx+165,iy=415;dash(x0+60,iy,ix,iy);dash(ix,iy,ix,560);el('circle',{cx:ix,cy:iy,r:6,fill:C.ink},g);T(g,x0+40,iy+6,'w*',{'font-size':17,'text-anchor':'end'});T(g,ix,582,'L*',{'font-size':17,'text-anchor':'middle'});}
-  // panel 2: monopsony
-  if(k>=1){const x0=580;panel(x0,'today: monopsony');const sx=x0+80,ex=x0+410;
-   el('line',{x1:sx,y1:540,x2:ex,y2:300,stroke:C.green,'stroke-width':3},g);T(g,ex-10,292,'S',{'font-size':17,fill:C.green,'font-weight':700});
-   el('line',{x1:sx,y1:290,x2:ex,y2:530,stroke:C.brick,'stroke-width':3},g);T(g,ex-36,548,'VMP',{'font-size':17,fill:C.brick,'font-weight':700});
-   el('line',{x1:sx,y1:540,x2:sx+195,y2:256,stroke:C.earth,'stroke-width':3},g);T(g,sx+200,250,'MCL',{'font-size':17,fill:C.earth,'font-weight':700});
-   const hx=sx+83,hy=373,wy=479;dash(hx,hy,hx,560);dash(x0+60,wy,hx,wy);el('circle',{cx:hx,cy:hy,r:6,fill:C.ink},g);el('circle',{cx:hx,cy:wy,r:6,fill:C.green},g);
-   el('line',{x1:hx+26,y1:hy,x2:hx+26,y2:wy,stroke:C.gold,'stroke-width':6},g);T(g,hx+40,432,'gap',{'font-size':17,'font-weight':700,fill:C.golddeep});
-   T(g,x0+40,wy+6,'w',{'font-size':17,'text-anchor':'end'});T(g,hx,582,'L',{'font-size':17,'text-anchor':'middle'});}
-  // panel 3: Marx
-  if(k>=2){const x0=1060;panel(x0,'Marx, 1867');const sx=x0+80,ex=x0+410,hx=sx+190;
-   el('rect',{x:sx,y:320,width:hx-sx,height:160,fill:C.brick,opacity:0.18},g);
-   el('line',{x1:sx,y1:480,x2:ex,y2:480,stroke:C.green,'stroke-width':3},g);T(g,x0+40,486,'v',{'font-size':17,'text-anchor':'end'});T(g,sx+4,504,'S: the bundle, 4 hours',{'font-size':15,fill:C.green});
-   el('line',{x1:sx,y1:320,x2:hx,y2:320,stroke:C.brick,'stroke-width':3},g);T(g,sx+4,308,'value added per day, 10 hours',{'font-size':15,fill:C.brick});
-   T(g,sx+(hx-sx)/2,408,'surplus',{'font-size':19,'font-weight':700,fill:C.brick,'text-anchor':'middle'});
-   dash(hx,320,hx,560,C.ink);T(g,hx,582,'hired',{'font-size':17,'text-anchor':'middle'});
-   for(let i=0;i<5;i++)el('circle',{cx:hx+30+i*32,cy:480,r:6,fill:'none',stroke:C.green,'stroke-width':2},g);T(g,hx+30,456,'reserve army',{'font-size':15,fill:C.warm});}
-  const cap=['Today\'s textbook: firms hire until the value of the marginal product equals the wage. Each worker is paid what the last one adds, and there is no surplus beyond capital\'s own return.',
-   'Monopsony: one buyer faces the whole supply curve, hires fewer, and pays a wage below the marginal product. Robinson (1933) called that gap exploitation.',
-   'Marx: there is no marginal product. Every hour adds the same value, the wage is the bundle, and the gap is the whole day above it. The idle workers on the right keep the wage from rising.',
-   'So idea 1 is the monopsony picture with a different cause. The buyer\'s power comes from owning the means of production and from the reserve army, which HL call a class monopoly (p. 216).'];
-  note(g,cap[Math.min(k,3)],720);sweep();});
-
 scene('Idea 1 in today\'s terms','Labor power and surplus value (HL pp. 215–221)',1,(g,k0)=>{const k=99;
-  cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
-   ['labor power','“the aggregate of those mental and physical capabilities existing in a human being” (p. 215), sold “only for a definite period” (p. 215)','The wage buys the worker\'s hours, and whatever those hours produce belongs to the buyer.'],
-   ['value of labor power','“the labour-time necessary for the production, and consequently also the reproduction of this special article” (p. 217)','The wage is set by what it costs to keep the worker and the family going, a cost that is “a product of historical development.”'],
-   ['surplus value','“The difference between M\' and M” (p. 212); “nothing but materialized surplus-labour” (p. 218)','Value added minus the wage bill, so unpaid hours. It is unrelated to the consumer and producer surplus of later textbooks.']]});
-  if(k>=3)note(g,'The wage covers what it costs to keep you. You produce more than that, and the difference is profit. Marx says the difference survives even when every trade is fair.',760);sweep();});
+  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
+   ['labor power','“the aggregate of those mental and physical capabilities” (p. 215)','The ability to work, sold by the day.'],
+   ['value of labor power','“the labour-time necessary for... reproduction” (p. 217)','The wage. It equals the hours it takes to feed and house the worker.'],
+   ['surplus value','“materialized surplus-labour” (p. 218)','The hours worked beyond the wage. It has nothing to do with consumer or producer surplus.']]});
+  note(g,'The wage covers what it costs to keep you. You produce more than that, and the difference is profit.',700);sweep();});
 
 scene('Idea 2 in today\'s terms','The ledger and the laws of motion (HL pp. 220–240)',1,(g,k0)=>{const k=99;
-  cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
-   ['constant and variable capital','c is “all nonhuman means of production,” which transfer their own value; v is labor power, whose “value was increased” (p. 220)','Materials and machines versus the wage bill. s/v, surplus over wages, is “the degree of exploitation.”'],
-   ['organic composition','c/v, “the quantity of means of production per laborer” (p. 226), rising as capital accumulates','The capital–labor ratio. r = (s/v) ÷ (c/v + 1), so a rising ratio pulls the profit rate down.'],
-   ['reserve army','“a surplus labouring population... a necessary product of accumulation” (p. 239)','Unemployment works as a discipline device, because idle workers keep wages from rising in a boom.'],
-   ['accumulation','“extend it he cannot except by means of progressive accumulation” (p. 235); “Accumulate, accumulate! That is Moses and the prophets!” (p. 220)','Last year\'s surplus spent on more machines and more hires. Competition makes the saving compulsory.']]});
-  if(k>=4)note(g,'“Laws of motion” is Marx\'s phrase for the four trends accumulation forces on the system: bigger firms, idle workers, a lower profit rate, and a crash about every ten years (p. 235).',770);sweep();});
+  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
+   ['c, constant capital','“all nonhuman means of production” (p. 220)','Machines and materials. They pass their cost into the product and add nothing.'],
+   ['v, variable capital','labor power, whose “value was increased” (p. 220)','The wage bill. It comes back bigger.'],
+   ['s/v and c/v','“the degree of exploitation” (p. 220); “means of production per laborer” (p. 226)','Surplus over wages, and machines per worker. r = (s/v) ÷ (c/v + 1).'],
+   ['accumulation','“Accumulate, accumulate! That is Moses and the prophets!” (p. 220)','Last year\'s surplus spent on more machines and more hires.']]});
+  note(g,'“Laws of motion” is Marx\'s phrase for what accumulation does to the system: bigger firms, idle workers, a lower profit rate, and a crash about every ten years (p. 235).',740);sweep();});
 
 scene('Idea 3 in today\'s terms','Capitalism as a historical stage (HL pp. 203–211, 231–234)',1,(g,k0)=>{const k=99;
-  cols2(g,k,{hl:'in his words',hr:'in today\'s words',xl:100,xm:360,xr:960,mcl:50,mcr:46,fs:21,rows:[
-   ['mode of production','production “can take many forms or modes, depending on the prevailing forms of social organization” (p. 203); the economists forgot “the specific quality which alone makes... \'stored-up labour\' into capital” (p. 204)','Institutions are historical and political. Slavery, feudalism, and capitalism are different rule sets, and the rules decide who gets what.'],
-   ['primitive accumulation','“conquest, enslavement, robbery, murder, briefly force, play the part” (p. 233); enclosure made “a \'free\'... proletariat” (p. 234)','The first fortunes and the first landless workers came from conquest, enclosure, and statute. Compare this with Say\'s frugality and Senior\'s abstinence.'],
-   ['fetishism','“their own social action takes the form of the action of objects, which rule the producers” (p. 211)','A price looks like a fact about a thing. Marx says it is a fact about the relation between the people who made it and the people who bought it.']]});
-  if(k>=3)note(g,'Marx\'s third idea is that capitalism is a historical stage. It began with force, and the price system hides its own workings.',760);sweep();});
+  cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
+   ['mode of production','production “can take many forms or modes” (p. 203)','The rules of who owns what. Slavery, feudalism, and capitalism are three rule sets.'],
+   ['primitive accumulation','“conquest, enslavement, robbery, murder, briefly force” (p. 233)','Where the first capital and the first landless workers came from.'],
+   ['fetishism','“the action of objects, which rule the producers” (p. 211)','A price looks like a fact about a thing. It is a fact about people.']]});
+  note(g,'Capitalism is one rule set among several. It began with force, and prices hide that.',700);sweep();});
 
 // ===== MAP TO THE COURSE =====
 S.push({title:'',sub:'',draw:g=>{
