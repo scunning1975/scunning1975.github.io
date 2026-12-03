@@ -287,10 +287,10 @@ scene('A toy shop hires elves until the last one is worth the wage','Many shops 
    'An elf is worth the price of a toy times the toys the elf adds. Call it the value of the marginal product.',
    'It slopes down because each extra elf adds less, and that line is the shops\' demand for elves.',
    'Where the two lines meet is the wage w* and the number of elves hired, L*.',
-   'Competitive means every shop takes w* as given. The bench is identical and the elves are not, which is why supply slopes up.'];
+   'Competitive means every shop takes w* as given. Every bench is alike and the elves differ, which is why supply slopes up.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
-scene('A North Pole minimum wage cuts elf employment when shops compete','The textbook prediction',5,(g,k)=>{
+scene('A minimum wage cuts elf employment when shops compete','The textbook prediction',5,(g,k)=>{
   const m=lmkt(g,{S:true,D:true,xl:'elves'});lmdot(g,m.px(544),m.S(544),C.ink,'w*','L*');
   if(k>=1){el('line',{x1:200,y1:400,x2:1150,y2:400,stroke:C.gold,'stroke-width':5},g);T(g,186,407,'w min',{'font-size':21,'font-weight':700,'text-anchor':'end',fill:C.golddeep});}
   if(k>=2){el('circle',{cx:m.px(410),cy:400,r:8,fill:C.brick},g);el('line',{x1:m.px(410),y1:400,x2:m.px(410),y2:640,stroke:C.brick,'stroke-width':1.5,'stroke-dasharray':'6 5'},g);T(g,m.px(410),672,'L D',{'font-size':21,'font-weight':700,'text-anchor':'middle',fill:C.brick});
@@ -309,7 +309,7 @@ scene('Santa is the only employer at the North Pole','Joan Robinson, 1933, with 
   const m=lmkt(g,{S:true,D:true,M:k>=2,xl:'elves'});
   if(k>=3)lmdot(g,m.px(364),m.D(364),C.ink,null,'L m');
   if(k>=4){lmdot(g,m.px(364),m.S(364),C.green,'w m',null);el('line',{x1:m.px(364)+30,y1:m.D(364),x2:m.px(364)+30,y2:m.S(364),stroke:C.gold,'stroke-width':7},g);T(g,m.px(364)+46,528,'exploitation',{'font-size':20,'font-weight':700,fill:C.golddeep});}
-  const cap=['Now Santa buys every toy shop. He is the only one hiring elves. Same two lines, one buyer. Robinson drew this in 1933.',
+  const cap=['Now Santa buys every toy shop. He is the only one hiring elves. The same two lines with one buyer. Robinson drew this in 1933.',
    'To hire one more elf Santa must offer a higher wage, and every elf already in the workshop gets the raise too.',
    'So the marginal cost of an elf is the new wage plus the raise for all the others, and MCL rises faster than supply.',
    'Santa hires where the last elf\'s VMP equals MCL, which is fewer elves than a competitive market would hire.',
@@ -445,7 +445,7 @@ scene('Idea 1 as a chain of premises','The argument is deductive from the defini
   if(k>=2)T(g,X,300,'bundle  b = 4 hours',{'font-size':24,fill:C.ink});
   if(k>=3)T(g,X,350,'day  d = 10 hours',{'font-size':24,fill:C.ink});
   if(k>=4){T(g,X,430,'s = d − b = 6',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,490,'s / v = 6 / 4 = 1.5',{'font-size':34,'font-weight':700,fill:C.brick});T(g,X,560,'for any b and d:  s = d − b,  s/v = (d − b)/b',{'font-size':20,fill:C.warm});}
-  const cap=['Premise 1 is the labor theory of value from the last slide.','Premise 2 is the toy table: cheating redistributes and creates nothing.',
+  const cap=['Premise 1 is the labor theory of value from the last slide.','Premise 2 is the toy table, where cheating redistributes and creates nothing.',
    'Premise 3 is the only new definition in the argument. The elf\'s wage is a price like any other, set by what it costs to keep the elf.',
    'Premise 4 is where the surplus comes from. Capacity is sold by the day, and the day is “a variable quantity.”',
    'The theory of surplus value is deductive from these four. The chapters on the working day and on enclosure are documentary, from the factory inspectors\' reports and the statute books.'];
@@ -536,7 +536,7 @@ S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'The laws of motion',{'font-size':84,'font-weight':700,fill:C.cream});
   T(g,120,452,'What accumulation does to the system (HL pp. 234–243)',{'font-size':44,fill:C.gold});
-  T(g,120,600,'The five consequences of accumulation',{'font-size':30,fill:C.cream,opacity:0.85});
+  T(g,120,600,'What follows from accumulation, whether anyone chooses it or not',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
 txt('“Accumulate, accumulate! That is Moses and the prophets!”','HL pp. 220, 234–236',[
@@ -597,7 +597,7 @@ scene('Idea 3 in today\'s terms','Capitalism as a historical stage (HL pp. 203�
   cols2(g,k,{hl:'Marx\'s words',hr:'plain',xl:100,xm:360,xr:900,mcl:46,mcr:50,fs:22,rows:[
    ['mode of production','production “can take many forms or modes” (p. 203)','The rules of who owns the workshop. Slavery, feudalism, and capitalism are three rule sets.'],
    ['primitive accumulation','“conquest, enslavement, robbery, murder, briefly force” (p. 233)','How Santa came to own the workshop while the elves came to own only their hands.'],
-   ['fetishism','“the action of objects, which rule the producers” (p. 211)','A toy\'s price looks like a fact about the toy. It is a fact about Santa and the elves.']]});
+   ['fetishism','“the action of objects, which rule the producers” (p. 211)','The price tag on a toy hides the relation between Santa and the elves.']]});
   note(g,'Santa\'s North Pole is one rule set among several. It began with force, and the price tag hides that.',700);sweep();});
 
 // ===== MAP TO THE COURSE =====
@@ -621,7 +621,7 @@ scene('The three ideas at the North Pole','One picture of all three',1,(g,k0)=>{
    ['3','Capitalism is a historical stage','Santa owns the workshop and the elves own only their hands. That rule set has a history of force, and the price tag on a toy hides it (pp. 211, 216, 232–234).']];
   L.slice(0,Math.min(k+1,3)).forEach(([n,t,d],i)=>{const y=215+i*175;el('rect',{x:120,y,width:1360,height:150,rx:12,fill:i===0?C.gold:C.mist},g);T(g,165,y+62,n,{'font-size':44,'font-weight':700,fill:i===0?C.ink:C.green});T(g,240,y+52,t,{'font-size':30,'font-weight':700,fill:C.ink});
     const w=d.split(' ');let l='',rows=[];for(const x of w){if((l+' '+x).length>100){rows.push(l);l=x;}else l=l?l+' '+x:x;}rows.push(l);rows.forEach((r,q)=>T(g,240,y+92+q*28,r,{'font-size':22,fill:C.ink}));});
-  if(k>=3)note(g,'M – C – M′ at the North Pole: Santa starts with money and ends with more, and the more is the elves\' six hours. If you keep one idea, keep the first.',770);sweep();});
+  if(k>=3)note(g,'M – C – M′ at the North Pole: Santa starts with money and ends with more, and the more is the elves\' six hours. The first idea is the one to remember.',770);sweep();});
 
 S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
@@ -670,7 +670,7 @@ scene('What it became','The states built in his name from 1916 to 1991',5,(g,k)=
   const cap=['Lenin turned a theory of capitalism into a program for seizing a state, in a country Marx thought was two revolutions early.',
    'Planning, collectivization, and the Terror are Stalin\'s, and nothing in Capital describes a planned economy. The Cold War gave the United States its opponent for forty years.',
    'China, Korea, and later Cuba and Vietnam were peasant countries. Marx expected the first revolution in England.',
-   'Guevara read Marx as a medical student and Lenin read him as a law student.',
+   'Lenin read Marx in law school and Guevara in medical school.',
    'HL hold that “only events in capitalist economies could possibly prove him wrong” (p. 244). The states built in his name are a separate question from the theory, and every one of them failed or changed course.'];
   note(g,cap[Math.min(k,4)],790);sweep();});
 
@@ -679,7 +679,7 @@ S.push({title:'',sub:'',draw:g=>{
   el('rect',{x:0,y:0,width:1600,height:900,fill:C.green},g);el('rect',{x:120,y:268,width:110,height:8,fill:C.gold},g);
   T(g,120,380,'What have we learned',{'font-size':84,'font-weight':700,fill:C.cream});
   T(g,120,452,'The semester in five slides',{'font-size':44,fill:C.gold});
-  T(g,120,600,'Three questions, one table, four drawings, and the map',{'font-size':30,fill:C.cream,opacity:0.85});
+  T(g,120,600,'What the semester asked and how each writer answered',{'font-size':30,fill:C.cream,opacity:0.85});
 }});
 
 scene('Three questions ran through the semester','Each writer answered all three',4,(g,k)=>{
@@ -689,7 +689,7 @@ scene('Three questions ran through the semester','Each writer answered all three
   Qs.forEach(([q,a,b,col],i)=>{if(k<i)return;const y=205+i*165;el('rect',{x:100,y,width:1400,height:135,rx:12,fill:C.mist},g);T(g,130,y+48,q,{'font-size':27,'font-weight':700,fill:C.ink});
     el('rect',{x:130,y:y+70,width:14,height:14,fill:col},g);T(g,156,y+83,a,{'font-size':21,fill:C.ink});el('rect',{x:800,y:y+70,width:14,height:14,fill:C.pale},g);T(g,826,y+83,b,{'font-size':21,fill:C.ink});});
   const cap=['The first question is the one every writer began with. Smith, Ricardo, and Marx said labor. Bentham, Say, Senior, and Bastiat said utility.',
-   'The second follows from the first. If labor makes value, profit is taken out of it. If utility does, profit is paid for a service.',
+   'The second follows from the first. A labor theory makes profit a deduction, and a utility theory makes it a payment for a service.',
    'The third is the macro question. Malthus and Marx said production can outrun spending. Say, Senior, and Bastiat said it cannot.',
    'For most of the century the writers kept the three apart. Marx joined them in one system, and after 1871 the field split them into separate courses.'];
   note(g,cap[Math.min(k,3)],740);sweep();});
@@ -723,7 +723,7 @@ scene('Four models carried the course','One drawing each',5,(g,k)=>{
    'The second is the loop from the Say and Senior week, Quesnay\'s and Mankiw\'s.',
    'The third is the same loop with a chest, from Bentham and from Malthus\'s landlord.',
    'The fourth is today\'s, and it is the Ricardo bar with a reason for the profit.',
-   'Four drawings, and every argument of the semester was about one of them.'];
+   'Every argument of the semester was about one of these four drawings.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
 
@@ -742,7 +742,7 @@ scene('These were micro and macro before the split','Where each question went af
 scene('Every writer answered the question of the course','Does exchange harmonize interests or hide a conflict?',3,(g,k)=>{plotmap(g,k,['smith','ric','hod','marx','ben','say','bas','mill'],[
  'The production line said value is labor and profit a deduction, so the classes conflict.',
  'The exchange line said value is utility and every payment buys a service, so they harmonize.',
- 'Mill stood on both, Marx ended the first, and 1871 changed the question.']);sweep();});
+ 'Mill stood on both lines, and after Marx the field changed the question.']);sweep();});
 
 
 S.push({title:'',sub:'',draw:g=>{
@@ -755,7 +755,7 @@ S.push({title:'',sub:'',draw:g=>{
 txt('Where the models you use came from','The first reason to take this course',[
  'Supply and demand, the marginal product, comparative advantage, Say\'s Law, and the general glut were arguments before they were tools.',
  'Seeing the argument shows you what each tool assumes and what it leaves out.',
- 'That is what standing on the shoulders of giants means in practice.']);
+ 'Knowing where a tool came from tells you what it was built to answer.']);
 
 
 scene('The old debates are back because of AI','The second reason',5,(g,k)=>{
@@ -769,7 +769,7 @@ scene('The old debates are back because of AI','The second reason',5,(g,k)=>{
    'The second was whether machines displace the workers who built them. Ricardo changed his mind about it in 1821.',
    'The third was whether a market can leave goods unsold. Automation asks it again about wages.',
    'The fourth was whether the first fortunes came from thrift or from force.',
-   'None of this is settled. You have now read the first round of each argument, which is more than most people arguing them have.'];
+   'None of this is settled. You have read the first round of each argument. Most people arguing them have not.'];
   note(g,cap[Math.min(k,4)],740);sweep();});
 
 
@@ -781,7 +781,7 @@ scene('You have seen this argument before','Hegel\'s triangle, one more time',4,
   const cap=['The thesis was the labor theory of value, from Smith through Marx.',
    'The antithesis was the margin, from Bentham through Jevons, and it won in 1871.',
    'The synthesis after 1871 kept the margin and dropped labor. AI puts labor back in the picture, as the thing the machines were trained on.',
-   'Nobody knows the next synthesis. What you know is that this is the second time around, and you have read the first.'];
+   'Nobody knows the next synthesis. This is the second round of the argument, and you have read the first.'];
   note(g,cap[Math.min(k,3)],790);sweep();});
 
 
